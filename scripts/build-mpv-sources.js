@@ -19,5 +19,5 @@ for(const [i,names]of groups.entries()){
  execFileSync('tar',['-cf',file,'-C',sourceDir,...names],{stdio:'inherit'});
  assets.push({file:name,sha256:hash(file),bytes:fs.statSync(file).size,sources:names});
 }
-fs.writeFileSync(path.join(root,'docs/mpv-source-assets.json'),JSON.stringify({runtimeManifestSha256:hash(path.join(root,'docs/mpv-runtime-manifest.json')),assets},null,2)+'\n');
+fs.writeFileSync(path.join(root,'docs/mpv-source-assets.json'),JSON.stringify({runtimeManifestSha256:crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),assets},null,2)+'\n');
 console.log(`Verified ${unique.length} source archives, assembled ${assets.length} release assets.`);
