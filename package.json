@@ -1,6 +1,6 @@
 {
   "name": "vhs-editor",
-  "version": "0.9.0-beta.1",
+  "version": "0.9.0-beta.2",
   "productName": "VHS Commercial Cutter",
   "description": "Find the commercials in digitized VHS tapes and save them as clips, or keep the show with the ads removed.",
   "main": "main.js",
@@ -10,10 +10,14 @@
     "test": "node --test tests/*.test.js",
     "postinstall": "node scripts/verify-electron.js",
     "start": "electron .",
+    "start:mpv": "electron . --mpv",
+    "prototype:mpv": "electron scripts/mpv-prototype.js",
+    "build:video-host": "node scripts/build-video-host.js",
     "setup-ffmpeg": "node scripts/setup-ffmpeg.js",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "release": "node scripts/release.js"
+    "pack": "node scripts/build-video-host.js && node scripts/prepare-mpv.js && electron-builder --dir --publish never",
+    "dist": "node scripts/build-video-host.js && node scripts/prepare-mpv.js && electron-builder --publish never",
+    "release": "node scripts/release.js",
+    "prepare:mpv": "node scripts/prepare-mpv.js"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -39,9 +43,37 @@
     "asar": true,
     "files": [
       "**/*",
+      "!output/**",
+      "!vendor/native/**",
       "!**/node_modules/ffprobe-static/bin/darwin/**",
       "!**/node_modules/ffprobe-static/bin/linux/**",
-      "!**/node_modules/ffprobe-static/bin/win32/ia32/**"
+      "!**/node_modules/ffprobe-static/bin/win32/ia32/**",
+      "!vendor/mpv/**",
+      "!tests/**",
+      "!scripts/**",
+      "!docs/screenshots/**",
+      "!vendor/mpv-msys2/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/native",
+        "to": "native",
+        "filter": [
+          "video-host.exe"
+        ]
+      },
+      {
+        "from": "vendor/mpv-msys2",
+        "to": "mpv",
+        "filter": [
+          "*.exe",
+          "*.dll",
+          "licenses/**",
+          "build-info/**",
+          "*.json",
+          "*.md"
+        ]
+      }
     ],
     "asarUnpack": [
       "node_modules/ffmpeg-static/ffmpeg.exe",

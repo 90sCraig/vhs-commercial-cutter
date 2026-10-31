@@ -21,6 +21,10 @@ Windows x64, tested on Windows 11. Installer and portable both available. FFmpeg
 
 ---
 
+## New in 0.9.0 beta 2
+
+The beta includes embedded mpv playback, live picture enhancement preview, a bottom tape-section list, and separate live/sample-only restoration controls. Existing player preferences are preserved; choose mpv under Settings → Video player if upgrading from the built-in player. Matching mpv runtime sources are provided as separate release assets. [Beta packaging and sources](docs/mpv-packaging.md).
+
 ## New in 0.8.1
 
 Sixteen themes, light and dark. The WCRG-TV look is still the default and nothing changes unless you go looking, but if it was never your taste there is now Nord, Dracula, Solarized, Gruvbox, Catppuccin and the rest waiting in Settings, plus **Match system** to follow Windows. See the [changelog](CHANGELOG.md#081) for the full update.
@@ -77,7 +81,7 @@ This is a fault in the capture hardware, not the tape, so if one capture has it,
 - **Scrubs fast on huge files.** It builds a small preview copy in the background so a giant MKV or a capture on your network still plays smooth. The cache is yours to control.
 - **Clean-up tools.** Denoise and sharpen by tape speed, push brightness, contrast, saturation and gamma, fix the RGB balance, repair torn frames, and pull the audio back in sync when it drifts.
 - **Exports how you want.** Commercials or show, merged or separate clips. Keep the source shape or reframe to 4:3, pick a quality, name the files yourself. Resolution and frame rate always follow your source. Cut points also export as CSV and an AviSynth `Trim()` chain for cutting elsewhere.
-- **Uses your GPU where it helps.** NVIDIA, Intel or AMD encoding on export, picked on first run, falling back to the CPU by itself if a hardware path fails mid-job. Preview building and detection stay on the CPU by design, because offloading them measured slower.
+- **Uses your GPU where it helps.** NVIDIA, Intel or AMD encoding on export, picked on first run, falling back to the CPU by itself if a hardware path fails mid-job. Settings also offers CPU or NVIDIA encoding for preview building, independently of exports. Preview decoding, resizing and commercial detection use the CPU.
 - **Safe to walk away from.** A long export keeps the machine awake, stages files beside your output instead of filling the Windows drive, and checks for room before starting rather than dying an hour in. Anything long-running can be stopped mid-run.
 - **Sixteen themes, light and dark.** The default is the app's own WCRG-TV look. If it isn't for you, there's Nord, Dracula, Tokyo Night, One Dark, Catppuccin, Gruvbox, Monokai, Rose Pine, Everforest, Solarized and GitHub Light, or **Match system** to follow Windows. Every palette is contrast-checked so small text and readouts stay readable.
 - **Nothing else to install.** FFmpeg ships inside the app.

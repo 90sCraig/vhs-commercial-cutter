@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0-beta.2
+
+- Bundled MSYS2 UCRT64 mpv 0.41.0 with verified runtime files, license notices and matching source archives available with this release. New preferences use mpv; existing preferences are preserved.
+- Added the persistent editing workspace with all tape sections shown below the player and enhancement controls on the right.
+- Separated live preview controls from sample-only repair/loudness settings. Live mpv color, RGB balance, denoise and sharpening reuse export filters. Rendered samples clear live filters to avoid double correction.
+
+- Integrated optional mpv playback with the main editor: source loading, saved positions, timeline/clip seeks, frame stepping, native edge-review ranges, audio offset, processed samples and player recovery. Windows video uses a dedicated child surface inside the editor, hidden while dialogs are open, with a separate-window fallback if the host is unavailable. Development setup: `npm run build:video-host`, then `npm run start:mpv`. The release packages include the native runtime.
+- Added player-only reload recovery, playback waiting/error notices, and a guard against old frames stopping a pending preview seek. If an edge-review seek stalls for ten seconds, Check start/end switches to short local samples with six seconds of context on each side, retaining original tape timing and saved edits.
+- New settings default to direct playback, with automatic preview building off. Existing saved preferences are preserved.
+- Detection progress now shows elapsed time and an estimated time remaining. Closing the app cancels active jobs and ignores late progress messages.
+- Removed unused scene-change analysis and the cuts-per-minute readout. Commercial boundaries, confidence and grouping still use the same black-frame, silence and duration rules.
+- Added a separate CPU/NVIDIA preview-processing selector in Settings, with CPU retry if NVIDIA encoding fails. Existing cached previews are reused, and changes apply to future builds without interrupting a running job.
+- Corrected the export encoder description to distinguish exports, preview building and CPU detection.
+- Compared matching 120-second 1080p59.94 samples from the same network source on a Ryzen 9 9950X with NVIDIA hardware encoding: CPU took 14.19 seconds (8.66 MB); NVIDIA took 12.28 seconds (11.57 MB). Both samples ran alongside an existing preview job; these timings are indicative, not a full-file benchmark.
+
 ## 0.9.0-beta.1
 
 ### Added

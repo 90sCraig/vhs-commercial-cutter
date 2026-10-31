@@ -360,4 +360,4 @@ function renderPreview({ input, start, duration, outPath, correction, enhance, l
     hooks.onProgress);
 }
 
-module.exports = { exportVideo, renderPreview };
+module.exports = { exportVideo, renderPreview, videoPreParts };

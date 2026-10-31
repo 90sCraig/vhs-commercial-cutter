@@ -35,6 +35,9 @@ function findGh() {
   process.exit(1);
 }
 
+// Source assets are verified before any build or publication.
+run('node', ['scripts/verify-mpv-sources.js']);
+
 const gh = findGh();
 
 // Tests first, and before the version bump rather than after. A failure here
@@ -59,9 +62,15 @@ if (bump) {
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const version = pkg.version;
 const tag = `v${version}`;
+const prerelease = version.includes('-');
+// GitHub builds generate latest.yml; electron-updater supports this fallback
+// for prereleases, which remain gated by the user's Beta channel setting.
+const channelFile = 'latest.yml';
 console.log(`\n▶ Releasing ${tag}\n`);
 
 // Build (generates latest.yml via the publish config; does not upload).
+run('node', ['scripts/build-video-host.js']);
+run('node', ['scripts/prepare-mpv.js']);
 run('npx', ['electron-builder', '--publish', 'never'], true);
 
 // Collect the artifacts the updater needs.
@@ -70,9 +79,11 @@ const dist = path.join(root, 'dist');
 const names = [
   `VHS-Commercial-Cutter-Setup-${version}.exe`,
   `VHS-Commercial-Cutter-Setup-${version}.exe.blockmap`,
-  'latest.yml',
+  channelFile,
   `VHS-Commercial-Cutter-Portable-${version}.exe`,
 ];
+const sourceAssets = JSON.parse(fs.readFileSync(path.join(root, 'docs/mpv-source-assets.json'), 'utf8')).assets;
+names.push(...sourceAssets.map(a => a.file));
 const files = names.map((n) => path.join(dist, n));
 for (const f of files) {
   if (!fs.existsSync(f)) { console.error(`✗ Missing build artifact: ${f}`); process.exit(1); }
@@ -109,6 +120,8 @@ run(gh, [
   'release', 'create', tag, ...files,
   '--repo', REPO,
   '--title', `VHS Commercial Cutter ${version}`,
+  '--verify-tag',
+  ...(prerelease ? ['--prerelease', '--latest=false'] : []),
   ...notesArgs,
 ], false);
 

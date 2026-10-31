@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULTS = {
-  proxyEnabled: true,       // build a fast preview proxy on import
+  proxyEnabled: false,      // play originals directly; preview copies are opt-in
+  playbackEngine: 'mpv', // 'browser' | 'mpv' (native playback beta)
+  proxyEncoder: 'cpu',      // 'cpu' | 'nvenc'; independent of export encoder
   proxyCacheCapGB: 8,       // cap the proxy cache; LRU-evict beyond this
   encoder: 'cpu',           // 'cpu' | 'nvenc' | 'qsv' | 'amf'
   encoderDetected: false,   // set once the first-run hardware probe has run

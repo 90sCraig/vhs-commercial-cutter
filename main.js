@@ -13,8 +13,27 @@ const theme = require('./src/theme');
 const sessions = require('./src/sessions');
 const updater = require('./src/updater');
 const { spawn } = require('child_process');
+const { PlaybackService, findMpv } = require('./src/playback/service');
+const { MpvPlayback } = require('./src/playback/mpv');
+const { VideoSurface } = require('./src/playback/surface');
 
 let win;
+const videoSurface = new VideoSurface(__dirname, process.resourcesPath, () => win);
+const nativePlayback = new PlaybackService(findMpv(__dirname, process.resourcesPath), data => sendToWindow('playback:state', data), async binary => {
+  let windowId = null;
+  if (process.platform === 'win32' && !process.argv.includes('--mpv-window')) {
+    try { windowId = await videoSurface.start(); }
+    catch (e) { console.error('[video surface]', e.message); }
+  }
+  sendToWindow('playback:state', { type: 'surface-mode', embedded: !!windowId });
+  return new MpvPlayback(binary, { windowId });
+});
+function closePlayback() { nativePlayback.close(); videoSurface.close(); }
+
+function sendToWindow(channel, payload) {
+  if (!win || win.isDestroyed() || win.webContents.isDestroyed()) return;
+  win.webContents.send(channel, payload);
+}
 
 // Long ffmpeg runs are unattended by nature. If Windows sleeps mid-encode, an
 // open GPU encoder session can wedge the driver on resume and take the desktop
@@ -47,6 +66,7 @@ function createWindow() {
     },
   });
   win.setMenuBarVisibility(false);
+  win.on('closed', () => { cancelJob(); closePlayback(); });
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.once('did-finish-load', () => updater.initUpdater(win, settings.load().updateChannel));
   win.webContents.on('will-prevent-unload', (event) => {
@@ -84,7 +104,7 @@ app.whenReady().then(() => {
   // as it lands; the message only refreshes the Settings dropdown.
   detectEncoderOnce()
     .then((enc) => {
-      if (enc && win && !win.isDestroyed()) win.webContents.send('encoder:detected', enc);
+      if (enc) sendToWindow('encoder:detected', enc);
     })
     .catch((e) => { console.error('[encoder] detection failed, keeping default:', e); });
   app.on('activate', () => {
@@ -95,8 +115,17 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+app.on('before-quit', () => { cancelJob(); closePlayback(); });
 
 // --- IPC ---------------------------------------------------------------
+ipcMain.handle('playback:capabilities', () => ({ mpv: !!nativePlayback.binary, requested: process.argv.includes('--mpv') }));
+ipcMain.handle('playback:open', (_e, { source, id }) => nativePlayback.open(source, id));
+ipcMain.handle('playback:action', (_e, { id, action, value }) => nativePlayback.action(id, action, value));
+ipcMain.on('playback:surface', (event, bounds) => { if (win && event.sender === win.webContents) videoSurface.update(bounds); });
+// A renderer reload must not leave an audible detached player behind.
+app.on('web-contents-created', (_e, contents) => {
+  contents.on('did-start-navigation', (_e, _url, _inPlace, mainFrame) => { if (mainFrame && win && contents === win.webContents) closePlayback(); });
+});
 
 function handleJob(channel, handler) {
   ipcMain.handle(channel, (...args) => withJob(() => handler(...args)));
@@ -162,7 +191,7 @@ function scanPathFor(filePath) {
 }
 
 // Detection decodes on the CPU, deliberately. It is a decode-only pass feeding
-// CPU filters (blackdetect, scdet, silencedetect) with no encoder on the other
+// CPU filters (blackdetect, silencedetect) with no encoder on the other
 // end, so hardware decode buys nothing and still pays to copy every frame back
 // to system memory. Measured on a 480p proxy: 1.1s on the CPU against 4.2s with
 // -hwaccel cuda, and the penalty scales with length rather than being a fixed
@@ -173,7 +202,7 @@ function scanPathFor(filePath) {
 // one line — worth revisiting on a machine with a weak CPU.
 handleJob('detect:run', async (_e, { filePath, opts }) => {
   return keepAwake(() => detect(scanPathFor(filePath), opts, {
-    onProgress: (p) => win.webContents.send('detect:progress', p),
+    onProgress: (p) => sendToWindow('detect:progress', p),
   }));
 });
 
@@ -196,8 +225,8 @@ handleJob('detect:sample', async (_e, { filePath, opts, range }) => {
 
 handleJob('detect:calibrate', async (_e, { filePath, opts }) => {
   return keepAwake(() => calibrate(scanPathFor(filePath), opts, {
-    onProgress: (p) => win.webContents.send('detect:progress', p),
-    onStatus: (s) => win.webContents.send('export:status', s),
+    onProgress: (p) => sendToWindow('detect:progress', p),
+    onStatus: (s) => sendToWindow('export:status', s),
   }));
 });
 
@@ -213,9 +242,9 @@ handleJob('preview:render', async (_e, payload) => {
 handleJob('export:run', async (_e, payload) => {
   payload.encoder = settings.load().encoder || 'cpu'; // single source of truth
   return keepAwake(() => exportVideo(payload, {
-    onProgress: (p) => win.webContents.send('export:progress', p),
-    onStatus: (s) => win.webContents.send('export:status', s),
-    onFallback: (enc) => win.webContents.send('export:status',
+    onProgress: (p) => sendToWindow('export:progress', p),
+    onStatus: (s) => sendToWindow('export:status', s),
+    onFallback: (enc) => sendToWindow('export:status',
       `${String(enc).toUpperCase()} encoding failed — finishing on the CPU.`),
   }));
 });
@@ -241,12 +270,10 @@ ipcMain.handle('cutpoints:save', async (_e, payload) => {
 handleJob('proxy:ensure', async (_e, { filePath, duration }) => {
   const s = settings.load();
   const cap = (s.proxyCacheCapGB || 0) * 1024 * 1024 * 1024;
-  // No encoder passed: proxies are always built on the CPU, and are faster and
-  // far smaller for it. See the measurements in src/proxy.js.
   return ensureProxy(filePath, {
     onProgress: (secs) =>
-      win.webContents.send('proxy:progress', duration ? Math.min(1, secs / duration) : 0),
-  }, { cacheCapBytes: cap });
+      sendToWindow('proxy:progress', duration ? Math.min(1, secs / duration) : 0),
+  }, { cacheCapBytes: cap, encoder: s.proxyEncoder });
 });
 
 // --- settings + cache + encoder ---

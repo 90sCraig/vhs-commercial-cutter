@@ -86,8 +86,8 @@ async function ensureProxy(src, hooks = {}, opts = {}) {
   }
   const tmp = `${out}.part`;
 
-  // Proxies are built on the CPU regardless of the encoder setting, which is
-  // the opposite of what you would expect. Measured on a 4h 1440x1080 capture,
+  // CPU remains the default; Settings can opt into NVIDIA encoding separately
+  // from exports. Historical measurements on a 4h 1440x1080 capture,
   // 120s slices, reading from the same network share:
   //
   //   nvenc + cuda decode     15.1s    8.0x realtime   29.7 MB
@@ -103,13 +103,14 @@ async function ensureProxy(src, hooks = {}, opts = {}) {
   // x264 is chosen over nvenc for the encode on size, not speed — they are
   // within 10% of each other. nvenc's -cq 28 is nowhere near x264's -crf 28, so
   // GPU proxies run 3.4x larger. On a 4h tape that is 3.6 GB against 1.07 GB,
-  // and the default cache is 8 GB: two tapes cached instead of seven. That part
-  // is a property of the encoders and holds on any machine.
+  // and the default cache is 8 GB: two tapes cached instead of seven. The NVIDIA
+  // option now uses the shared quality mapping rather than the old raw CQ 28.
   //
   // The speed half was measured on one machine with a fast CPU. On a weak CPU
   // hardware decode could well win, in which case re-add '-hwaccel' here — but
   // keep x264 for the encode, because the size finding stands either way.
-  const buildArgs = () => {
+  const encoder = opts.encoder === 'nvenc' ? 'nvenc' : 'cpu';
+  const buildArgs = (selectedEncoder) => {
     const args = ['-hide_banner', '-y'];
     args.push(
       '-i', src,
@@ -118,8 +119,8 @@ async function ensureProxy(src, hooks = {}, opts = {}) {
       // the timeline, which drifts out of sync with the original on VHS captures
       // that have irregular timing — so a clip would seek to the wrong content.
       '-fps_mode', 'passthrough',
-      ...videoCodecArgs('cpu', 28),
-      ...proxyGopArgs('cpu'),                       // frequent keyframes → snappy seek
+      ...videoCodecArgs(selectedEncoder, 28),
+      ...proxyGopArgs(selectedEncoder),             // frequent keyframes → snappy seek
       '-pix_fmt', 'yuv420p',
       '-c:a', 'aac', '-b:a', '96k', '-ac', '2',
       '-movflags', '+faststart',
@@ -129,13 +130,21 @@ async function ensureProxy(src, hooks = {}, opts = {}) {
     return args;
   };
 
-  // No encoder fallback chain any more: the one path is the CPU path, so there
-  // is nothing to fall back to.
+  let usedEncoder = encoder;
   try {
-    await runFfmpeg(buildArgs(), { onProgress: hooks.onProgress });
+    try {
+      await runFfmpeg(buildArgs(encoder), { onProgress: hooks.onProgress });
+    } catch (e) {
+      if (encoder === 'cpu' || e.cancelled) throw e;
+      try { fs.unlinkSync(tmp); } catch (_) {}
+      usedEncoder = 'cpu';
+      hooks.onProgress && hooks.onProgress(0);
+      hooks.onFallback && hooks.onFallback(encoder, e);
+      await runFfmpeg(buildArgs('cpu'), { onProgress: hooks.onProgress });
+    }
     fs.renameSync(tmp, out);
     if (opts.cacheCapBytes) enforceCap(opts.cacheCapBytes, out);
-    return { path: out, cached: false, encoder: 'cpu' };
+    return { path: out, cached: false, encoder: usedEncoder, fellBackToCpu: usedEncoder !== encoder };
   } catch (e) {
     try { fs.unlinkSync(tmp); } catch (_) {}
     throw e;

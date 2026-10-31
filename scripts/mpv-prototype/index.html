@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>VHS Cutter — mpv review prototype</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;background:#161918;color:#e8ebe8}body{margin:24px}h1{font-size:24px;margin:0 0 8px}p{color:#a9b0aa}button,input,select{font:inherit;background:#242a26;color:#e8ebe8;border:1px solid #46534a;border-radius:4px;padding:9px}button{cursor:pointer}button:hover{border-color:#4ee88a}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4ee88a}button:disabled{opacity:.45;cursor:default}select,input{width:100%;box-sizing:border-box}label{display:block;margin:18px 0 6px}section{margin-top:22px;border-top:1px solid #3a413d;padding-top:4px}.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#time{font:24px ui-monospace;color:#4ee88a;margin:20px 0 8px}#file{overflow-wrap:anywhere;font-size:12px}#status{min-height:24px;font-size:13px}small{color:#a9b0aa}#details{font-size:12px}
+</style></head><body>
+<h1>Review with mpv</h1><p>Playback prototype · original video, no proxy build.</p>
+<button id="open">Open tape…</button><p id="file">No tape loaded</p>
+<div id="time">0:00 / 0:00</div><div class="row"><button id="toggle" disabled>Play / pause</button><button id="back" disabled>← Frame</button><button id="forward" disabled>Frame →</button></div>
+<label for="position">Jump to time</label><input id="position" value="3:07:21" aria-describedby="seekHelp"><small id="seekHelp">Hours:minutes:seconds, minutes:seconds, or seconds.</small><div class="row"><button id="seek" disabled>Go to time</button></div>
+<section><label for="breaks">Saved commercial breaks</label><select id="breaks"><option>No saved breaks loaded</option></select><div class="row"><button id="start" disabled>Check start</button><button id="end" disabled>Check end</button></div><p>Each edge plays six seconds before and after, then stops.</p></section>
+<p id="status" role="status"></p><p id="details"></p><small>This prototype reads your existing cuts. It does not save edits or run exports. The companion window contains the native video player.</small>
+<script src="renderer.js"></script></body></html>

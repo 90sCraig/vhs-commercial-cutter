@@ -76,6 +76,15 @@
       </div>
       <div class="player-wrap">
         <video id="player" controls preload="auto"></video>
+        <div id="nativePlayerPanel" class="native-player hidden">
+          <div id="nativeVideoSurface" class="native-video-surface"><span id="nativeVideoNote">Loading video…</span></div>
+          <div class="native-transport">
+            <button id="nativeBack" class="btn btn-small" title="Step back one frame">← Frame</button>
+            <button id="nativePlay" class="btn btn-small">Play / pause</button>
+            <button id="nativeForward" class="btn btn-small" title="Step forward one frame">Frame →</button>
+            <input id="nativeScrub" aria-label="Tape position" type="range" min="0" max="1" step="0.01" value="0" />
+          </div>
+        </div>
         <div id="proxyStatus" class="proxy-status hidden">
           <span class="dot"></span>
           <span id="proxyStatusText"></span>
@@ -95,6 +104,10 @@
         </div>
       </div>
 
+      <div class="settings-row" style="margin-top:8px">
+        <span id="playbackStatus" class="muted" role="status"></span>
+        <button id="reloadPlayerBtn" class="btn btn-small" title="Reload playback without changing your cuts or rerunning detection">Reload player</button>
+      </div>
       <div class="timeline-block">
         <div class="timeline-head">
           <span id="timelineTitle">Timeline</span>
@@ -391,6 +404,10 @@
       <div id="overlayTitle" class="overlay-title">Working…</div>
       <div class="bar"><div id="overlayBar" class="bar-fill"></div></div>
       <div id="overlayStatus" class="overlay-status"></div>
+      <div class="overlay-timing">
+        <span id="overlayElapsed">Elapsed 0:00</span>
+        <span id="overlayRemaining"></span>
+      </div>
       <button id="overlayAbort" class="btn overlay-abort">Abort</button>
     </div>
   </div>
@@ -433,12 +450,26 @@
           </div>
         </div>
 
+        <h3>Video player</h3>
+        <div class="field">
+          <label for="setPlaybackEngine">Playback engine</label>
+          <select id="setPlaybackEngine"><option value="browser">Built-in player</option><option value="mpv">mpv — embedded video (beta)</option></select>
+          <small id="playbackEngineNote">Changes apply after restarting the app. mpv uses the original tape. Live preview supports color, RGB balance, denoise and sharpening. Render a sample to check all effects together.</small>
+        </div>
         <h3>Preview proxy</h3>
-        <p>On import, a small low-res copy is built so scrubbing stays fast. Export always uses your full-quality original.</p>
+        <p>Play the original directly by default. If playback or seeking struggles, enable a small low-resolution preview copy below. Building it takes time. Export always uses your full-quality original.</p>
         <label class="switch"><input id="setProxyEnabled" type="checkbox" /> <span>Build preview proxies automatically</span></label>
+        <div class="field" style="margin-top:12px">
+          <label for="setProxyEncoder">Preview processing</label>
+          <select id="setProxyEncoder" aria-describedby="proxyEncoderNote">
+            <option value="cpu">CPU — x264 (default)</option>
+            <option value="nvenc">NVIDIA GPU — NVENC</option>
+          </select>
+          <small id="proxyEncoderNote">NVIDIA uses your GPU to encode the preview; reading, decoding and resizing stay on the CPU. Speed and preview size depend on the tape and hardware. CPU works without an NVIDIA card. If GPU encoding fails, the app retries on CPU. Applies to the next uncached preview; existing previews and the current job are kept. Export quality is unchanged.</small>
+        </div>
         <label class="switch" style="margin-top:6px"><input id="setDetectOnProxy" type="checkbox" /> <span>Scan the preview when detecting commercials</span></label>
         <label class="switch" style="margin-top:6px"><input id="setHelpText" type="checkbox" /> <span>Show help text under the controls</span></label>
-        <small class="switch-note">Adds a line of explanation under each control. Also on the ⓘ button in the top bar. The “i” tooltips and the Guide work either way.</small>
+        <small class="switch-note">Adds a line of explanation under each control. Available here in Settings. The “i” tooltips and the Guide work either way.</small>
         <div class="field" style="margin-top:12px">
           <label>Keyboard shortcuts</label>
           <select id="setKeymap">
@@ -461,7 +492,7 @@
         </div>
 
         <h3>Encoder</h3>
-        <p>Used for exports, preview building, and GPU-accelerated detection. Hardware encoders are much faster but need a compatible GPU — CPU always works, and the app falls back to CPU automatically if a GPU path fails. Use “Test” to check yours.</p>
+        <p>Used for exports and short samples of your picture adjustments. Preview processing is selected separately above; commercial detection uses the CPU. Hardware encoders need a compatible GPU. If hardware encoding fails, exports retry on CPU. Use “Test” to check availability.</p>
         <div class="field">
           <label>Encoder</label>
           <select id="setEncoder">
@@ -509,8 +540,8 @@
 
         <h3>Quick start</h3>
         <ol>
-          <li><b>Open a file</b> — click <em>Open file…</em> (top-right) or drag a video onto the player. A small preview builds in the background so scrubbing is fast — watch the badge at the top-left of the video. Detection scans that preview because it's far quicker and finds the same breaks; export always uses your full-quality original.</li>
-          <li><b>Detect commercials</b> — click <em>Detect commercials</em>. It splits the tape at black-frame intervals. Silence adds confidence; clip length determines the initial <b>save</b> or <b>skip</b> guess. Review those guesses before exporting.</li>
+          <li><b>Open a file</b> — click <em>Open file…</em> in the toolbar or drag a video onto the player. mpv plays the original tape directly. Optional preview copies can be enabled in Settings; export always uses the full-quality original.</li>
+          <li><b>Find commercials</b> — open <em>Find commercials</em> in the toolbar, then start detection. It splits the tape at black-frame intervals. Silence adds confidence; clip length determines the initial <b>save</b> or <b>skip</b> guess. Review those guesses before exporting.</li>
           <li><b>Review</b> — clips appear on the timeline and in the list, colored <span class="k">green = save</span> / <span class="c">gray = skip</span>. Click one to play it, and fix any mistakes (see <em>Editing</em>).</li>
           <li><b>Choose what to export</b> — in Export, pick <em>Commercials</em> or <em>The show</em>, then <em>One merged file</em> or <em>Separate clips</em>.</li>
           <li><b>Export</b> — choose an output folder if you like, then <em>Export</em>. Files save next to your source by default.</li>
@@ -556,7 +587,7 @@
           <li><b>Audio drift</b> — shift the audio to fix lip-sync (positive = audio later).</li>
           <li><b>Normalize loudness</b> — evens quiet and loud commercials to a consistent volume (−14 LUFS, YouTube's target).</li>
         </ul>
-        <p><b>Preview these effects</b> renders six seconds from the playhead with everything applied, so you can check the result before committing to a full export.</p>
+        <p><b>Live preview</b> groups color, RGB balance, denoise/sharpen and audio timing. In mpv, turn on Live picture preview to see picture changes; audio timing previews independently. <b>Rendered sample only</b> groups torn-frame repair and loudness normalization. <b>Render 6-second sample</b> applies all enabled settings from the playhead for a combined check before export.</p>
 
         <h3>Export settings</h3>
         <ul>
@@ -578,6 +609,8 @@
     </div>
   </div>
 
+  <script src="playback.js"></script>
   <script src="renderer.js"></script>
+  <script src="workflow.js"></script>
 </body>
 </html>

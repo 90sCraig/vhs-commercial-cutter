@@ -32,3 +32,9 @@ The interface bundles unmodified Latin webfont subsets distributed by Google Fon
 Font binaries and the complete license texts are in `renderer/brand/fonts/`.
 They load locally; the application does not contact Google Fonts at runtime.
 Source: https://fonts.google.com/ and https://github.com/google/fonts.
+
+## mpv
+
+This beta bundles the unmodified MSYS2 UCRT64 mpv 0.41.0-10 executable and its imported DLLs as a separate process. mpv is GPL-2.0-or-later; each component retains its own license. Package license identifiers, pinned source and binary URLs, SHA256 checksums and build-recipe hashes are in docs/mpv-runtime-manifest.json. Runtime license notices and build records are copied under resources/mpv/licenses and resources/mpv/build-info.
+
+The corresponding-source archives, including build recipes and patches, are published as mpv-sources-0.41.0-beta.2-part*.tar on the same GitHub release as the installer. See docs/mpv-packaging.md for extraction/build instructions and docs/mpv-source-assets.json for checksums.

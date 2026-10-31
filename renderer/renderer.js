@@ -1,4 +1,38 @@
 const $ = (id) => document.getElementById(id);
+let activePlayer = null;
+function getPlayer() { return activePlayer || $('player'); }
+
+// Native video sits above Chromium, so explicitly hide it for editor dialogs.
+// Coordinates are client pixels; devicePixelRatio includes monitor DPI and zoom.
+function initNativeSurface() {
+  const slot = $('nativeVideoSurface');
+  let pending = false;
+  const update = () => {
+    pending = false;
+    const rect = slot.getBoundingClientRect();
+    const covered = [...document.querySelectorAll('.overlay, .help-modal')].some(el => !el.classList.contains('hidden'));
+    let top = rect.top;
+    for (const id of ['previewBanner', 'proxyStatus']) {
+      const el = $(id);
+      if (!el.classList.contains('hidden')) top = Math.max(top, el.getBoundingClientRect().bottom + 4);
+    }
+    window.api.playbackSurface({ x: rect.left, y: top, width: rect.width, height: Math.max(0, rect.bottom - top),
+      scale: window.devicePixelRatio, visible: !covered && !document.hidden && rect.width > 0 && rect.height > 0 });
+  };
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  new ResizeObserver(schedule).observe(slot);
+  new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, true);
+  document.addEventListener('visibilitychange', schedule);
+  window.api.onPlaybackState(data => {
+    if (data.type === 'surface-mode') {
+      $('nativeVideoNote').textContent = data.embedded ? '' : 'Video plays in the mpv window (embedding unavailable).';
+      schedule();
+    }
+  });
+  schedule();
+}
 
 const state = {
   filePath: null,
@@ -79,7 +113,7 @@ let loadSequence = 0;
 
 function sourceTime() {
   if (state.pendingSeekTime != null) return state.pendingSeekTime;
-  return clamp((state.inSamplePreview ? state.previewReturnTime : 0) + $('player').currentTime, 0, state.duration);
+  return clamp((state.inSamplePreview ? state.previewReturnTime : 0) + getPlayer().currentTime, 0, state.duration);
 }
 function saveEdits() {
   if (!state.filePath || !state.info || !state.segments.length) return true;
@@ -131,6 +165,10 @@ async function loadFile(filePath) {
     const session = await window.api.loadSession(filePath);
     if (sequence !== loadSequence || !saveEdits()) return false;
     state.pendingSeekTime = null;
+    if (playerReloadCleanup) playerReloadCleanup();
+    state.playbackSeekTarget = null;
+    state.reviewSampleMode = false;
+    boundaryPreviewSequence++;
     state.filePath = filePath;
     state.info = info;
     state.duration = info.duration;
@@ -154,13 +192,16 @@ async function loadFile(filePath) {
     resetTearNotice();
     if (session) restoreControls(session);
     applyLiveAudio();
-    const player = $('player');
+    const player = getPlayer();
     player.src = toFileUrl(filePath);
     player.classList.add('ready');
     $('playerEmpty').style.display = 'none';
+    if (player.native) $('nativePlayerPanel').classList.remove('hidden');
     if (session?.position) {
       state.pendingSeekTime = clamp(session.position, 0, info.duration);
-      player.addEventListener('loadedmetadata', function once() {
+      if (player.native) {
+        player.currentTime = state.pendingSeekTime;
+      } else player.addEventListener('loadedmetadata', function once() {
         player.removeEventListener('loadedmetadata', once);
         if (state.filePath === filePath) {
           player.currentTime = clamp(session.position, 0, info.duration);
@@ -218,9 +259,15 @@ async function buildProxyFor(filePath) {
   try {
     const res = await window.api.buildProxy(filePath, state.duration);
     if (state.filePath !== filePath) return; // user switched files meanwhile
+    if (res.fellBackToCpu) toast('NVIDIA preview encoding failed; the preview was completed using CPU.');
     state.proxyPath = res.path;
+    if (getPlayer().native) {
+      setProxyStatus('Detection preview ready', { ready: true });
+      checkTears(filePath);
+      return;
+    }
     if (state.inSamplePreview) return; // don't yank the player out of a preview
-    const player = $('player');
+    const player = getPlayer();
     const t = player.currentTime;
     const wasPlaying = !player.paused;
     player.src = toFileUrl(res.path);
@@ -336,8 +383,7 @@ function detectOpts() {
     minCommercialLen: parseInt($('minCommercial').value, 10),
     maxCommercialLen: parseInt($('maxCommercial').value, 10),
     groupGap: parseInt($('groupGap').value, 10),
-    // Repairing before the scan keeps the cuts-per-minute figure honest: a torn
-    // frame otherwise registers as two scene changes.
+    // Repair before scanning so torn frames do not interrupt black intervals.
     repairTears: $('repairTears').checked,
   };
 }
@@ -345,7 +391,7 @@ function detectOpts() {
 // Quick detection on a short window from the playhead, for tuning the sliders.
 async function runSample() {
   if (!state.filePath) return;
-  const p = $('player');
+  const p = getPlayer();
   const len = parseInt($('sampleLen').value, 10);
   const start = sourceTime();
   $('sampleResult').textContent = 'Testing…';
@@ -488,7 +534,7 @@ async function setHelpText(on) {
 // varies enough between tapes that a fixed default is wrong for some of them.
 async function runCalibrate() {
   if (!state.filePath) return;
-  $('player').pause();
+  getPlayer().pause();
   $('calibrateBtn').disabled = true;
   $('calibrateStatus').textContent = 'Calibrating…';
   showOverlay('Calibrating…', 'Sampling the tape at several sensitivities');
@@ -522,9 +568,9 @@ async function runDetect() {
   if (!state.filePath || !$('overlay').classList.contains('hidden')) return;
   if (state.hasEdits && !await window.api.confirmReplaceCuts()) return;
   const filePath = state.filePath;
-  $('player').pause();  // playback competes with the scan for disk and decode
+  getPlayer().pause();  // playback competes with the scan for disk and decode
   state.sampleBoundaries = []; state.sampleRange = null; // clear sample overlay
-  showOverlay('Detecting commercials…', 'Finding black-frame breaks and checking audio confidence');
+  showOverlay('Detecting commercials…', 'Finding black-frame breaks and checking audio confidence', true);
   setBar(0);
   try {
     const res = await window.api.detect(filePath, detectOpts());
@@ -741,21 +787,26 @@ function renderScale() {
 }
 
 function updatePlayhead() {
-  const p = $('player');
+  const p = getPlayer();
   if (!state.duration) return;
-  if (state.inSamplePreview) return; // player is on the temp sample; don't move the playhead
+  const tapeTime = sourceTime();
   // Stop at the end of a single-segment preview.
-  if (state.previewEnd != null && p.currentTime >= state.previewEnd) {
+  if (!p.native && !p.seeking && state.playbackSeekTarget == null && state.previewEnd != null && p.currentTime >= state.previewEnd) {
     p.pause();
     state.previewEnd = null;
   }
-  const pct = (p.currentTime / state.duration) * 100;
+  const pct = (tapeTime / state.duration) * 100;
   $('playhead').style.left = pct + '%';
-  $('monitorTc').textContent = fmtTC(p.currentTime);
+  $('monitorTc').textContent = fmtTC(tapeTime);
+  if (p.native) {
+    $('nativeScrub').max = state.duration;
+    $('nativeScrub').value = tapeTime;
+    $('nativePlay').textContent = p.paused ? 'Play' : 'Pause';
+  }
   // Keep the playhead in view while playing on a zoomed timeline.
   if (state.zoom > 1 && !p.paused) {
     const scroll = $('timelineScroll');
-    const x = (p.currentTime / state.duration) * scroll.scrollWidth;
+    const x = (tapeTime / state.duration) * scroll.scrollWidth;
     if (x < scroll.scrollLeft || x > scroll.scrollLeft + scroll.clientWidth) {
       scroll.scrollLeft = x - scroll.clientWidth / 2;
     }
@@ -840,7 +891,6 @@ function renderSegmentList() {
       <span class="seg-dot ${segClass(seg)}"></span>
       <span class="seg-time">${String(idx + 1).padStart(2, '0')} · ${fmtTime(seg.start)} → ${fmtTime(seg.end)}</span>
       <span class="seg-dur">${fmtDur(seg.duration)}</span>
-      <span class="seg-cuts" title="Scene changes per minute. Ads tend to cut faster than the show.">${seg.cutsPerMin == null ? '' : seg.cutsPerMin + '/min'}</span>
       <span class="seg-review">${seg.reviewStatus === 'proposed' ? 'review' : (seg.keep ? 'approved' : '')}</span>
       <span class="seg-tag ${segClass(seg)}" title="Click to switch to ${seg.keep ? 'skip' : 'save'}">${seg.keep ? 'save' : 'skip'}</span>`;
     row.addEventListener('click', () => selectSegment(seg.id, { seek: true, play: true }));
@@ -865,15 +915,37 @@ function renderReviewDeck() {
   $('nextReviewBtn').disabled = !state.segments.some((s) => s.keep && s.reviewStatus === 'proposed' && s.id !== seg.id);
 }
 
+let boundaryPreviewSequence = 0;
 function previewBoundary(side) {
   const seg = state.segments.find((s) => s.id === state.selected);
   if (!seg || !seg.keep) return;
-  if (state.inSamplePreview) exitSamplePreview();
+  const sequence = ++boundaryPreviewSequence;
+  const filePath = state.filePath;
   const edge = side === 'start' ? seg.start : seg.end;
-  const player = $('player');
+  const start = Math.max(0, edge - 6);
+  const duration = Math.min(state.duration, edge + 6) - start;
+  const sample = () => renderSamplePreview({ start, duration, boundary: true });
+  if (getPlayer().native) {
+    if (state.inSamplePreview) exitSamplePreview();
+    state.previewEnd = null;
+    getPlayer().playRange(start, Math.min(state.duration, edge + 6)).catch(e => toast(e.message, true));
+    return;
+  }
+  if (state.reviewSampleMode) return sample();
+  if (state.inSamplePreview) exitSamplePreview();
+  const player = getPlayer();
   state.previewEnd = Math.min(state.duration, edge + 6);
-  fastSeekTo(player, Math.max(0, edge - 6));
+  fastSeekTo(player, start);
   player.play().catch(() => {});
+  setTimeout(() => {
+    if (sequence !== boundaryPreviewSequence || state.filePath !== filePath || state.inSamplePreview) return;
+    if (player.seeking || player.readyState < 2 || state.playbackSeekTarget != null) {
+      player.pause();
+      state.reviewSampleMode = true;
+      toast('The tape player could not seek. Building a short sample for edge review.');
+      sample();
+    }
+  }, 10000);
 }
 
 function toggleBreakApproval() {
@@ -892,6 +964,7 @@ function nextProposedBreak() {
 }
 
 function fastSeekTo(p, t) {
+  state.playbackSeekTarget = !p.seeking && Math.abs(p.currentTime - t) < 0.001 ? null : t;
   // fastSeek (nearest-keyframe) is much snappier where supported; fall back.
   if (typeof p.fastSeek === 'function') {
     try { p.fastSeek(t); return; } catch (_) { /* fall through */ }
@@ -899,9 +972,47 @@ function fastSeekTo(p, t) {
   p.currentTime = t;
 }
 
+let playerReloadCleanup = null;
+function reloadPlayer() {
+  if (!state.filePath) return;
+  const p = getPlayer();
+  const target = state.playbackSeekTarget == null ? p.currentTime : state.playbackSeekTarget;
+  if (p.native) {
+    p.load(); p.currentTime = target;
+    p.play().catch(e => toast(e.message, true));
+    return;
+  }
+  if (playerReloadCleanup) playerReloadCleanup();
+  const source = p.currentSrc || p.src;
+  const filePath = state.filePath;
+  p.pause();
+  state.previewEnd = null;
+  state.playbackSeekTarget = target;
+  $('playbackStatus').textContent = 'Reloading playback…';
+  const restore = () => {
+    playerReloadCleanup();
+    if (state.filePath !== filePath || (p.currentSrc || p.src) !== source) return;
+    p.currentTime = target;
+    p.play().catch((e) => {
+      if (e.name !== 'AbortError') $('playbackStatus').textContent = 'Playback could not resume. Try another position or an optional preview copy.';
+    });
+  };
+  playerReloadCleanup = () => {
+    p.removeEventListener('loadedmetadata', restore);
+    playerReloadCleanup = null;
+  };
+  p.addEventListener('loadedmetadata', restore);
+  p.load();
+}
+
 // Jump to a segment and play just it, auto-pausing at its end.
 function previewSegment(seg) {
-  const p = $('player');
+  const p = getPlayer();
+  if (p.native) {
+    state.previewEnd = null;
+    p.playRange(seg.start + 0.03, seg.end).catch(e => toast(e.message, true));
+    return;
+  }
   state.previewEnd = seg.end;
   fastSeekTo(p, seg.start + 0.03);
   p.play().catch(() => {});
@@ -986,7 +1097,7 @@ function selectSegment(id, { seek = false, play = false } = {}) {
     return;
   }
   if (seg) {
-    const p = $('player');
+    const p = getPlayer();
     if (play) previewSegment(seg);
     else if (seek) { state.previewEnd = null; fastSeekTo(p, seg.start + 0.03); }
   }
@@ -1152,7 +1263,12 @@ function setOutPoint() {
 
 // Frame-accurate transport.
 function stepFrame(dir, big) {
-  const p = $('player');
+  const p = getPlayer();
+  if (p.native && !big) {
+    state.previewEnd = null;
+    p.step(dir).catch(e => toast(e.message, true));
+    return;
+  }
   const fps = (state.info && state.info.fps) ? state.info.fps : 30;
   const delta = big ? 1 : 1 / fps;
   state.previewEnd = null;
@@ -1324,7 +1440,7 @@ function toneCurve(gamma, balance, steps = 33) {
 // are measured in pixels, so a radius tuned for a 1080-line original is far too
 // strong on the 480p preview copy the player is showing.
 function previewScale() {
-  const p = $('player');
+  const p = getPlayer();
   const srcH = (state.info && state.info.height) || 0;
   if (!srcH || !p.videoHeight) return 1;
   return p.videoHeight / srcH;
@@ -1339,11 +1455,33 @@ const ENHANCE_LIVE = {
   ep: { blur: 1.4, mix: 0.62, sharpen: 1.2 },
 };
 
+let nativeEffectsTimer = null;
+let nativeEffectsRevision = 0;
 function applyLiveColor() {
-  const p = $('player');
+  const p = getPlayer();
   const c = colorSettings();
   const en = ENHANCE_LIVE[$('enhancePreset').value] || null;
-
+  if (p.native) {
+    const note = $('liveNote');
+    const revision = ++nativeEffectsRevision;
+    clearTimeout(nativeEffectsTimer);
+    const enabled = !state.inSamplePreview && !!$('nativeLiveEffects')?.checked;
+    note.textContent = state.inSamplePreview ? 'Playing the rendered effects sample.' : enabled
+      ? 'Live color and denoise/sharpen preview. Repair and loudness need a rendered sample. If playback slows, turn live preview off.'
+      : 'Showing the original picture. Enable live preview to compare your adjustments.';
+    note.classList.remove('hidden');
+    if (!p.id) return;
+    const sourceId = p.id;
+    nativeEffectsTimer = setTimeout(() => {
+      if (sourceId !== p.id || revision !== nativeEffectsRevision) return;
+      p.effects({ enabled, color: c, enhance: $('enhancePreset').value }).catch(() => {
+        if (sourceId === p.id && revision === nativeEffectsRevision) {
+          note.textContent = 'Live preview is unavailable for this video. Use Preview these effects instead.';
+        }
+      });
+    }, enabled ? 120 : 0);
+    return;
+  }
   // A rendered sample already has everything baked in; filtering it again would
   // apply each effect twice.
   if (state.inSamplePreview || (!c.enabled && !en)) {
@@ -1429,7 +1567,7 @@ let audioGraph = null;
 
 function ensureAudioGraph() {
   if (audioGraph) return audioGraph;
-  const p = $('player');
+  const p = getPlayer();
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const src = ctx.createMediaElementSource(p);
@@ -1445,6 +1583,11 @@ function ensureAudioGraph() {
 
 function applyLiveAudio() {
   const ms = parseInt($('audioDrift').value, 10) || 0;
+  if (getPlayer().native) {
+    getPlayer().audioDelay(state.inSamplePreview ? 0 : ms / 1000).catch(() => {});
+    $('driftNote').classList.add('hidden');
+    return;
+  }
   const note = $('driftNote');
   if (note) {
     note.textContent = ms < 0
@@ -1475,12 +1618,14 @@ function updateLiveNote(colorOn, enhanceOn) {
 }
 
 // Render a short sample with the full pipeline and play it in the player.
-async function renderSamplePreview() {
+let samplePreviewSequence = 0;
+async function renderSamplePreview(options = {}) {
   if (!state.filePath) return;
-  const p = $('player');
+  const sequence = ++samplePreviewSequence;
+  const p = getPlayer();
   const filePath = state.filePath;
-  const start = state.inSamplePreview ? state.previewReturnTime : sourceTime();
-  if (!state.inSamplePreview) state.previewReturnTime = start;
+  const boundary = options.boundary === true;
+  const start = boundary ? options.start : (state.inSamplePreview ? state.previewReturnTime : sourceTime());
   $('previewSampleBtn').disabled = true;
   setProxyStatus('Rendering preview…', { spinning: true });
   try {
@@ -1490,43 +1635,54 @@ async function renderSamplePreview() {
       // the proxy: the point is to show exactly what export will produce.
       input: filePath,
       start,
-      duration: 6,
-      correction: colorSettings(),
-      enhance: $('enhancePreset').value,
-      repairTears: $('repairTears').checked,
+      duration: boundary ? options.duration : 6,
+      correction: boundary ? { enabled: false } : colorSettings(),
+      enhance: boundary ? 'off' : $('enhancePreset').value,
+      repairTears: !boundary && $('repairTears').checked,
       layout: { frame: 'source' }, // focus on color/restore/audio
       quality: exportQuality(),
-      audioDriftMs: parseInt($('audioDrift').value, 10),
-      normalizeAudio: $('normalizeAudio').checked,
+      audioDriftMs: boundary ? 0 : parseInt($('audioDrift').value, 10),
+      normalizeAudio: !boundary && $('normalizeAudio').checked,
     });
-    if (state.filePath !== filePath) return;
+    if (state.filePath !== filePath || sequence !== samplePreviewSequence) return;
+    state.previewReturnTime = start;
+    state.pendingSeekTime = null;
+    state.previewEnd = null;
+    state.playbackSeekTarget = null;
     state.inSamplePreview = true;
     applyLiveAudio();
     p.style.filter = ''; // effects are baked into the render
     p.src = toFileUrl(out);
-    p.addEventListener('loadedmetadata', function once() {
+    if (p.native) p.play().catch(e => toast(e.message, true));
+    else p.addEventListener('loadedmetadata', function once() {
       p.removeEventListener('loadedmetadata', once);
       p.play().catch(() => {});
     });
     $('previewBanner').classList.remove('hidden');
+    $('previewBannerText').textContent = boundary ? `Reviewing boundary sample · ${fmtTime(start)}–${fmtTime(start + options.duration)}` : 'Previewing processed sample';
     setProxyStatus('');
   } catch (e) {
+    if (sequence !== samplePreviewSequence || state.filePath !== filePath) return;
     toast('Preview failed: ' + e.message, true);
     setProxyStatus('');
   } finally {
-    $('previewSampleBtn').disabled = false;
+    if (sequence === samplePreviewSequence) $('previewSampleBtn').disabled = false;
   }
 }
 
 function exitSamplePreview() {
-  const p = $('player');
+  samplePreviewSequence++;
+  $('previewSampleBtn').disabled = false;
+  const p = getPlayer();
   state.inSamplePreview = false;
   $('previewBanner').classList.add('hidden');
-  const back = state.proxyPath || state.filePath;
+  const back = p.native ? state.filePath : (state.proxyPath || state.filePath);
   const t = state.previewReturnTime;
   state.pendingSeekTime = t;
   p.src = toFileUrl(back);
-  p.addEventListener('loadedmetadata', function once() {
+  if (p.native) {
+    p.currentTime = t;
+  } else p.addEventListener('loadedmetadata', function once() {
     p.removeEventListener('loadedmetadata', once);
     try { p.currentTime = t; } catch (_) {}
     state.pendingSeekTime = null;
@@ -1634,7 +1790,7 @@ async function runExport() {
     outputDir,
     baseName: exportBaseName(),
   };
-  $('player').pause();  // playback competes with the encode for disk and decode
+  getPlayer().pause();  // playback competes with the encode for disk and decode
   showOverlay('Exporting…', 'Preparing');
   setBar(0);
   try {
@@ -1650,7 +1806,36 @@ async function runExport() {
 }
 
 // ---- overlay ----------------------------------------------------------
-function showOverlay(title, status) {
+let overlayTiming = null;
+let overlayTimer = null;
+
+function updateOverlayTiming() {
+  if (!overlayTiming) return;
+  const now = performance.now();
+  const elapsed = (now - overlayTiming.started) / 1000;
+  $('overlayElapsed').textContent = `Elapsed ${fmtTime(elapsed)}`;
+  let remaining = '';
+  if (overlayTiming.estimate) {
+    const seconds = (now - overlayTiming.estimateStarted) / 1000;
+    const p = overlayTiming.progress;
+    if (p >= 1) remaining = 'Finishing…';
+    else if (seconds < 10 || p <= 0) remaining = 'Remaining: estimating…';
+    else if (now - overlayTiming.lastUpdated > 15000) remaining = 'Remaining: recalculating…';
+    else {
+      const total = seconds / p;
+      remaining = `About ${fmtTime(Math.max(1, Math.ceil(total - seconds)))} remaining`;
+    }
+  }
+  $('overlayRemaining').textContent = remaining;
+}
+
+function showOverlay(title, status, estimate = false) {
+  if (overlayTimer !== null) clearInterval(overlayTimer);
+  const now = performance.now();
+  overlayTiming = { started: now, estimateStarted: now, lastUpdated: now, progress: 0, estimate };
+  $('overlayBar').style.width = '0%';
+  updateOverlayTiming();
+  overlayTimer = setInterval(updateOverlayTiming, 1000);
   $('overlayTitle').textContent = title;
   $('overlayStatus').textContent = status || '';
   const abort = $('overlayAbort');
@@ -1658,8 +1843,22 @@ function showOverlay(title, status) {
   abort.textContent = 'Abort';
   $('overlay').classList.remove('hidden');
 }
-function hideOverlay() { $('overlay').classList.add('hidden'); }
-function setBar(p) { $('overlayBar').style.width = Math.round((p || 0) * 100) + '%'; }
+function hideOverlay() {
+  $('overlay').classList.add('hidden');
+  if (overlayTimer !== null) clearInterval(overlayTimer);
+  overlayTimer = null;
+  overlayTiming = null;
+}
+function setBar(p) {
+  p = Number.isFinite(p) ? Math.max(0, Math.min(1, p)) : 0;
+  $('overlayBar').style.width = Math.round(p * 100) + '%';
+  if (!overlayTiming) return;
+  const now = performance.now();
+  if (p < overlayTiming.progress) overlayTiming.estimateStarted = now;
+  if (p !== overlayTiming.progress) overlayTiming.lastUpdated = now;
+  overlayTiming.progress = p;
+  updateOverlayTiming();
+}
 
 // ---- wiring -----------------------------------------------------------
 function bindSlider(id, outId, fmt) {
@@ -1833,6 +2032,12 @@ async function initSettings() {
   state.settings = await window.api.getSettings();
   initTheme();
   $('setProxyEnabled').checked = state.settings.proxyEnabled;
+  $('setPlaybackEngine').value = state.settings.playbackEngine || 'browser';
+  $('setPlaybackEngine').addEventListener('change', async () => {
+    state.settings = await window.api.setSettings({ playbackEngine: $('setPlaybackEngine').value });
+    toast('Video player saved. Restart the app to apply it.');
+  });
+  $('setProxyEncoder').value = state.settings.proxyEncoder === 'nvenc' ? 'nvenc' : 'cpu';
   $('setDetectOnProxy').checked = state.settings.detectOnProxy !== false;
   $('setExperimental').checked = state.settings.experimental === true;
   $('setHelpText').checked = state.settings.showHelpText !== false;
@@ -1879,6 +2084,10 @@ async function initSettings() {
 
   $('setProxyEnabled').addEventListener('change', async () => {
     state.settings = await window.api.setSettings({ proxyEnabled: $('setProxyEnabled').checked });
+  });
+  $('setProxyEncoder').addEventListener('change', async () => {
+    state.settings = await window.api.setSettings({ proxyEncoder: $('setProxyEncoder').value });
+    toast('Preview processing saved — applies to the next uncached preview.');
   });
   $('setDetectOnProxy').addEventListener('change', async () => {
     state.settings = await window.api.setSettings({ detectOnProxy: $('setDetectOnProxy').checked });
@@ -1948,7 +2157,20 @@ function initUpdates() {
   window.api.onUpdateError(() => { /* stay quiet; manual check reports errors */ });
 }
 
-function init() {
+async function init() {
+  const capabilities = await window.api.playbackCapabilities();
+  const saved = window.api.settingsSync();
+  if ((saved.playbackEngine === 'mpv' || capabilities.requested) && capabilities.mpv) {
+    activePlayer = new window.NativePlayer($('player'), window.api);
+    $('player').classList.add('hidden');
+    initNativeSurface();
+  } else if (saved.playbackEngine === 'mpv') {
+    $('playbackStatus').textContent = 'mpv is unavailable. Using the built-in player.';
+  }
+  if (!capabilities.mpv) {
+    $('setPlaybackEngine').querySelector('option[value="mpv"]').disabled = true;
+    $('playbackEngineNote').textContent = 'mpv is not installed in this build. The built-in player is available.';
+  }
   initHelp();
   initSettings();
   initUpdates();
@@ -2064,7 +2286,7 @@ function init() {
     }
     const action = activeKeymap().keys[e.key.toLowerCase()];
     const run = KEY_ACTIONS[action];
-    if (run) run(e, $('player'));
+    if (run) run(e, getPlayer());
   });
 
   // color toggle
@@ -2078,7 +2300,7 @@ function init() {
   // Enhance picker has to re-run the chain like the sliders do.
   $('enhancePreset').addEventListener('change', applyLiveColor);
   // previewScale() needs videoHeight, which is only known once metadata lands.
-  $('player').addEventListener('loadedmetadata', applyLiveColor);
+  getPlayer().addEventListener('loadedmetadata', applyLiveColor);
   $('audioDrift').addEventListener('input', applyLiveAudio);
 
   document.querySelectorAll('input[name=mode]').forEach((r) =>
@@ -2117,9 +2339,28 @@ function init() {
   bindSlider('audioDrift', 'driftOut', (v) => `${v} ms`);
 
   // player playhead
-  const player = $('player');
+  const player = getPlayer();
+  $('reloadPlayerBtn').addEventListener('click', reloadPlayer);
+  $('nativePlay').addEventListener('click', () => player.paused ? player.play().catch(e => toast(e.message, true)) : player.pause());
+  $('nativeBack').addEventListener('click', () => stepFrame(-1, false));
+  $('nativeForward').addEventListener('click', () => stepFrame(1, false));
+  $('nativeScrub').addEventListener('change', () => {
+    const t = Number($('nativeScrub').value);
+    state.previewEnd = null;
+    if (state.inSamplePreview) { state.previewReturnTime = t; exitSamplePreview(); }
+    else player.currentTime = t;
+  });
+  player.addEventListener('seeked', () => {
+    state.playbackSeekTarget = null;
+    if (player.native) state.pendingSeekTime = null;
+    $('playbackStatus').textContent = '';
+  });
+  player.addEventListener('playing', () => { $('playbackStatus').textContent = ''; });
+  player.addEventListener('waiting', () => { $('playbackStatus').textContent = 'Waiting for video… If it stays stuck, use Reload player.'; });
+  player.addEventListener('error', () => { $('playbackStatus').textContent = player.error?.message || 'Playback failed. Use Reload player to retry; your cuts are kept.'; });
   player.addEventListener('timeupdate', updatePlayhead);
   player.addEventListener('loadedmetadata', () => {
+    if (player.native) applyLiveAudio();
     if (!state.duration && player.duration) { state.duration = player.duration; renderTimeline(); }
   });
 

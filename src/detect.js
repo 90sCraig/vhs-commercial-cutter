@@ -25,27 +25,10 @@ const DEFAULTS = {
   minCommercialLen: 8, // s: shorter content stays in the list, skipped for review
   maxCommercialLen: 360, // s: a content segment shorter than this is guessed commercial
   groupGap: 7, // s: join consecutive ad candidates across short transitions
-  // Scene-change rate, measured per segment and reported as cutsPerMin. Ads cut
-  // faster than programs, and on a test tape the gap was real (26.8/min across a
-  // known ad block vs 10.3-11.7 across program). It is NOT used to classify:
-  // length already got every segment right there, and no threshold pair moved
-  // anything without being fitted to that one tape. Kept because it costs
-  // almost nothing in the existing pass and is what any future tuning needs.
-  sceneDetect: true, // set false to skip scdet entirely
-  sceneThreshold: 10, // scdet t= (higher = fewer detections)
   calibrateWindow: 1200, // s: how much tape to sample when calibrating
 };
 
-function parseEvents(line, black, silence, scenes) {
-  // scdet logs one line per detected cut:
-  //   [scdet @ ...] lavfi.scd.score: 31.463, lavfi.scd.time: 18
-  if (scenes) {
-    const sc = line.match(/lavfi\.scd\.time:\s*(-?\d+(?:\.\d+)?)/);
-    if (sc) {
-      const t = parseFloat(sc[1]);
-      if (Number.isFinite(t) && t >= 0) scenes.push(t);
-    }
-  }
+function parseEvents(line, black, silence) {
   // blackdetect prints black_start and black_end together on ONE line:
   //   black_start:18 black_end:20 black_duration:2
   const bs = line.match(/black_start:(\d+(?:\.\d+)?)/);
@@ -92,20 +75,8 @@ function buildBoundaries(black, silence, opts) {
   return boundaries;
 }
 
-// Cuts per minute inside [start, end), from the sorted scene-change times.
-function cutRate(scenes, start, end) {
-  const len = end - start;
-  if (!scenes || !scenes.length || len <= 0) return null;
-  let n = 0;
-  for (const t of scenes) {
-    if (t >= end) break;
-    if (t >= start) n += 1;
-  }
-  return (n / len) * 60;
-}
-
 // Turn boundaries into content segments between them.
-function buildSegments(boundaries, duration, opts, scenes) {
+function buildSegments(boundaries, duration, opts) {
   // With no boundaries there is no evidence to classify a whole recording.
   if (!boundaries.length) {
     return duration > 0
@@ -122,7 +93,6 @@ function buildSegments(boundaries, duration, opts, scenes) {
   const pushSeg = (start, end) => {
     const len = end - start;
     if (len <= 0) return; // never create empty clips
-    const rate = cutRate(scenes, start, end);
     segs.push({
       id: id++,
       start,
@@ -131,7 +101,6 @@ function buildSegments(boundaries, duration, opts, scenes) {
       // Duration is a guess, not recognition. Preserve short content for manual
       // review instead of removing it from both export targets.
       keep: len >= opts.minCommercialLen && len < opts.maxCommercialLen,
-      cutsPerMin: rate == null ? null : Math.round(rate * 10) / 10,
       confidentBoundary: openedConfident,
     });
   };
@@ -154,7 +123,7 @@ function buildSegments(boundaries, duration, opts, scenes) {
 // only proposes them: every commercial interval starts as `proposed` until the
 // editor checks both edges. The complement is rebuilt as program material so
 // every source frame belongs to one side of the edit decision list.
-function buildBreakTimeline(spots, duration, opts, scenes) {
+function buildBreakTimeline(spots, duration, opts) {
   const runs = [];
   for (let i = 0; i < spots.length; i++) {
     if (!spots[i].keep) continue;
@@ -180,10 +149,6 @@ function buildBreakTimeline(spots, duration, opts, scenes) {
       endEvidence: endSeg.end >= duration
         ? 'recording edge'
         : (after?.confidentBoundary ? 'black + quiet' : 'black'),
-      cutsPerMin: (() => {
-        const rate = cutRate(scenes, startSeg.start, endSeg.end);
-        return rate == null ? null : Math.round(rate * 10) / 10;
-      })(),
     });
     i = last;
   }
@@ -203,35 +168,22 @@ function buildBreakTimeline(spots, duration, opts, scenes) {
   return timeline;
 }
 
-// One analysis pass: decode the file and collect black, silence and scene-cut
-// events. Shared by detect() and calibrate(). Decoding can be GPU-accelerated;
+// One analysis pass collects black and silence events for detection and
+// calibration. Decoding can be GPU-accelerated;
 // if that path fails we retry on plain CPU decode.
 async function scanEvents(filePath, opts, duration, hooks = {}, range = null) {
   const black = [];
   const silence = [];
-  const scenes = [];
 
-  // Repair torn frames before anything measures them. A torn frame differs
-  // hugely from both its neighbors, so scdet counts it as a cut — on an
-  // affected tape the rate read 36/min against 6/min once repaired, which makes
-  // the commercials-cut-faster comparison worse than useless. It also stops a
-  // tear breaking an otherwise continuous run of black.
-  //
-  // This costs real time: 3.6x the scan, measured both at full resolution and
-  // on a 480p proxy (1.6s -> 5.7s over 180s of tape). Accepted because it is
-  // gated on a defect the tape either has or does not — the flag is only set
-  // when src/tears.js finds tearing, so a clean capture pays nothing, and an
-  // affected one is choosing a slower scan over a figure wrong by 6x.
+  // Repair torn frames when requested so tears do not break a continuous
+  // black interval. Clean captures skip this additional processing.
   let vf = opts.repairTears ? 'tmedian=radius=1,' : '';
   vf += `blackdetect=d=${opts.blackDuration}:pix_th=${opts.blackThreshold}`;
-  // scdet logs a line per cut and passes every frame through, so progress
-  // reporting is unaffected.
-  if (opts.sceneDetect) vf += `,scdet=t=${opts.sceneThreshold}`;
   const af = `silencedetect=n=${opts.silenceDb}dB:d=${opts.silenceDuration}`;
   const NUL = process.platform === 'win32' ? 'NUL' : '/dev/null';
 
   const runPass = (hwaccel) => {
-    black.length = 0; silence.length = 0; scenes.length = 0;
+    black.length = 0; silence.length = 0;
     const args = ['-hide_banner'];
     if (hwaccel) args.push('-hwaccel', hwaccel);
     // -ss before -i = fast seek; timestamps come back relative to the slice
@@ -241,7 +193,7 @@ async function scanEvents(filePath, opts, duration, hooks = {}, range = null) {
     if (range) args.push('-t', String(range.duration));
     args.push('-vf', vf, '-af', af, '-f', 'null', NUL);
     return runFfmpeg(args, {
-      onLine: (line) => parseEvents(line, black, silence, scenes),
+      onLine: (line) => parseEvents(line, black, silence),
       onProgress: (secs) => {
         if (hooks.onProgress && duration) hooks.onProgress(Math.min(1, secs / duration));
       },
@@ -260,10 +212,8 @@ async function scanEvents(filePath, opts, duration, hooks = {}, range = null) {
     // Slice-relative timestamps back to absolute timeline positions.
     for (const b of black) { b.start += range.start; if (b.end != null) b.end += range.start; }
     for (const s of silence) { s.start += range.start; if (s.end != null) s.end += range.start; }
-    for (let i = 0; i < scenes.length; i++) scenes[i] += range.start;
   }
-  scenes.sort((a, b) => a - b);
-  return { black, silence, scenes };
+  return { black, silence };
 }
 
 async function detect(filePath, userOpts = {}, hooks = {}) {
@@ -271,10 +221,10 @@ async function detect(filePath, userOpts = {}, hooks = {}) {
   const info = await ffprobeInfo(filePath);
   const duration = info.duration;
 
-  const { black, silence, scenes } = await scanEvents(filePath, opts, duration, hooks);
+  const { black, silence } = await scanEvents(filePath, opts, duration, hooks);
   const boundaries = buildBoundaries(black, silence, opts);
-  const spotCandidates = buildSegments(boundaries, duration, opts, scenes);
-  const segments = buildBreakTimeline(spotCandidates, duration, opts, scenes);
+  const spotCandidates = buildSegments(boundaries, duration, opts);
+  const segments = buildBreakTimeline(spotCandidates, duration, opts);
 
   return {
     info,
@@ -284,7 +234,6 @@ async function detect(filePath, userOpts = {}, hooks = {}) {
     stats: {
       blackEvents: black.length,
       silenceEvents: silence.length,
-      sceneChanges: scenes.length,
       confidentBoundaries: boundaries.filter((b) => b.confident).length,
       spotCandidates: spotCandidates.filter((s) => s.keep).length,
       proposedBreaks: segments.filter((s) => s.keep).length,
@@ -334,7 +283,7 @@ function pickThreshold(rungs, floor = 0.7, minAdded = 5) {
 
 // Sample a window of tape at each rung and report the threshold that suits it.
 async function calibrate(filePath, userOpts = {}, hooks = {}) {
-  const opts = { ...DEFAULTS, ...userOpts, sceneDetect: false };
+  const opts = { ...DEFAULTS, ...userOpts };
   const info = await ffprobeInfo(filePath);
   const duration = info.duration || 0;
 

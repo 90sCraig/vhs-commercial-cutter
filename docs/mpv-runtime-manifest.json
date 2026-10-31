@@ -1,0 +1,2530 @@
+{
+  "provider": "MSYS2 UCRT64",
+  "mpv": "0.41.0-10",
+  "packages": [
+    {
+      "name": "mingw-w64-ucrt-x86_64-mpv",
+      "version": "0.41.0-10",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpv-0.41.0-10-any.pkg.tar.zst",
+      "binarySha256": "337340960cb05d9b27d5d897cdbbe38cba5605a860aae95f94bea18522507e88",
+      "source": {
+        "base": "mingw-w64-mpv",
+        "version": "0.41.0-10",
+        "file": "mingw-w64-mpv-0.41.0-10.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-mpv-0.41.0-10.src.tar.zst",
+        "sha256": "0cb95c02412a7f8369743269536f2a8d5a54d77dbf2dcc2ba04c07cd46a8a8f8"
+      },
+      "recipeSha256": "a081b45bad7bfef47d15837871821cb519f195c03c945ff1fabed975e41c0b4f",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libarchive",
+      "version": "3.8.10-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libarchive-3.8.10-1-any.pkg.tar.zst",
+      "binarySha256": "60f89dfd32994e5f0c6c4a090dc7fe201b10d06bf154aaffdde39a960825b39b",
+      "source": {
+        "base": "mingw-w64-libarchive",
+        "version": "3.8.10-1",
+        "file": "mingw-w64-libarchive-3.8.10-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libarchive-3.8.10-1.src.tar.zst",
+        "sha256": "973d94ef70a58d6a407fa0b58c27262a8912134c5169d2249512fe058d961a08"
+      },
+      "recipeSha256": "5038f529f7fbec9fcf1beb362ab9c6af0e6a82a757a35472e95250c16ce09de3",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libb2",
+      "version": "0.98.1-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libb2-0.98.1-3-any.pkg.tar.zst",
+      "binarySha256": "dfb554635119d3c46adb00c9d0c589bb38d1cb0781b10ecf31de07ce388bd0c0",
+      "source": {
+        "base": "mingw-w64-libb2",
+        "version": "0.98.1-3",
+        "file": "mingw-w64-libb2-0.98.1-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libb2-0.98.1-3.src.tar.zst",
+        "sha256": "2069710882bfe0b70872b32c558af9895a37f742a11e0cb15f80dd7eedaf5717"
+      },
+      "recipeSha256": "4fac8e4a8ec613dd5039cfc220f501922764f4832364e77ba901ef19c81bc3f5",
+      "licenses": [
+        "custom:CC0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-bzip2",
+      "version": "1.0.8-4",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+      "binarySha256": "f03a2174034ddd2d96cecd34f617c5f8e2ef86c812b8d2bb3b8875257f2c8bfa",
+      "source": {
+        "base": "mingw-w64-bzip2",
+        "version": "1.0.8-4",
+        "file": "mingw-w64-bzip2-1.0.8-4.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-bzip2-1.0.8-4.src.tar.zst",
+        "sha256": "fd9360917314d1cbccb3cb15ed8450d1e56b8a9f733b606504aba52c52159e54"
+      },
+      "recipeSha256": "a82348d211ec09835b8d77de2e98d3153831a9389cdaf6cb8cfadf711096aa24",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libiconv",
+      "version": "1.19-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libiconv-1.19-1-any.pkg.tar.zst",
+      "binarySha256": "9a500f38c2b91808741c62fae746b3e9110b33a1ecf5c30fa0c66dbedddf7e16",
+      "source": {
+        "base": "mingw-w64-libiconv",
+        "version": "1.19-1",
+        "file": "mingw-w64-libiconv-1.19-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libiconv-1.19-1.src.tar.zst",
+        "sha256": "74428280c17094da5b702c29b2e1a0abae59556ea5dfdd65705cc8ccc1e000fb"
+      },
+      "recipeSha256": "9b3212d06910560fb59e017e0b73a29d392a5082d3a47a613e61509bd7dcd475",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later",
+        "documentation:spdx:GPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-lz4",
+      "version": "1.10.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lz4-1.10.0-1-any.pkg.tar.zst",
+      "binarySha256": "00a807df81a4b7e82445178b8625962ed592cf1f0a08a8e04c8b9338c4362638",
+      "source": {
+        "base": "mingw-w64-lz4",
+        "version": "1.10.0-1",
+        "file": "mingw-w64-lz4-1.10.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-lz4-1.10.0-1.src.tar.zst",
+        "sha256": "d5cccad7b20a3e5d0cd59ebb6abb0819e8fe21c1cda4c2427161bbd416e9c08d"
+      },
+      "recipeSha256": "e8780f865620673525e38b992561193c841a9927ac4f81d8b3f5f6ce0534f0a4",
+      "licenses": [
+        "BSD",
+        "GPL2"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-xz",
+      "version": "5.8.4-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xz-5.8.4-1-any.pkg.tar.zst",
+      "binarySha256": "a9d771f816d8c0c5bde152ffb27a687ede91079b8e77e5b8297efa3b5a835934",
+      "source": {
+        "base": "mingw-w64-xz",
+        "version": "5.8.4-1",
+        "file": "mingw-w64-xz-5.8.4-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-xz-5.8.4-1.src.tar.zst",
+        "sha256": "b8acbc56b2bfe08df7bffff423f3bf07ee85dbec4e07416017ab04c8afb9d13e"
+      },
+      "recipeSha256": "b93950051015573095f0d9cd50428ed6dd80d726c2786a2eeef005257888b3ba",
+      "licenses": [
+        "spdx:0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zlib",
+      "version": "1.3.2-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.3.2-3-any.pkg.tar.zst",
+      "binarySha256": "130e6ef04c654fc2150a177600aa5ed0035087665a893479d2c85ba7485d5704",
+      "source": {
+        "base": "mingw-w64-zlib",
+        "version": "1.3.2-3",
+        "file": "mingw-w64-zlib-1.3.2-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-zlib-1.3.2-3.src.tar.zst",
+        "sha256": "4b7839ab2826d3e3d27fe46150d2180a1f561f4d03c9e82aeb4b056180561f00"
+      },
+      "recipeSha256": "64c6315e3825a295aa82c3218017d5a700381711bfc58a5cbceb9f6bc685b55e",
+      "licenses": [
+        "spdx:Zlib"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zstd",
+      "version": "1.5.7-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zstd-1.5.7-2-any.pkg.tar.zst",
+      "binarySha256": "dbdb8427280046a2b41697780aa4c52983b708082b0da4755951dc3bea96ca89",
+      "source": {
+        "base": "mingw-w64-zstd",
+        "version": "1.5.7-2",
+        "file": "mingw-w64-zstd-1.5.7-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-zstd-1.5.7-2.src.tar.zst",
+        "sha256": "306797282df799e95d550e6d0bb4b0a7b848027b8e13893a24236e060837c217"
+      },
+      "recipeSha256": "ef88e168f729b6e57bdccb8d566a1cbc1b0b1fd4ef86b26cc4c441236e496388",
+      "licenses": [
+        "spdx:BSD-3-Clause OR GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libass",
+      "version": "0.17.5-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libass-0.17.5-1-any.pkg.tar.zst",
+      "binarySha256": "4385fd47a77784478878f0f03f2d9afa59a5ac71facb7cad1dfe19c555e75762",
+      "source": {
+        "base": "mingw-w64-libass",
+        "version": "0.17.5-1",
+        "file": "mingw-w64-libass-0.17.5-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libass-0.17.5-1.src.tar.zst",
+        "sha256": "4a68edae2c1454ffcf7cf0a6fccf6930c876caa5fe2422cdb0b34d1fc0f5fb03"
+      },
+      "recipeSha256": "7a5bd281e45fe9261942c547ccc94d196b837e754d55fe7db73b713626848527",
+      "licenses": [
+        "spdx:ISC"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-fontconfig",
+      "version": "2.18.3-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-fontconfig-2.18.3-1-any.pkg.tar.zst",
+      "binarySha256": "d0b364f3ee37e3b6f6c136688ce8fa909bb6d8a69df7e08de1aa40870d9e1d60",
+      "source": {
+        "base": "mingw-w64-fontconfig",
+        "version": "2.18.3-1",
+        "file": "mingw-w64-fontconfig-2.18.3-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-fontconfig-2.18.3-1.src.tar.zst",
+        "sha256": "7df65dbf84397f4f71c6aa0bd39fac93f839d6b87f04a935773b69828740230d"
+      },
+      "recipeSha256": "d4e67fa58f28fdf5fe6600f8fc474a8024e7410258fbd6f607f298ce449159fc",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgcc",
+      "version": "16.2.0-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-6-any.pkg.tar.zst",
+      "binarySha256": "80b2497f019977dd9528b1abc8621b1328a0115ab1f724047ccbb56bf323f11d",
+      "source": {
+        "base": "mingw-w64-gcc",
+        "version": "16.2.0-6",
+        "file": "mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8"
+      },
+      "recipeSha256": "1a123ea062e01beb611c4375999492b0f41ef2d92d03e38cb29e7c23e855ad45",
+      "licenses": [
+        "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libwinpthread",
+      "version": "14.0.0.r569.g34eeafb7d-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r569.g34eeafb7d-1-any.pkg.tar.zst",
+      "binarySha256": "b4ebe2826e848c5e790e06ea7b37d3e0594e005f42382b0506886f17df8127da",
+      "source": {
+        "base": "mingw-w64-winpthreads",
+        "version": "14.0.0.r569.g34eeafb7d-1",
+        "file": "mingw-w64-winpthreads-14.0.0.r569.g34eeafb7d-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r569.g34eeafb7d-1.src.tar.zst",
+        "sha256": "8f43ac029183d5afea64dfbb4692729bd7fd8c087de550d32deab1d061fe2a36"
+      },
+      "recipeSha256": "ce977f0a06848c55cfdea7bdcbaa49036ca204eb4f1a1d11788712d355996367",
+      "licenses": [
+        "spdx:MIT AND BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gettext-runtime",
+      "version": "1.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+      "binarySha256": "ba693dda4ac375af76ce481ff3a6e7481286546cc7dc6d56c7021dae34084157",
+      "source": {
+        "base": "mingw-w64-gettext",
+        "version": "1.0-1",
+        "file": "mingw-w64-gettext-1.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+        "sha256": "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e"
+      },
+      "recipeSha256": "853ef80a50588f29355722a4513f24cf1a5f8de06e0b5ee326580464db539741",
+      "licenses": [
+        "spdx:GPL-3.0-or-later AND LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-expat",
+      "version": "2.9.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-expat-2.9.0-1-any.pkg.tar.zst",
+      "binarySha256": "f52364dc874009316e1ee1fe46ee89784594b80d10cbcc1cc856945d575308e0",
+      "source": {
+        "base": "mingw-w64-expat",
+        "version": "2.9.0-1",
+        "file": "mingw-w64-expat-2.9.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-expat-2.9.0-1.src.tar.zst",
+        "sha256": "014a4b1949f65f053a9774712994db89fea290516f1c1849bbbbf7316ee1606b"
+      },
+      "recipeSha256": "8b6b557484ff6360d8e705cda08d58508430cbf6d2f1b7c00f6e481925b959bb",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-freetype",
+      "version": "2.15.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-freetype-2.15.0-1-any.pkg.tar.zst",
+      "binarySha256": "a9a691f71d1a553099c54ca666e611abfb2b4ff08dae24f2a5af72e22a7e5feb",
+      "source": {
+        "base": "mingw-w64-freetype",
+        "version": "2.15.0-1",
+        "file": "mingw-w64-freetype-2.15.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-freetype-2.15.0-1.src.tar.zst",
+        "sha256": "2f09c60b72bd249642d055aa5a34edf2577392e592415f3f4730dd37990b47ad"
+      },
+      "recipeSha256": "c1cd68a207ce2737a8938a9aa599bd5d78bddb7cfd410f49be8eac9f6d1e4793",
+      "licenses": [
+        "spdx:GPL-2.0-or-later OR FTL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-brotli",
+      "version": "1.2.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-brotli-1.2.1-1-any.pkg.tar.zst",
+      "binarySha256": "e3257d4303fc0aca4c64f702d4c8cd766a321351c5e61927631c30bfdf2e7536",
+      "source": {
+        "base": "mingw-w64-brotli",
+        "version": "1.2.1-1",
+        "file": "mingw-w64-brotli-1.2.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-brotli-1.2.1-1.src.tar.zst",
+        "sha256": "3dfc69b88a111ef4809928e81d4cb650ea9c7ba5da4ebd1bf28d6effdeeb6bd6"
+      },
+      "recipeSha256": "3374f7dde2e0891a553b42b7dc43940dfe6b076cc354b78b8ae656d170fe97ac",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-harfbuzz",
+      "version": "15.0.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-harfbuzz-15.0.0-1-any.pkg.tar.zst",
+      "binarySha256": "3f9abf2efe4e0380291b48583551475031f5da524b2d60962d8e3c479505c4cd",
+      "source": {
+        "base": "mingw-w64-harfbuzz",
+        "version": "15.0.0-1",
+        "file": "mingw-w64-harfbuzz-15.0.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-harfbuzz-15.0.0-1.src.tar.zst",
+        "sha256": "1a91dff137a53f09667c183ddde293820de017c8bee93c11782e7114b13c5feb"
+      },
+      "recipeSha256": "9f840d5f3386d6936e1085a79b02eae6ddf650f4c24a9d5ab99ae5d10c48b85f",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-glib2",
+      "version": "2.90.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-glib2-2.90.1-1-any.pkg.tar.zst",
+      "binarySha256": "9a7826349279bcca0c935b01880d812be9de9609aef2205be68fd7a6128c1695",
+      "source": {
+        "base": "mingw-w64-glib2",
+        "version": "2.90.1-1",
+        "file": "mingw-w64-glib2-2.90.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-glib2-2.90.1-1.src.tar.zst",
+        "sha256": "ac3bc00e4079e6b51dd0a1fb9ccc420fff033b4e9095e4487dbf6cf01312cee6"
+      },
+      "recipeSha256": "ca768ab894a3a5b9c07cbcf56411fbca55e1c60b8243c6e6409f3496ae46e6d8",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-pcre2",
+      "version": "10.49-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pcre2-10.49-1-any.pkg.tar.zst",
+      "binarySha256": "63172179db724ac71e2439a7981134c1bcab8049bdddfd349b32b8f76ed52d1e",
+      "source": {
+        "base": "mingw-w64-pcre2",
+        "version": "10.49-1",
+        "file": "mingw-w64-pcre2-10.49-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-pcre2-10.49-1.src.tar.zst",
+        "sha256": "b02f0d5070b7d7f6db5c8ba9b009f28c1a07b9b52aaf7964dc0c8b098e4088d1"
+      },
+      "recipeSha256": "19e2827b5ffd57b7981ec9678258107e5737f520229d36b4d15d71c24267eb19",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-graphite2",
+      "version": "1.3.15-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst",
+      "binarySha256": "34ca1f88bff10ef182a6b1c8e5622d5029f13b05748e361af13b552b422ea849",
+      "source": {
+        "base": "mingw-w64-graphite2",
+        "version": "1.3.15-1",
+        "file": "mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+        "sha256": "eb76ce274c68ea6bad0883144c21e44a803ec94fed9dc0f6584feb0a8415a1d6"
+      },
+      "recipeSha256": "2fd68eeb0a96760c64f203506004dd0485fc588bdc0fb83684665821493df6d5",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libstdc++",
+      "version": "16.2.0-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc++-16.2.0-6-any.pkg.tar.zst",
+      "binarySha256": "33c5e58a85a538cf843a8672991cce591f0231d66da3b66a57629712d64be17f",
+      "source": {
+        "base": "mingw-w64-gcc",
+        "version": "16.2.0-6",
+        "file": "mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8"
+      },
+      "recipeSha256": "1a123ea062e01beb611c4375999492b0f41ef2d92d03e38cb29e7c23e855ad45",
+      "licenses": [
+        "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libpng",
+      "version": "1.6.59-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
+      "binarySha256": "6cc296f5029220e1a226c4bc50294212b20ab8fcabeb00b5a002667f4a882edc",
+      "source": {
+        "base": "mingw-w64-libpng",
+        "version": "1.6.59-2",
+        "file": "mingw-w64-libpng-1.6.59-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libpng-1.6.59-2.src.tar.zst",
+        "sha256": "7f7c029d119427fe7b36be8a79228f831062bedadee1f49c9e0919fe6d7a459a"
+      },
+      "recipeSha256": "2c0415f59ed2f7b8e9430e253fa54965a041d88e73e1062c051b87d3add4b89d",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-fribidi",
+      "version": "1.0.18-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-fribidi-1.0.18-1-any.pkg.tar.zst",
+      "binarySha256": "4837d3626349c617aaa2db3d116f9b7ea208b11644f507a6a83eab36bb3ac920",
+      "source": {
+        "base": "mingw-w64-fribidi",
+        "version": "1.0.18-1",
+        "file": "mingw-w64-fribidi-1.0.18-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-fribidi-1.0.18-1.src.tar.zst",
+        "sha256": "7cd0b6290516a7d61b1508d79c18d2661170a0e3189582ded99bd9879cc159b2"
+      },
+      "recipeSha256": "bc0ae39061fa2fb8d82e9faafb51f21375769aa1f6630bb6a2f20ebe5550e713",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libunibreak",
+      "version": "7.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libunibreak-7.0-1-any.pkg.tar.zst",
+      "binarySha256": "de657828b41248a2fd67fa6e8348402a61ef130b0444f1f006c6545c43ad86d8",
+      "source": {
+        "base": "mingw-w64-libunibreak",
+        "version": "7.0-1",
+        "file": "mingw-w64-libunibreak-7.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libunibreak-7.0-1.src.tar.zst",
+        "sha256": "3d51ed18b20deb475c6947ea8fdabb7d6107962e2e6e690de90e5227537728ad"
+      },
+      "recipeSha256": "855faf71cc7952b983ed9cf45d7b6dda8f041af53a30322f27382a13d315c65c",
+      "licenses": [
+        "spdx:Zlib"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-ffmpeg",
+      "version": "9.0.2-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ffmpeg-9.0.2-2-any.pkg.tar.zst",
+      "binarySha256": "35e9c314af3d80ba14ded8a7950ea2cb66195c9ec8b78a3983f64c4c36e4c083",
+      "source": {
+        "base": "mingw-w64-ffmpeg",
+        "version": "9.0.2-2",
+        "file": "mingw-w64-ffmpeg-9.0.2-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-ffmpeg-9.0.2-2.src.tar.zst",
+        "sha256": "e9fe7ebaf403a9b279d1e0a03d11afb06aa569a176f61b55d53d80c0bb3d73b7"
+      },
+      "recipeSha256": "fe8e4f34ba9b6d638d6feba79b1d1c24a7a7539ab7406f66e3b45be8c7568065",
+      "licenses": [
+        "spdx:GPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-aom",
+      "version": "3.15.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-aom-3.15.2-1-any.pkg.tar.zst",
+      "binarySha256": "e81f01d419f262e31275771fad18f93617f7b321deeb416e5ac39d70f295b286",
+      "source": {
+        "base": "mingw-w64-aom",
+        "version": "3.15.2-1",
+        "file": "mingw-w64-aom-3.15.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-aom-3.15.2-1.src.tar.zst",
+        "sha256": "8dfb94082da0bdefa4094dc844f4019f1ff9ccf4c4edf2af52eee7488d1de1cd"
+      },
+      "recipeSha256": "b0a077ef72bd3b9fdd3bf3256feb5ee4cc77048c2a81afc4c68ed41433c91f27",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-cairo",
+      "version": "1.18.6-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cairo-1.18.6-2-any.pkg.tar.zst",
+      "binarySha256": "021c0a4d1df463d08d0cac170818a7cbaccaa5b09ac6edc7948e461cb5a46e85",
+      "source": {
+        "base": "mingw-w64-cairo",
+        "version": "1.18.6-2",
+        "file": "mingw-w64-cairo-1.18.6-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-cairo-1.18.6-2.src.tar.zst",
+        "sha256": "ff7124c2155b1169fe102a1dcba1cd7a21f69dace3adf88f1dd8f85ef7ad1e19"
+      },
+      "recipeSha256": "75f761a6bf7c503cd70e473df133d7708146f6a44c77b5d8e76e87f96e2d4cd4",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later OR MPL-1.1"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-pixman",
+      "version": "0.46.4-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pixman-0.46.4-3-any.pkg.tar.zst",
+      "binarySha256": "4c01b986563d2b5f7ad6fcec2d0ec9915d2f242ddac5eacddc19971964241cc5",
+      "source": {
+        "base": "mingw-w64-pixman",
+        "version": "0.46.4-3",
+        "file": "mingw-w64-pixman-0.46.4-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-pixman-0.46.4-3.src.tar.zst",
+        "sha256": "2661cb135a6448f6d594e4642a643b2dec6fa0d773ac046aa786987a719160ed"
+      },
+      "recipeSha256": "b1a58a74281f8b2ab72986d745249590238dfeed1dd2fca811b362fa7d582ea4",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-dav1d",
+      "version": "1.5.4-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-dav1d-1.5.4-1-any.pkg.tar.zst",
+      "binarySha256": "ccf26c6f29fd36f5692d57fd5e0fe3becec492e0b875fd5e04f47a9582eb8b37",
+      "source": {
+        "base": "mingw-w64-dav1d",
+        "version": "1.5.4-1",
+        "file": "mingw-w64-dav1d-1.5.4-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-dav1d-1.5.4-1.src.tar.zst",
+        "sha256": "dd7bdbd140996eb26e857c2cfe80d0952641c997a5826c15d5bb204571d2518e"
+      },
+      "recipeSha256": "f44d69b4c2181fe1e6a6808d48a1fc92b9ea8c7bb7f7b761f0c60b562015723f",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libffi",
+      "version": "3.8.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libffi-3.8.0-1-any.pkg.tar.zst",
+      "binarySha256": "99ad12f4ecfa00a889ef9c5c0188592368a5bac109d0c508ce4e04f29ea95a76",
+      "source": {
+        "base": "mingw-w64-libffi",
+        "version": "3.8.0-1",
+        "file": "mingw-w64-libffi-3.8.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libffi-3.8.0-1.src.tar.zst",
+        "sha256": "641ea78ce0333839eab5262656f03fdcfd8496d7388bd7b27e4f0638aeed9adf"
+      },
+      "recipeSha256": "59e885042758a92aba7a63aade4afe4975b2bf79e7c97e4462bc9ada58b740a6",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gsm",
+      "version": "1.0.24-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gsm-1.0.24-1-any.pkg.tar.zst",
+      "binarySha256": "13a27cb11190c7c7c75fa9d1b227bad9044c70a2430ea87931773daca32a13b1",
+      "source": {
+        "base": "mingw-w64-gsm",
+        "version": "1.0.24-1",
+        "file": "mingw-w64-gsm-1.0.24-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gsm-1.0.24-1.src.tar.zst",
+        "sha256": "623729958cd0ca08e15ff6a51a54aa1bb73fe0356c29a42fc35342087497d61a"
+      },
+      "recipeSha256": "c7ead56d8b02e9cc055e78288da7818c3a14b872504ccaa4bca45cb739c897b7",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libjxl",
+      "version": "0.12.0-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libjxl-0.12.0-2-any.pkg.tar.zst",
+      "binarySha256": "4affd5d7b94f4ee1513e6fa15c9273ab28e29dab294f548c9bf52e872b40f06d",
+      "source": {
+        "base": "mingw-w64-libjxl",
+        "version": "0.12.0-2",
+        "file": "mingw-w64-libjxl-0.12.0-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libjxl-0.12.0-2.src.tar.zst",
+        "sha256": "cf9049d37361b2ba92acc00f55489aba1aaf0642d1378843e41ebf50a388bf4a"
+      },
+      "recipeSha256": "b40f76f1552822c20d13184ba8e463c3b8a55373c7fb0d39315d95fd9d96ba58",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-highway",
+      "version": "1.4.0-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-highway-1.4.0-3-any.pkg.tar.zst",
+      "binarySha256": "4d2ed7c528c2323e1bf05921963181412b7a33eee1cde798fdd7e613f59b2ab3",
+      "source": {
+        "base": "mingw-w64-highway",
+        "version": "1.4.0-3",
+        "file": "mingw-w64-highway-1.4.0-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-highway-1.4.0-3.src.tar.zst",
+        "sha256": "ce2cbf7c1c2af92796a35250a3e3e5669968446656dc78b278d89ac650ed14bb"
+      },
+      "recipeSha256": "f3719af88cb60e6d5d83b9ca76552bfddeae72c91c9cda1f81323ef016daa19a",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-lcms2",
+      "version": "2.19.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lcms2-2.19.1-1-any.pkg.tar.zst",
+      "binarySha256": "144518cc80679f7bcc1d31b5dd7ec92e8737a1d8162014e30c8c1c181f47a156",
+      "source": {
+        "base": "mingw-w64-lcms2",
+        "version": "2.19.1-1",
+        "file": "mingw-w64-lcms2-2.19.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-lcms2-2.19.1-1.src.tar.zst",
+        "sha256": "83414d0d95c5cb2548d3050670694e9efc64304a52190f42bcad951efa038b41"
+      },
+      "recipeSha256": "6f39c90313ec3f739b7406d6c7e2eb802c8aa8142323278a36d41083e765350f",
+      "licenses": [
+        "spdx:MIT AND GPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-liblc3",
+      "version": "1.1.3-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-liblc3-1.1.3-1-any.pkg.tar.zst",
+      "binarySha256": "e97b0b2f9d7b9e5452f883e01cbad504624f4fb036fe889ddd3ba6cec254c5aa",
+      "source": {
+        "base": "mingw-w64-liblc3",
+        "version": "1.1.3-1",
+        "file": "mingw-w64-liblc3-1.1.3-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-liblc3-1.1.3-1.src.tar.zst",
+        "sha256": "20e74ad319fd5da576e071a8b54dbb2c9891e7ddcf6f16a557a33011c2dc7262"
+      },
+      "recipeSha256": "16f348bf6a504b2c62c62c0ea71ba374c391869ec72af790f6225d280363d8a4",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-lame",
+      "version": "4.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lame-4.0-1-any.pkg.tar.zst",
+      "binarySha256": "01441a4daa1e6a6550f9d80a3ca9edfd4504b3eec3a055c163547d7d55847bc9",
+      "source": {
+        "base": "mingw-w64-lame",
+        "version": "4.0-1",
+        "file": "mingw-w64-lame-4.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-lame-4.0-1.src.tar.zst",
+        "sha256": "d6b09455f8a6803bbf8b1e6b9c43bc64e0d9b46b6bdfe6903e40450d6e61818a"
+      },
+      "recipeSha256": "b25ddc2cba602b1fdbfda52bd3c22f046ef42699ba157eb11bcc62418de8e00d",
+      "licenses": [
+        "LGPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-mpg123",
+      "version": "1.33.7-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpg123-1.33.7-1-any.pkg.tar.zst",
+      "binarySha256": "7d4efa8ab7682476f0b8b048658596e9b64d8115cd9706afbba0a5410792e240",
+      "source": {
+        "base": "mingw-w64-mpg123",
+        "version": "1.33.7-1",
+        "file": "mingw-w64-mpg123-1.33.7-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-mpg123-1.33.7-1.src.tar.zst",
+        "sha256": "f924cfca2e6cb867e4efc2aa3935bac24593da1631bf1a8613bc35b4fae88c18"
+      },
+      "recipeSha256": "408c256745a669d0bcf5bdf3a93278dbf776c0b0f6d0106ff0d816184fd41d11",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-opencore-amr",
+      "version": "0.1.6-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-opencore-amr-0.1.6-1-any.pkg.tar.zst",
+      "binarySha256": "65c6b5a2795ff12fd1839fa52b59785210ca1c2154fcbb73d7ea39767ea11fc4",
+      "source": {
+        "base": "mingw-w64-opencore-amr",
+        "version": "0.1.6-1",
+        "file": "mingw-w64-opencore-amr-0.1.6-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-opencore-amr-0.1.6-1.src.tar.zst",
+        "sha256": "359bb4bcea1f8f49f875898887c25ab5c3c95af5b34afeca00fffd7256e5bccb"
+      },
+      "recipeSha256": "bc9705ceb1778361f49feaae30b3a895a92679125a31c9447aaa8b8d9d809edc",
+      "licenses": [
+        "Apache"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-openjpeg2",
+      "version": "2.5.4-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openjpeg2-2.5.4-2-any.pkg.tar.zst",
+      "binarySha256": "2a4c148052b6f8e47abe5e98b29fd8942e2e3c17722ff00f172b1630897a10b9",
+      "source": {
+        "base": "mingw-w64-openjpeg2",
+        "version": "2.5.4-2",
+        "file": "mingw-w64-openjpeg2-2.5.4-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-openjpeg2-2.5.4-2.src.tar.zst",
+        "sha256": "88be024421b79a557ea9cc94932806f5daddcae5d917895d81ac974df7f38b24"
+      },
+      "recipeSha256": "8901865f116d6eaa71bb2ff14dcaaa9a301185fd5cf62408d73dcfd2901c8334",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-opus",
+      "version": "1.6.1-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-opus-1.6.1-2-any.pkg.tar.zst",
+      "binarySha256": "bb114bcf26225f50f874497ebfd6b8224fff2a20bda3f8ee45cd07ce5f02657b",
+      "source": {
+        "base": "mingw-w64-opus",
+        "version": "1.6.1-2",
+        "file": "mingw-w64-opus-1.6.1-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-opus-1.6.1-2.src.tar.zst",
+        "sha256": "65af241b547b36a0b1b07561b41f35ea6f8825712a22707005b9e783bd9afc72"
+      },
+      "recipeSha256": "1bf6a9f3bd44097537bb97fb22f4089eb4844921dca0c9eb11e0b2c63f313e6c",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-rav1e",
+      "version": "0.8.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-rav1e-0.8.1-1-any.pkg.tar.zst",
+      "binarySha256": "00a03a734f96f66405ad79bae2ffb1c5cf2b050ef90a4ffa508ddbfdb64c0fb1",
+      "source": {
+        "base": "mingw-w64-rav1e",
+        "version": "0.8.1-1",
+        "file": "mingw-w64-rav1e-0.8.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-rav1e-0.8.1-1.src.tar.zst",
+        "sha256": "4a991f3a7d0e4ef23bc5e7eaae9ea0c83d16a18c48a3e621f1f3dfb10464b49d"
+      },
+      "recipeSha256": "25fb776e94e0c78d303840121c696a80b8ad8aff798c778bce0d7f3f25ff942b",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-librsvg",
+      "version": "2.63.4-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-librsvg-2.63.4-1-any.pkg.tar.zst",
+      "binarySha256": "a47e66bf8df578990ba4421bb7234e525f32739ede1473323425a62066ce7fe8",
+      "source": {
+        "base": "mingw-w64-librsvg",
+        "version": "2.63.4-1",
+        "file": "mingw-w64-librsvg-2.63.4-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-librsvg-2.63.4-1.src.tar.zst",
+        "sha256": "271a2da6b05cb361e1681ae9facee029de54e225e937d972f402977e775a198d"
+      },
+      "recipeSha256": "0f30dce8a39d1f5b89974b956b20f9dc51a0e6e5439ff4a29dba0b4f83f39d0f",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gdk-pixbuf2",
+      "version": "2.44.8-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gdk-pixbuf2-2.44.8-1-any.pkg.tar.zst",
+      "binarySha256": "aacfe4bdf635b1ad5bd50ffe9b106f9256e5aee567aec37d4fabe142a0353419",
+      "source": {
+        "base": "mingw-w64-gdk-pixbuf2",
+        "version": "2.44.8-1",
+        "file": "mingw-w64-gdk-pixbuf2-2.44.8-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gdk-pixbuf2-2.44.8-1.src.tar.zst",
+        "sha256": "fb6637834e846c35879df9c137f8fc8da2174377657d88c64eb4676a7342e9ab"
+      },
+      "recipeSha256": "57308b316d72eacac60655d5f8a36bc8b6313a888081e684fbf1da4d448b435c",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libjpeg-turbo",
+      "version": "3.2.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libjpeg-turbo-3.2.1-1-any.pkg.tar.zst",
+      "binarySha256": "8eed77c1e0d6de7f8822687f7b1dfa32cda09394806ef67b23399e63de1a92a6",
+      "source": {
+        "base": "mingw-w64-libjpeg-turbo",
+        "version": "3.2.1-1",
+        "file": "mingw-w64-libjpeg-turbo-3.2.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libjpeg-turbo-3.2.1-1.src.tar.zst",
+        "sha256": "51227c796b31c2095028f60fde373241bab9c5f8498393f93af1af6d132a5b16"
+      },
+      "recipeSha256": "9ef27ddc3f827a56906f6f777e480401e4aeae92398822a5f1ccd6663fb274e3",
+      "licenses": [
+        "custom:BSD-like"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libtiff",
+      "version": "4.7.2-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtiff-4.7.2-2-any.pkg.tar.zst",
+      "binarySha256": "258e08a91e6b1703d41730ffe6080c2a40968fe90896b45716c1b41042775076",
+      "source": {
+        "base": "mingw-w64-libtiff",
+        "version": "4.7.2-2",
+        "file": "mingw-w64-libtiff-4.7.2-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libtiff-4.7.2-2.src.tar.zst",
+        "sha256": "a4d55d313764640aaa2ba7b4b377af855877d31fe6fa040d63dc3647cc45622d"
+      },
+      "recipeSha256": "26770df910377429bed012ce1132500319ee7ac28846f1aa0bed2fc8271fe6db",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdeflate",
+      "version": "1.26-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdeflate-1.26-1-any.pkg.tar.zst",
+      "binarySha256": "17720c77bd01641a3554801cafd71d96fb7fff7427f4cc20ac9f36efb8cb3da0",
+      "source": {
+        "base": "mingw-w64-libdeflate",
+        "version": "1.26-1",
+        "file": "mingw-w64-libdeflate-1.26-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdeflate-1.26-1.src.tar.zst",
+        "sha256": "8f08ba1c541d7cdffde7113e0796fa3ed5ae494702c57d86b736f82167805ea6"
+      },
+      "recipeSha256": "832f416248f449419d86cec6b292fe3b1c99e789f5e20b52d24b1d8d654b2a62",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-jbigkit",
+      "version": "2.1-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-jbigkit-2.1-6-any.pkg.tar.zst",
+      "binarySha256": "9e237d1041350e7436294cfa13d4bd3d1606d1f2a32ade2eb2958b4d4e79b7ad",
+      "source": {
+        "base": "mingw-w64-jbigkit",
+        "version": "2.1-6",
+        "file": "mingw-w64-jbigkit-2.1-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-jbigkit-2.1-6.src.tar.zst",
+        "sha256": "64757867df26308c14d22b184aaecb43742c25ee8d24f18da51e3d1e09be8ac2"
+      },
+      "recipeSha256": "3edad46568e5f76306b4f50ded5c6155967542522beaeda476548b34d340cba7",
+      "licenses": [
+        "spdx:GPL-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-lerc",
+      "version": "4.1.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lerc-4.1.1-1-any.pkg.tar.zst",
+      "binarySha256": "c0afbf4832488d67030c6f313349cd814946c9a7bc3ae9fd54524825c9ca055d",
+      "source": {
+        "base": "mingw-w64-lerc",
+        "version": "4.1.1-1",
+        "file": "mingw-w64-lerc-4.1.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-lerc-4.1.1-1.src.tar.zst",
+        "sha256": "697824f8dba0b297949b294d7f850a21dfa817802cf91f3a73b6192a7c234f46"
+      },
+      "recipeSha256": "d477c9d1c50148da657e69bd428783f71515622dea8bf091d7cba93e2a069de7",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libwebp",
+      "version": "1.6.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwebp-1.6.0-1-any.pkg.tar.zst",
+      "binarySha256": "34ff8396c403d484c8777ad49ad0fc06dfb94fadf6f14bcf84d50c45bc6fd17e",
+      "source": {
+        "base": "mingw-w64-libwebp",
+        "version": "1.6.0-1",
+        "file": "mingw-w64-libwebp-1.6.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libwebp-1.6.0-1.src.tar.zst",
+        "sha256": "c8c63f98e018a7595d22e8a3e65b7caf83345fed666866a6e67d153b16f48141"
+      },
+      "recipeSha256": "d15596f0825cbace1453462ab406b1d1ec6ac12be21d1d5655a17c22656318e1",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-pango",
+      "version": "1.58.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pango-1.58.2-1-any.pkg.tar.zst",
+      "binarySha256": "8d86e4a018ff139b010bf357fa1c9f9030fa32ee195c54ed7e89d8ea701851c8",
+      "source": {
+        "base": "mingw-w64-pango",
+        "version": "1.58.2-1",
+        "file": "mingw-w64-pango-1.58.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-pango-1.58.2-1.src.tar.zst",
+        "sha256": "df981b2c47d9344f3a4869645a8f2392916dac3e470634778453410ec813e390"
+      },
+      "recipeSha256": "7c477eff7aab5a3932203eac21096fc9c70621f51ba223232f334b3e6338dd9b",
+      "licenses": [
+        "spdx:LGPL-2.1"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libthai",
+      "version": "0.1.30-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libthai-0.1.30-1-any.pkg.tar.zst",
+      "binarySha256": "c90ebbca3e7b4c34f4b3ffa501ba8d00cdaf6340cff7db3c46d79d5e01ef207c",
+      "source": {
+        "base": "mingw-w64-libthai",
+        "version": "0.1.30-1",
+        "file": "mingw-w64-libthai-0.1.30-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libthai-0.1.30-1.src.tar.zst",
+        "sha256": "e4f8d840fca132eb47aed311fc2c36dc59604b9ecd0aa310161b9d1e2cee4d03"
+      },
+      "recipeSha256": "31627bf6c5f307ece18670b4557f17c2fbfd9225e5395a34ccf1acc96e083501",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdatrie",
+      "version": "0.2.14-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdatrie-0.2.14-1-any.pkg.tar.zst",
+      "binarySha256": "ea92777801ad325278193a362967540752ae37035016df2f6bcee2d89928a195",
+      "source": {
+        "base": "mingw-w64-libdatrie",
+        "version": "0.2.14-1",
+        "file": "mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+        "sha256": "da58ca439051a8cfb1d7f15cdd82af104e1ea1eeefdb090e608d2305a747df7d"
+      },
+      "recipeSha256": "5b6a0eae66edab8c902ae4668b31859a00ac09d78ff7b9dfe6cb044ea4be5af6",
+      "licenses": [
+        "LGPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libxml2",
+      "version": "2.15.4-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libxml2-2.15.4-3-any.pkg.tar.zst",
+      "binarySha256": "e774c85139c004ce9b4085474d6b3450526c718d2e8c555a87e47adc11f376b1",
+      "source": {
+        "base": "mingw-w64-libxml2",
+        "version": "2.15.4-3",
+        "file": "mingw-w64-libxml2-2.15.4-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libxml2-2.15.4-3.src.tar.zst",
+        "sha256": "a92f2956c25bf7250bb0271dad267fdc142d7c46b932664497c381f68136bba2"
+      },
+      "recipeSha256": "dfdaa30338e2f63e0029e8025d4138a38c58fc3538ecb14cdabf4212c4781a99",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-speex",
+      "version": "1.2.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-speex-1.2.1-1-any.pkg.tar.zst",
+      "binarySha256": "bed78c12555879a6463a6585b01fea72746143c0e98d7015ae99b8e9bb8daba4",
+      "source": {
+        "base": "mingw-w64-speex",
+        "version": "1.2.1-1",
+        "file": "mingw-w64-speex-1.2.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-speex-1.2.1-1.src.tar.zst",
+        "sha256": "e1a419b525ee19d808c47fce97890a4cae610627c5a74e533a1c322d596f11ef"
+      },
+      "recipeSha256": "d50f59f92131ccd4b89774fe3def86b18eb2dff8b502e643693bac419a28b45e",
+      "licenses": [
+        "BSD"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-svt-av1",
+      "version": "4.2.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-svt-av1-4.2.0-1-any.pkg.tar.zst",
+      "binarySha256": "87c97a68bab7dd67413ea0cae024c3d2e4bdc2f96fccf38365304642b1b44ee5",
+      "source": {
+        "base": "mingw-w64-svt-av1",
+        "version": "4.2.0-1",
+        "file": "mingw-w64-svt-av1-4.2.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-svt-av1-4.2.0-1.src.tar.zst",
+        "sha256": "816303341956c53c37d2de9180d4bb10cf2365e38b21b06ffd653169edb2c3a7"
+      },
+      "recipeSha256": "008773202e39d8c0e6a635bb5df48ffbdef4c9e9bacbe746fd11277e4ee33ef8",
+      "licenses": [
+        "spdx:BSD-3-Clause-Clear"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libtheora",
+      "version": "1.2.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtheora-1.2.0-1-any.pkg.tar.zst",
+      "binarySha256": "7c5d7caadc7da0b293ccb3eb8ed9d00f335fd62527a16cfd2a4fddca43d8de11",
+      "source": {
+        "base": "mingw-w64-libtheora",
+        "version": "1.2.0-1",
+        "file": "mingw-w64-libtheora-1.2.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libtheora-1.2.0-1.src.tar.zst",
+        "sha256": "2390e994f10cb3e3e5f32898010ecede4e61bd10d47cfe4d1500ed8c7a774e85"
+      },
+      "recipeSha256": "6febdba0e00b0385072bb558eb9f9ab61c12f7604571b8c18afc2274a3455f54",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libogg",
+      "version": "1.3.6-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libogg-1.3.6-1-any.pkg.tar.zst",
+      "binarySha256": "110a34239e8f122da15e041b2601e2f3c6d4c909d738bdf978700601e0f64449",
+      "source": {
+        "base": "mingw-w64-libogg",
+        "version": "1.3.6-1",
+        "file": "mingw-w64-libogg-1.3.6-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libogg-1.3.6-1.src.tar.zst",
+        "sha256": "af94ea3c4011694b7a68904144ec1ab73c6c649152c78cb93a7df2a6c386b351"
+      },
+      "recipeSha256": "007f7e94f4d3a44c63a0684a8c69446b885a289eb00c12e9111aa5dc8a5e3933",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libva",
+      "version": "2.24.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libva-2.24.1-1-any.pkg.tar.zst",
+      "binarySha256": "bd3c2aabe37534f17aaa11a5d846034b56b6890767abcbfb2e8c3fd9153a1a6f",
+      "source": {
+        "base": "mingw-w64-libva",
+        "version": "2.24.1-1",
+        "file": "mingw-w64-libva-2.24.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libva-2.24.1-1.src.tar.zst",
+        "sha256": "7854d48806606fd1503444f3aba96a7aa19a3c6c07f74f4b0f50257dac9a1469"
+      },
+      "recipeSha256": "a6e16da012c8fd4d900e114c6430ca1f5ae25fc7da27d69bce74a4cd67251376",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libvorbis",
+      "version": "1.3.7-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libvorbis-1.3.7-3-any.pkg.tar.zst",
+      "binarySha256": "d013d2c7489b175299f9ea8bd9b70cf456337943b0f13e6eb470beb6c3fc251f",
+      "source": {
+        "base": "mingw-w64-libvorbis",
+        "version": "1.3.7-3",
+        "file": "mingw-w64-libvorbis-1.3.7-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libvorbis-1.3.7-3.src.tar.zst",
+        "sha256": "429f3219de93435cbaa7737627b3b548ba8917d09c525f2005b9283ac5b39142"
+      },
+      "recipeSha256": "38f4410bcfba376befc9031b4c204e9abc1d5949d2e617c53497cdb19db5316a",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libvpl",
+      "version": "2.17.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libvpl-2.17.0-1-any.pkg.tar.zst",
+      "binarySha256": "ae9c80f22fa62e533fbef09d4650e1152588e905b9a42b8f7ae4a2c12c27ae77",
+      "source": {
+        "base": "mingw-w64-libvpl",
+        "version": "2.17.0-1",
+        "file": "mingw-w64-libvpl-2.17.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libvpl-2.17.0-1.src.tar.zst",
+        "sha256": "4bd392447f4a5f986462cfc412ab7ace3dfaa980e53b41f35d08c44b8b31cc9d"
+      },
+      "recipeSha256": "25e2112ac24d70e385bdf6b2152d3c362f0b590dcd1eff6c07bed79c5bf5be65",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libvpx",
+      "version": "1.17.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libvpx-1.17.0-1-any.pkg.tar.zst",
+      "binarySha256": "8ff6919dbb88ea26ce28d22fd81d6f0d6e200cf56a4dd81ffc2d33124fe98024",
+      "source": {
+        "base": "mingw-w64-libvpx",
+        "version": "1.17.0-1",
+        "file": "mingw-w64-libvpx-1.17.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libvpx-1.17.0-1.src.tar.zst",
+        "sha256": "7b322fffe50501d26bbbb489135e5001f6096da2529ad992c712c00c94bb38dd"
+      },
+      "recipeSha256": "ec57aa54095093c69364d4870f84176a6470ff6eed74bea64954ed4ebec74592",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libx264",
+      "version": "0.165.r3222.b35605a-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libx264-0.165.r3222.b35605a-3-any.pkg.tar.zst",
+      "binarySha256": "10d3817153fc05832643ebc5da9aec940b4ae2d9dadb6643ac3c282985880434",
+      "source": {
+        "base": "mingw-w64-x264",
+        "version": "0.165.r3222.b35605a-3",
+        "file": "mingw-w64-x264-0.165.r3222.b35605a-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-x264-0.165.r3222.b35605a-3.src.tar.zst",
+        "sha256": "6a4d3620201074edec84681aeb25ffa1eceaa9451f7347ca1448f532634eed55"
+      },
+      "recipeSha256": "6b62ca0fdb77e937527efb9f68d0a6704a8f023b0b6a1c7980b5cc7b0efc1ee5",
+      "licenses": [
+        "custom"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-x265",
+      "version": "4.3-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-x265-4.3-1-any.pkg.tar.zst",
+      "binarySha256": "40dd235ba4294266ecad0eec661fae7db25dfe9df2ee9a7c3e07b0d079ae2034",
+      "source": {
+        "base": "mingw-w64-x265",
+        "version": "4.3-1",
+        "file": "mingw-w64-x265-4.3-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-x265-4.3-1.src.tar.zst",
+        "sha256": "f2f94e2dd88cd9ce917bd68eb6cb3f41e15d63d56efbfa386416800efa3eae10"
+      },
+      "recipeSha256": "fe843669fb3a7bebf6ab0ede3a360e23226c42d727a5b52062469fe66411ce41",
+      "licenses": [
+        "GPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-xvidcore",
+      "version": "1.3.7-5",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xvidcore-1.3.7-5-any.pkg.tar.zst",
+      "binarySha256": "4aa825b97f073dafc328e0c1f6e7d2574b42dc0c0e91eb71f908ded6926a1284",
+      "source": {
+        "base": "mingw-w64-xvidcore",
+        "version": "1.3.7-5",
+        "file": "mingw-w64-xvidcore-1.3.7-5.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-xvidcore-1.3.7-5.src.tar.zst",
+        "sha256": "400fb6859dcfbfa3f416098a3ff0cde2ca89daaae587b59dc34d150175d4841a"
+      },
+      "recipeSha256": "b1273eaf3ecafaff982bfaa227ad78df50c8774c8623da52dae3f27f79f6693f",
+      "licenses": [
+        "GPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zvbi",
+      "version": "0.2.46-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zvbi-0.2.46-1-any.pkg.tar.zst",
+      "binarySha256": "310c6ca10acdb65f0ac974216a0476b29ae97e2ed138128ca17bea1263263f7e",
+      "source": {
+        "base": "mingw-w64-zvbi",
+        "version": "0.2.46-1",
+        "file": "mingw-w64-zvbi-0.2.46-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-zvbi-0.2.46-1.src.tar.zst",
+        "sha256": "31eb2f5c92d50ef03e47dc96d9cf29b46089a3b86edbbcaf91097e44887cc937"
+      },
+      "recipeSha256": "68c1afd2f07b28a68ee8c7844a7bd3b3fa0a4d9ac0ce316edb9e9635b3a95051",
+      "licenses": [
+        "spdx:GPL-2.0-or-later AND BSD-2-Clause AND LGPL-2.1-or-later AND MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libsoxr",
+      "version": "0.1.3-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsoxr-0.1.3-6-any.pkg.tar.zst",
+      "binarySha256": "29ace511f4ca8c2f58a218837478eb15b99246690849ef8e6d679cc7fc70fe69",
+      "source": {
+        "base": "mingw-w64-libsoxr",
+        "version": "0.1.3-6",
+        "file": "mingw-w64-libsoxr-0.1.3-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libsoxr-0.1.3-6.src.tar.zst",
+        "sha256": "f6808c093eb32c771268933e3f23ab41ba3780a32fa6a07b7f8116e637fd8b69"
+      },
+      "recipeSha256": "78eb0fedf413fa32c05d4ff53a94a52f2531786d87c107197240e973efc33f6b",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgomp",
+      "version": "16.2.0-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgomp-16.2.0-6-any.pkg.tar.zst",
+      "binarySha256": "809b95086d8d3ba145e041bb36d5756b4407d1d97c0524ef731d3b94548faa69",
+      "source": {
+        "base": "mingw-w64-gcc",
+        "version": "16.2.0-6",
+        "file": "mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst",
+        "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8"
+      },
+      "recipeSha256": "1a123ea062e01beb611c4375999492b0f41ef2d92d03e38cb29e7c23e855ad45",
+      "licenses": [
+        "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libcaca",
+      "version": "0.99.beta20-8",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libcaca-0.99.beta20-8-any.pkg.tar.zst",
+      "binarySha256": "fd2e0dd4f64179155aee7f6ef814ad1ccf460c775713025ab896e2df4769e712",
+      "source": {
+        "base": "mingw-w64-libcaca",
+        "version": "0.99.beta20-8",
+        "file": "mingw-w64-libcaca-0.99.beta20-8.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libcaca-0.99.beta20-8.src.tar.zst",
+        "sha256": "09b0b6f08a58ddb4ffd16d43641ccae526094ac48687109ff2c2b503cf9c5b3f"
+      },
+      "recipeSha256": "cf6aedaacf6d59a5ba571ca992a567004aff9aaf50de6c48a38a60113b100eae",
+      "licenses": [
+        "LGPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-openal",
+      "version": "1.25.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openal-1.25.2-1-any.pkg.tar.zst",
+      "binarySha256": "fc08e781610b08503b17fbb60c24a64a801938b4a28ba6838164b6e9fe2db0e3",
+      "source": {
+        "base": "mingw-w64-openal",
+        "version": "1.25.2-1",
+        "file": "mingw-w64-openal-1.25.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-openal-1.25.2-1.src.tar.zst",
+        "sha256": "303b60d2a227b97a667449e607991c74243a2f1225ad2e954b4c8d8e35172c10"
+      },
+      "recipeSha256": "18af836318e047249589a2df8af950a792f5512bc21923b9470f5902abf6414a",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-ggml",
+      "version": "0.28.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ggml-0.28.0-1-any.pkg.tar.zst",
+      "binarySha256": "de3dcf38c6d64cb528b2c1d3580ff95d742de52852f7d04447fd7af0862f2cc9",
+      "source": {
+        "base": "mingw-w64-ggml",
+        "version": "0.28.0-1",
+        "file": "mingw-w64-ggml-0.28.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-ggml-0.28.0-1.src.tar.zst",
+        "sha256": "287ce57e612eda9298f402669705b1c4ca503e8b780f11e7e5e4d4d2d2187bd2"
+      },
+      "recipeSha256": "99b36e22d1173b555048e6ee668cb2822bc37a9462c78ac1f588da9532d84d4a",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libplacebo",
+      "version": "7.387.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libplacebo-7.387.0-1-any.pkg.tar.zst",
+      "binarySha256": "e30ab96249a06a18012d93b88318fe0ddb04e815fda0310bcf3d5dc0f4ba0131",
+      "source": {
+        "base": "mingw-w64-libplacebo",
+        "version": "7.387.0-1",
+        "file": "mingw-w64-libplacebo-7.387.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libplacebo-7.387.0-1.src.tar.zst",
+        "sha256": "524698cf028391134e1ce199fe47ebbefb4e26b2d4cb68273365448103031942"
+      },
+      "recipeSha256": "94f3f7f2595695b7e9a0c2a32364dd509a3e5d6ee2f67c1bebb672b8ddaba407",
+      "licenses": [
+        "LGPL2.1"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdovi",
+      "version": "3.4.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdovi-3.4.0-1-any.pkg.tar.zst",
+      "binarySha256": "fd683eb03572f56db2cbdf0ffc2131bb93a21a0edbbda44862e3ef7eb98ebf00",
+      "source": {
+        "base": "mingw-w64-libdovi",
+        "version": "3.4.0-1",
+        "file": "mingw-w64-libdovi-3.4.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdovi-3.4.0-1.src.tar.zst",
+        "sha256": "50e7303249bd57b9bb543e87e5de4b6331d744b22d2d26861bc8968ee60a70a3"
+      },
+      "recipeSha256": "9d9c7ca22ff45570a70a75123885ca3fc402c70ecc92eea356d13f2e115b615d",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-shaderc",
+      "version": "2026.4-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-shaderc-2026.4-1-any.pkg.tar.zst",
+      "binarySha256": "a4ad271f76acd2307ed67738770b30d6486bd3c7acff63ba83dd13e56ce9ab82",
+      "source": {
+        "base": "mingw-w64-shaderc",
+        "version": "2026.4-1",
+        "file": "mingw-w64-shaderc-2026.4-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-shaderc-2026.4-1.src.tar.zst",
+        "sha256": "7c9df6e89d39cc343aa914b3728d4fbacc35832c5ecda83d54ae386966186e2a"
+      },
+      "recipeSha256": "b80712a4c55b5dbc9cb29e3e80878767aa987bc704a12eca296a1a2af4b849ac",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-spirv-cross",
+      "version": "1~1.4.363.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-spirv-cross-1~1.4.363.0-1-any.pkg.tar.zst",
+      "binarySha256": "246759d1a8391c67a4180ad4d103a78219182ef7057d70469394fa6c40851187",
+      "source": {
+        "base": "mingw-w64-spirv-cross",
+        "version": "1~1.4.363.0-1",
+        "file": "mingw-w64-spirv-cross-1~1.4.363.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-spirv-cross-1~1.4.363.0-1.src.tar.zst",
+        "sha256": "2043f9e7e1359edbf1618a59c38a687d47e3a5779844db6adc4f8de78c5e1eed"
+      },
+      "recipeSha256": "350e57cf5b9037e4e8a0e721b2f89fb080d20edfd3edd652cc32d94f1859a313",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-vulkan-loader",
+      "version": "1~1.4.363.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-vulkan-loader-1~1.4.363.0-1-any.pkg.tar.zst",
+      "binarySha256": "065076fe13d39ab97eea4740596426d5ae741b5044e48e1c9495d04835c92dbe",
+      "source": {
+        "base": "mingw-w64-vulkan-loader",
+        "version": "1~1.4.363.0-1",
+        "file": "mingw-w64-vulkan-loader-1~1.4.363.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-vulkan-loader-1~1.4.363.0-1.src.tar.zst",
+        "sha256": "61ed2ebe6007c464af1687e4ecad93199e9faeb3d8dd4d3c24e5b2576f730c9b"
+      },
+      "recipeSha256": "0eab7710e701cc796d2975261ffc3fe8143cb37f1c5bc4733facbd3a2051b5bf",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-vid.stab",
+      "version": "1.1.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-vid.stab-1.1.2-1-any.pkg.tar.zst",
+      "binarySha256": "fc41ab627a97fe11dd53ccfd3feea9e0cd859f59c11aec929d13d1f84393ed06",
+      "source": {
+        "base": "mingw-w64-vid.stab",
+        "version": "1.1.2-1",
+        "file": "mingw-w64-vid.stab-1.1.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-vid.stab-1.1.2-1.src.tar.zst",
+        "sha256": "92ae7fc02dc582a9a40e6d02657c9579116d8fd8632b633a2082476363701a8d"
+      },
+      "recipeSha256": "884b49d4daa9420c37950b2113f22936812e1ca9d16f14f4a4a315abf4a38b9f",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-whisper.cpp",
+      "version": "1~1.9.5.r256.ge4acdfdf2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-whisper.cpp-1~1.9.5.r256.ge4acdfdf2-1-any.pkg.tar.zst",
+      "binarySha256": "41dae7f0de6210f894b42356811ae11fcee3af11dcea2d51479355eb62dcd52a",
+      "source": {
+        "base": "mingw-w64-whisper.cpp",
+        "version": "1~1.9.5.r256.ge4acdfdf2-1",
+        "file": "mingw-w64-whisper.cpp-1~1.9.5.r256.ge4acdfdf2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-whisper.cpp-1~1.9.5.r256.ge4acdfdf2-1.src.tar.zst",
+        "sha256": "0edabbce6c7a1c5d8bb6eac6ab1cd0cd640223a1f6ce8822b3ee05ced20250ac"
+      },
+      "recipeSha256": "390cc9c853f65d9ed1bf2f2f02762e678f02cb66fd717faaa51bf89c59554ade",
+      "licenses": [
+        "spdx:MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-zimg",
+      "version": "3.0.6-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zimg-3.0.6-3-any.pkg.tar.zst",
+      "binarySha256": "add647f0b898696b7369098a0779e6df4499de20080b6888ada565ac987cef26",
+      "source": {
+        "base": "mingw-w64-zimg",
+        "version": "3.0.6-3",
+        "file": "mingw-w64-zimg-3.0.6-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-zimg-3.0.6-3.src.tar.zst",
+        "sha256": "0e6026b3899ff49d109b89cbd51b9768b475f7c1b29c7655517da9c1a564a41e"
+      },
+      "recipeSha256": "e604ad47fa3e87e49632d3b1bc889efca30b296e4f8a05905252ac47996c514f",
+      "licenses": [
+        "spdx:WTFPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libbluray",
+      "version": "1.5.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libbluray-1.5.0-1-any.pkg.tar.zst",
+      "binarySha256": "1713a92076608db29c6d67dab95da04150d671dbdddf010ed9ee90049bd2e2ed",
+      "source": {
+        "base": "mingw-w64-libbluray",
+        "version": "1.5.0-1",
+        "file": "mingw-w64-libbluray-1.5.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libbluray-1.5.0-1.src.tar.zst",
+        "sha256": "4dcdf8ceb22b2f249bccd06c7572b3e5edb4e6efd101ab440bf479b40ec60dcc"
+      },
+      "recipeSha256": "47f0e0b69cec5ec64738bea4f6e88702f103188f6f48acdaf1d34922e34a3212",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgme",
+      "version": "0.6.5-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgme-0.6.5-2-any.pkg.tar.zst",
+      "binarySha256": "f227b2f1beafd244a63f440677fcc6c99d2aa717f23f4443394a4b0770c4c951",
+      "source": {
+        "base": "mingw-w64-libgme",
+        "version": "0.6.5-2",
+        "file": "mingw-w64-libgme-0.6.5-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libgme-0.6.5-2.src.tar.zst",
+        "sha256": "b77a9be1dd65255df797a793a525a25a73b75a8c3c1379f79b2ea9376e854fd6"
+      },
+      "recipeSha256": "61ee7212d0225c5f539913bc22ef54df4419042f780468c51a0c1b212cc7ad00",
+      "licenses": [
+        "LGPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gnutls",
+      "version": "3.8.13-3",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gnutls-3.8.13-3-any.pkg.tar.zst",
+      "binarySha256": "303da3babd11f545fcac647439298e8559951ce6a1086666faf8ad2a1f708be6",
+      "source": {
+        "base": "mingw-w64-gnutls",
+        "version": "3.8.13-3",
+        "file": "mingw-w64-gnutls-3.8.13-3.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gnutls-3.8.13-3.src.tar.zst",
+        "sha256": "7889cd73810d909642c0f122b40cfe0eaec5b0d2985804f145cd90c6a51c0435"
+      },
+      "recipeSha256": "0626ac4c78bd79c915b3ea1213b66fa384e3a6eaa392b407eb230a87c9ef83db",
+      "licenses": [
+        "spdx:GPL-3.0-or-later",
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-gmp",
+      "version": "6.3.0-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any.pkg.tar.zst",
+      "binarySha256": "e82a75968a556484a50084578238a84eb60fb93e34986fd6695c537975bd39ea",
+      "source": {
+        "base": "mingw-w64-gmp",
+        "version": "6.3.0-2",
+        "file": "mingw-w64-gmp-6.3.0-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gmp-6.3.0-2.src.tar.zst",
+        "sha256": "f288f944fd9609db220bcf6a8dd0703a5674eeb906ef35eb8485bb8192135994"
+      },
+      "recipeSha256": "b9d3bb2b5b12cb0fc47c4dc17a9a2aa82513236eaefa34c8dfc57dd0d92bc42a",
+      "licenses": [
+        "LGPL3",
+        "GPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-nettle",
+      "version": "4.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nettle-4.0-1-any.pkg.tar.zst",
+      "binarySha256": "47b49f1723ef2c75ff3042b6e463910c47cdffa3342e175b6409fb9d630e64ed",
+      "source": {
+        "base": "mingw-w64-nettle",
+        "version": "4.0-1",
+        "file": "mingw-w64-nettle-4.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-nettle-4.0-1.src.tar.zst",
+        "sha256": "453187e86139bce3c5b94542cc709ead7f523f0fc33ce4cc2b8fe9d5a9719cdd"
+      },
+      "recipeSha256": "7d82c0e2504f0dabc0170e7b5790f55c4c25a7be7c7dd973ab5d17ebe04d8ae1",
+      "licenses": [
+        "spdx:GPL-2.0-or-later",
+        "spdx:LGPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libidn2",
+      "version": "2.3.8-4",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libidn2-2.3.8-4-any.pkg.tar.zst",
+      "binarySha256": "d5f4b5e9d99ff7b2a986d1dc0c73da2bcd93ba68462be7b1debbd6ef76371f57",
+      "source": {
+        "base": "mingw-w64-libidn2",
+        "version": "2.3.8-4",
+        "file": "mingw-w64-libidn2-2.3.8-4.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-4.src.tar.zst",
+        "sha256": "cd83e8514fbeb6a4499299b88691b9b9ecc3114cca1e2be4f6c54aab6ae9ddd0"
+      },
+      "recipeSha256": "cf6def1817d6a38b49c66fc4cbe36cd56705d9b8952dae13e06d60da703983ff",
+      "licenses": [
+        "spdx:GPL-2.0-or-later",
+        "spdx:LGPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libunistring",
+      "version": "1.4.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libunistring-1.4.2-1-any.pkg.tar.zst",
+      "binarySha256": "e784273da19bbdcc91cbb510b5e27c3ac021b026140734eefcce5ccbd878bd97",
+      "source": {
+        "base": "mingw-w64-libunistring",
+        "version": "1.4.2-1",
+        "file": "mingw-w64-libunistring-1.4.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libunistring-1.4.2-1.src.tar.zst",
+        "sha256": "a5bafb360d5c13c5c52ef071d5a8288ce2345346b902f20ed6e9322766ec60eb"
+      },
+      "recipeSha256": "e612db993601f9daf35d4b527f93aad9792b7886735113ac46393a77c17264d7",
+      "licenses": [
+        "spdx:LGPL-3.0-or-later OR GPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-p11-kit",
+      "version": "0.26.5-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-p11-kit-0.26.5-1-any.pkg.tar.zst",
+      "binarySha256": "6e1645f0afa669f3e3325abb891d79c58dacf0bb5f9bb1ea719d22da1d754e62",
+      "source": {
+        "base": "mingw-w64-p11-kit",
+        "version": "0.26.5-1",
+        "file": "mingw-w64-p11-kit-0.26.5-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-p11-kit-0.26.5-1.src.tar.zst",
+        "sha256": "1665c40c6237bbb9be868ecfc00ab65f9038047e4c608126de575ae4ecb5ca12"
+      },
+      "recipeSha256": "98fa23420fa595ea71cf51fdb3f5cc2bcd77a0b996e36549057fe82b8c1e723f",
+      "licenses": [
+        "spdx:BSD-3-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libtasn1",
+      "version": "4.21.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtasn1-4.21.0-1-any.pkg.tar.zst",
+      "binarySha256": "d098b27834c3b25142b6f5aa9a0ca5731a8e4334c232786406cb149dd8bde2ba",
+      "source": {
+        "base": "mingw-w64-libtasn1",
+        "version": "4.21.0-1",
+        "file": "mingw-w64-libtasn1-4.21.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libtasn1-4.21.0-1.src.tar.zst",
+        "sha256": "c626129c5131eef0a45c736274f0844747605a105161cc0f7d39f6e1c70ed0ff"
+      },
+      "recipeSha256": "dd68181f53e6a8481961315b3a6c6caa4370188b1fea219203080b24abd251fe",
+      "licenses": [
+        "GPL3, LGPL"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libmodplug",
+      "version": "0.8.9.0-5",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libmodplug-0.8.9.0-5-any.pkg.tar.zst",
+      "binarySha256": "7bac0ddfde760dbcee6e07ea0e8b32cd560f53deec11edfa5391337ccc6158b5",
+      "source": {
+        "base": "mingw-w64-libmodplug",
+        "version": "0.8.9.0-5",
+        "file": "mingw-w64-libmodplug-0.8.9.0-5.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libmodplug-0.8.9.0-5.src.tar.zst",
+        "sha256": "6b2094f45342bcc7a1e76a7d936d26de877fc911fb445f1ff1b74514fdc7b486"
+      },
+      "recipeSha256": "be93f9a2eda83d24b59fa15c78d860a92a4cbe44908b56f0ad715994987e7e04",
+      "licenses": [
+        "PublicDomain"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-rtmpdump",
+      "version": "2.6-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-rtmpdump-2.6-2-any.pkg.tar.zst",
+      "binarySha256": "a62df12a96f6a7c5945bd2e3c437af6c04503475e897d437e772ff153fe4acba",
+      "source": {
+        "base": "mingw-w64-rtmpdump",
+        "version": "2.6-2",
+        "file": "mingw-w64-rtmpdump-2.6-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-rtmpdump-2.6-2.src.tar.zst",
+        "sha256": "1f2b4eb1886b9934e60728cbe4b60fffa5a316b339e8ccae4b1eef9180d32cb5"
+      },
+      "recipeSha256": "4009053e5592ba488dc13f8f75a95f799817efdd02498e3475b26921a40fee9d",
+      "licenses": [
+        "spdx:GPL-2.0-or-later",
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-srt",
+      "version": "1.5.7-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-srt-1.5.7-1-any.pkg.tar.zst",
+      "binarySha256": "f68cd966e8e7cba30a7884accc280fee82d508bddb0544f3c88f69872b783076",
+      "source": {
+        "base": "mingw-w64-srt",
+        "version": "1.5.7-1",
+        "file": "mingw-w64-srt-1.5.7-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-srt-1.5.7-1.src.tar.zst",
+        "sha256": "bed7eb763e6d6c98aaf826d2375a959714669a8040a378ae19a81bed1d342daf"
+      },
+      "recipeSha256": "d19531282e69ec583125a645bbd9e3d3638ff7a323a58bf138421d7a063b7694",
+      "licenses": [
+        "spdx:MPL-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-openssl",
+      "version": "3.6.5-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openssl-3.6.5-1-any.pkg.tar.zst",
+      "binarySha256": "773e021ebad83f14b5c103db467411e8ff064663e1c7e7f730e2be72f4117064",
+      "source": {
+        "base": "mingw-w64-openssl",
+        "version": "3.6.5-1",
+        "file": "mingw-w64-openssl-3.6.5-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-openssl-3.6.5-1.src.tar.zst",
+        "sha256": "997157ec74a6a722d7c8848605b1389a31a103d4b9f2aa6a40e179373a139cd1"
+      },
+      "recipeSha256": "88548a50bbff0074ab4071483139ff81e81acb39ee2811a512f9f0a5a11388e6",
+      "licenses": [
+        "spdx:Apache-2.0"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libssh",
+      "version": "0.12.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libssh-0.12.2-1-any.pkg.tar.zst",
+      "binarySha256": "1be494f5fad8bf1210a1eeaccdd07d3e8319f4d13cd79a9302ae196fcc96da8b",
+      "source": {
+        "base": "mingw-w64-libssh",
+        "version": "0.12.2-1",
+        "file": "mingw-w64-libssh-0.12.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libssh-0.12.2-1.src.tar.zst",
+        "sha256": "b935d915b5392e573f65855c491e476ae38860d3929d2b564e507aa660c3e05b"
+      },
+      "recipeSha256": "a034ae78fc47fa516eee2336c44a99e8ddb2eb9e0e9f5ecea38219ad0fc85735",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libcdio",
+      "version": "2.4.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libcdio-2.4.0-1-any.pkg.tar.zst",
+      "binarySha256": "f5df42828e1520a99d05823ef498dacdeb52d44e1fdd745def5cf6f0646c129a",
+      "source": {
+        "base": "mingw-w64-libcdio",
+        "version": "2.4.0-1",
+        "file": "mingw-w64-libcdio-2.4.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libcdio-2.4.0-1.src.tar.zst",
+        "sha256": "9e56942d5abe0064284d462d38cacd2c5d9293d5de43a136231a69d0b4e75fb6"
+      },
+      "recipeSha256": "3417e3e522918bc3d481a68b440969ae001618e2a5aefe60b321e69d66b4220c",
+      "licenses": [
+        "spdx:GPL-3.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libcdio-paranoia",
+      "version": "10.2+2.0.2-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libcdio-paranoia-10.2+2.0.2-2-any.pkg.tar.zst",
+      "binarySha256": "2ea5cae8fd178a6df14b22cd4cf7aa489ac83b4aaf9229ed103e6248fa5ba278",
+      "source": {
+        "base": "mingw-w64-libcdio-paranoia",
+        "version": "10.2+2.0.2-2",
+        "file": "mingw-w64-libcdio-paranoia-10.2+2.0.2-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libcdio-paranoia-10.2+2.0.2-2.src.tar.zst",
+        "sha256": "55042c7b2085083e2819804079b11dda96b86f4a658b71284b5476806bfac503"
+      },
+      "recipeSha256": "46f3fe497b991a21612cd086de8bc411897c699ada3f8f8497f135d8aec52dd7",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdvdnav",
+      "version": "7.0.0-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdvdnav-7.0.0-2-any.pkg.tar.zst",
+      "binarySha256": "73fe3183674ca63187c9f0b2d40c9f181213e88cb48ddaf8dc4e2a1e9cf13e3f",
+      "source": {
+        "base": "mingw-w64-libdvdnav",
+        "version": "7.0.0-2",
+        "file": "mingw-w64-libdvdnav-7.0.0-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdvdnav-7.0.0-2.src.tar.zst",
+        "sha256": "961e34401d8e33593cee3eaf4c6c7745f4767e9a170f73a6bec64ee5554c1ebd"
+      },
+      "recipeSha256": "33e19c13a76e362a82408d17fff3bbb7e07bbfd9105e82462a10351f7abb91f5",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdvdread",
+      "version": "7.1.1-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdvdread-7.1.1-1-any.pkg.tar.zst",
+      "binarySha256": "416b316f562fcaea29744a559e446ea9bc490f90085bbc925bc9a9e2767cdd41",
+      "source": {
+        "base": "mingw-w64-libdvdread",
+        "version": "7.1.1-1",
+        "file": "mingw-w64-libdvdread-7.1.1-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdvdread-7.1.1-1.src.tar.zst",
+        "sha256": "f5928433f1572f2996bf7f2fe49b2ce4148c603e6e9672919c811fcfe8e359cb"
+      },
+      "recipeSha256": "44880a127196c76b439bcb304d9817a2a032d321de39c017d729279f0cee126c",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libdvdcss",
+      "version": "1.6.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdvdcss-1.6.0-1-any.pkg.tar.zst",
+      "binarySha256": "7f1ef10e14db4aa96976689540a6742857f3ca62192d4e7e7748d1ee4629df41",
+      "source": {
+        "base": "mingw-w64-libdvdcss",
+        "version": "1.6.0-1",
+        "file": "mingw-w64-libdvdcss-1.6.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libdvdcss-1.6.0-1.src.tar.zst",
+        "sha256": "cc180aa06504341ebda02d64aae90cc9b9d8bcea60d003dbef2d1a61fe0e96ab"
+      },
+      "recipeSha256": "9c73facd3c9912f63877824d66c91aa1fd79d625a98de9c7bb18b64a156ddd78",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-lua51",
+      "version": "5.1.5-6",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lua51-5.1.5-6-any.pkg.tar.zst",
+      "binarySha256": "82dd46f4f8a16b065cb0731ec650ef49044f8605d3f89e4cb5d41c0c511a76ff",
+      "source": {
+        "base": "mingw-w64-lua51",
+        "version": "5.1.5-6",
+        "file": "mingw-w64-lua51-5.1.5-6.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-lua51-5.1.5-6.src.tar.zst",
+        "sha256": "edc6b25d0ca9095f32912550594d0a6c947400be8ae192b41d7801df12e42805"
+      },
+      "recipeSha256": "ab183541993f455c6348f545ab3435825abe00a1350fd2602ae54382f67880c4",
+      "licenses": [
+        "MIT"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-mujs",
+      "version": "1.3.11-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mujs-1.3.11-1-any.pkg.tar.zst",
+      "binarySha256": "e4669ffa2b916fb27c97bc31f9aba534d0864f9909db045a99579c570c23dc7e",
+      "source": {
+        "base": "mingw-w64-mujs",
+        "version": "1.3.11-1",
+        "file": "mingw-w64-mujs-1.3.11-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-mujs-1.3.11-1.src.tar.zst",
+        "sha256": "622816e128c987cb96059c99b9c0ded2a70712ee9d07362d57bb769dcd7987b1"
+      },
+      "recipeSha256": "8c5dbc8726352af66a4743b6edc54b33b07228d2720b6793f399ff204bc22880",
+      "licenses": [
+        "spdx:ISC"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-rubberband",
+      "version": "4.0.0-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-rubberband-4.0.0-1-any.pkg.tar.zst",
+      "binarySha256": "80048ed28f1ee343dae736f463995044cfbbc9a47e11f110d7fbaf3f9d1c1bf8",
+      "source": {
+        "base": "mingw-w64-rubberband",
+        "version": "4.0.0-1",
+        "file": "mingw-w64-rubberband-4.0.0-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-rubberband-4.0.0-1.src.tar.zst",
+        "sha256": "c9e7d72f81d3a83168e0266a18537a6ed6637ae51b101d1698f32412fa621de1"
+      },
+      "recipeSha256": "20c88cec1c8d2817f914d710f4a7729f08c8458905bb9be2dbf13395851ede96",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-fftw",
+      "version": "3.3.11-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-fftw-3.3.11-2-any.pkg.tar.zst",
+      "binarySha256": "8bcffc286600ae011726e9356f19ea8afba0a622427c77e89b5a09ecce252d95",
+      "source": {
+        "base": "mingw-w64-fftw",
+        "version": "3.3.11-2",
+        "file": "mingw-w64-fftw-3.3.11-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-fftw-3.3.11-2.src.tar.zst",
+        "sha256": "a2ff0d734d5a699e8d1beb5c1cd2740197dd254c5666704177cfb9b48017dfc4"
+      },
+      "recipeSha256": "fb03011dd4b80347f2cd7dffbb5c0417556356d8b5946c596a777b9fc3e57a1a",
+      "licenses": [
+        "spdx:GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libsamplerate",
+      "version": "0.2.2-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsamplerate-0.2.2-1-any.pkg.tar.zst",
+      "binarySha256": "05a678fb77cc8787e4073907b36357dd985fe06788adc8cc3216a851ee243bf8",
+      "source": {
+        "base": "mingw-w64-libsamplerate",
+        "version": "0.2.2-1",
+        "file": "mingw-w64-libsamplerate-0.2.2-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-libsamplerate-0.2.2-1.src.tar.zst",
+        "sha256": "7528af70b04da314fd5adc8c4ffe63d4bdc2f616ac7d3ac0d28876a1ac4eae52"
+      },
+      "recipeSha256": "b8160dd9c511c15f960dfefe7b5a557c297e8aad4f638391ef9139ab9140e2bc",
+      "licenses": [
+        "spdx:BSD-2-Clause"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-uchardet",
+      "version": "0.0.8-2",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-uchardet-0.0.8-2-any.pkg.tar.zst",
+      "binarySha256": "06e007036a2188fde355311d75a67195d9a53d8ea92d56a481991db579436f2c",
+      "source": {
+        "base": "mingw-w64-uchardet",
+        "version": "0.0.8-2",
+        "file": "mingw-w64-uchardet-0.0.8-2.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-uchardet-0.0.8-2.src.tar.zst",
+        "sha256": "6c2636d95eb9b74a248469eb142da431d5b6543ca107fc08f196c73cd81a577c"
+      },
+      "recipeSha256": "93f43064412b7689da2f5ba2893759c693a6484192321683422352417f6d5572",
+      "licenses": [
+        "spdx:MPL-1.1"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-vapoursynth",
+      "version": "65-8",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-vapoursynth-65-8-any.pkg.tar.zst",
+      "binarySha256": "8d3ce905c47e6dd2ca28ee58bafb14e8eb5035d561415304d50addb77e7b5839",
+      "source": {
+        "base": "mingw-w64-vapoursynth",
+        "version": "65-8",
+        "file": "mingw-w64-vapoursynth-65-8.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-vapoursynth-65-8.src.tar.zst",
+        "sha256": "b211b32f1d571f840de210a6839b29220a798bdca63336196e396252443e4b66"
+      },
+      "recipeSha256": "237a17ffa17a3d6a47f0618734665677bed3b5e2fee766be09dbff6727641bd6",
+      "licenses": [
+        "spdx:LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-python",
+      "version": "3.14.9-1",
+      "binaryUrl": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-python-3.14.9-1-any.pkg.tar.zst",
+      "binarySha256": "824bcc2b3d048f6afa47ad2d13bb48ebe016203bd603d47dabfe2d13f317ae48",
+      "source": {
+        "base": "mingw-w64-python",
+        "version": "3.14.9-1",
+        "file": "mingw-w64-python-3.14.9-1.src.tar.zst",
+        "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-python-3.14.9-1.src.tar.zst",
+        "sha256": "f8ba4b697b9442102ca838d63b3f6e7c5b124fcc6ad50de28c2f4fdadc41e0b8"
+      },
+      "recipeSha256": "c8d5a244548e1d87b45fb41d9ea53d7fcb4ea061a6311ed66fe7a9c8d83d4545",
+      "licenses": [
+        "spdx:PSF-2.0"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "mpv.exe",
+      "sha256": "193b4174044930d5d535afc4b9e69449dc25d2b0ebf0b8234a904d742f5f4569",
+      "package": "mingw-w64-ucrt-x86_64-mpv"
+    },
+    {
+      "name": "libarchive-13.dll",
+      "sha256": "607330aaac68f8977dc52eeb8f630c29a583f5edce36c8aae1e991a369520cab",
+      "package": "mingw-w64-ucrt-x86_64-libarchive"
+    },
+    {
+      "name": "libb2-1.dll",
+      "sha256": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d",
+      "package": "mingw-w64-ucrt-x86_64-libb2"
+    },
+    {
+      "name": "libbz2-1.dll",
+      "sha256": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a",
+      "package": "mingw-w64-ucrt-x86_64-bzip2"
+    },
+    {
+      "name": "libiconv-2.dll",
+      "sha256": "94ec68fb8d342b6c91b6b48a8d95092819cdcd006a7166e0b68062f946afd08a",
+      "package": "mingw-w64-ucrt-x86_64-libiconv"
+    },
+    {
+      "name": "liblz4.dll",
+      "sha256": "5e83fd34144fa033c12e22718317ec2123f8a3460903932b0bfddb8aad379cfd",
+      "package": "mingw-w64-ucrt-x86_64-lz4"
+    },
+    {
+      "name": "liblzma-5.dll",
+      "sha256": "d97a260b8bb4f6affc34ec47249429240068b94bb6f7dc30c4d64daaafb3ac69",
+      "package": "mingw-w64-ucrt-x86_64-xz"
+    },
+    {
+      "name": "zlib1.dll",
+      "sha256": "8ae7aeb0467763a1e271cd831ca8e2f7fd101602adb9923100ea26c6be2a559b",
+      "package": "mingw-w64-ucrt-x86_64-zlib"
+    },
+    {
+      "name": "libzstd.dll",
+      "sha256": "48368ab0ca622d0ec12f41ce85d91f22866bf5da92c77a69a06483564c93816c",
+      "package": "mingw-w64-ucrt-x86_64-zstd"
+    },
+    {
+      "name": "libass-9.dll",
+      "sha256": "cb2b46133b3bd9630384148bd7229e987af9703208d4329fc2215f4170b8dc6b",
+      "package": "mingw-w64-ucrt-x86_64-libass"
+    },
+    {
+      "name": "libfontconfig-1.dll",
+      "sha256": "be30a200fa4000d0a7a1d3911391969627440148f01d0028a319bcb9fa112202",
+      "package": "mingw-w64-ucrt-x86_64-fontconfig"
+    },
+    {
+      "name": "libgcc_s_seh-1.dll",
+      "sha256": "791ebf66e99c7c1b4ed3666468cec45a0172b4c8942ac6c84c3e9cab3e1b5270",
+      "package": "mingw-w64-ucrt-x86_64-libgcc"
+    },
+    {
+      "name": "libwinpthread-1.dll",
+      "sha256": "ee4f503512b09d7e2668518c41d6c176755a354523ae15aa4d36220c9cb31791",
+      "package": "mingw-w64-ucrt-x86_64-libwinpthread"
+    },
+    {
+      "name": "libintl-8.dll",
+      "sha256": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582",
+      "package": "mingw-w64-ucrt-x86_64-gettext-runtime"
+    },
+    {
+      "name": "libexpat-1.dll",
+      "sha256": "8a10cf7e89524b621d5f74bd4aedc659c47c7ce397d489f323a1065ba695027a",
+      "package": "mingw-w64-ucrt-x86_64-expat"
+    },
+    {
+      "name": "libfreetype-6.dll",
+      "sha256": "19604dde573cbb8a13053fc231eee99b91cd972e0e9a3e1465f44ad6985e83ee",
+      "package": "mingw-w64-ucrt-x86_64-freetype"
+    },
+    {
+      "name": "libbrotlidec.dll",
+      "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8",
+      "package": "mingw-w64-ucrt-x86_64-brotli"
+    },
+    {
+      "name": "libbrotlicommon.dll",
+      "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436",
+      "package": "mingw-w64-ucrt-x86_64-brotli"
+    },
+    {
+      "name": "libharfbuzz-0.dll",
+      "sha256": "574ef797d2480d73283ecc993e272092bdb1dda45c4db5d36bf72a5a91baeec8",
+      "package": "mingw-w64-ucrt-x86_64-harfbuzz"
+    },
+    {
+      "name": "libglib-2.0-0.dll",
+      "sha256": "3a1abec0184b238db54399cb9243393d9436d96b8fdb9bd9f2875da207c5b458",
+      "package": "mingw-w64-ucrt-x86_64-glib2"
+    },
+    {
+      "name": "libpcre2-8-0.dll",
+      "sha256": "1f609cde2ce432efb7d2b0c7b84a14a6dbfc9622d1ac1a3cbadf51c5b0b4dada",
+      "package": "mingw-w64-ucrt-x86_64-pcre2"
+    },
+    {
+      "name": "libgraphite2.dll",
+      "sha256": "93953e4744bcfce9a7bc439b956544bc213095cb1349c3602a58370f32b25c18",
+      "package": "mingw-w64-ucrt-x86_64-graphite2"
+    },
+    {
+      "name": "libstdc++-6.dll",
+      "sha256": "4e4822dc4aaa99383f581dae7ab9464ae89346c5ca742f7efbcdebe20b0fe7b5",
+      "package": "mingw-w64-ucrt-x86_64-libstdc++"
+    },
+    {
+      "name": "libpng16-16.dll",
+      "sha256": "28db7a8c6fcc579ce621729d27f1952324cd3a2b4e24da121611bb586346e732",
+      "package": "mingw-w64-ucrt-x86_64-libpng"
+    },
+    {
+      "name": "libfribidi-0.dll",
+      "sha256": "4c775e98b38991c93affaf71f088306b37fd2c0d94ff8a90c4906db4669746c9",
+      "package": "mingw-w64-ucrt-x86_64-fribidi"
+    },
+    {
+      "name": "libunibreak-7.dll",
+      "sha256": "f1f4bb5b5bb3dbf8d142df3012f13e4b5b0246565496d43718a6f33321e96283",
+      "package": "mingw-w64-ucrt-x86_64-libunibreak"
+    },
+    {
+      "name": "avcodec-63.dll",
+      "sha256": "341961a75de2757df542d03bc5c6ee286248c7225ab4f12645b3d31f638ead26",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libaom.dll",
+      "sha256": "61c2c12b0fd9fb42b4cdb5eca107eded4abe6ba8d59941e33737260da6f5355e",
+      "package": "mingw-w64-ucrt-x86_64-aom"
+    },
+    {
+      "name": "libcairo-2.dll",
+      "sha256": "be391428fd305983f888becae10ebab9d8009637e7805383e822740043e95849",
+      "package": "mingw-w64-ucrt-x86_64-cairo"
+    },
+    {
+      "name": "libpixman-1-0.dll",
+      "sha256": "12e693d94829f013e0bd7c042b30998b20e91ece7b6f4d5f075ddbb58b373c92",
+      "package": "mingw-w64-ucrt-x86_64-pixman"
+    },
+    {
+      "name": "libdav1d-7.dll",
+      "sha256": "bbe67862f77c22f6f509684207b5363542e5b52c1a1faa354e12a11d072ad766",
+      "package": "mingw-w64-ucrt-x86_64-dav1d"
+    },
+    {
+      "name": "libgobject-2.0-0.dll",
+      "sha256": "d12b1c34335cf605809af3b9bbed80a05c3334a9dbd02c0d398c1618d47f1d21",
+      "package": "mingw-w64-ucrt-x86_64-glib2"
+    },
+    {
+      "name": "libffi-8.dll",
+      "sha256": "f96cf79b75f33a10023d001673b564538023395c94b3c58e1db53114976a7c25",
+      "package": "mingw-w64-ucrt-x86_64-libffi"
+    },
+    {
+      "name": "libgsm.dll",
+      "sha256": "b3446b547f8894bcabf0aa98a78146c60b1cf6dba7ab55e6a726fb3739276bf4",
+      "package": "mingw-w64-ucrt-x86_64-gsm"
+    },
+    {
+      "name": "libjxl.dll",
+      "sha256": "f0db8ef57af445a5b807a5b6d27f9a3c4c7441af61cebfee5542fb7529fb35a5",
+      "package": "mingw-w64-ucrt-x86_64-libjxl"
+    },
+    {
+      "name": "libbrotlienc.dll",
+      "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934",
+      "package": "mingw-w64-ucrt-x86_64-brotli"
+    },
+    {
+      "name": "libhwy.dll",
+      "sha256": "9ba0ac7bad82c4c88e9bb8d6ca8c6a83877adc1f71cc48590c65b8d26108a41c",
+      "package": "mingw-w64-ucrt-x86_64-highway"
+    },
+    {
+      "name": "libjxl_cms.dll",
+      "sha256": "da3bf1847c40b66ffc036212d83f5e9acb0770de737d0383c8f1efbef65388c9",
+      "package": "mingw-w64-ucrt-x86_64-libjxl"
+    },
+    {
+      "name": "liblcms2-2.dll",
+      "sha256": "03314471fadd04cdd63c108472ff85d058903d236a0356c14eda363f0e1ccb65",
+      "package": "mingw-w64-ucrt-x86_64-lcms2"
+    },
+    {
+      "name": "libjxl_threads.dll",
+      "sha256": "b065e2464cf13626d2ad95f82091b4bd988dcc8aeb7fd65b364b59d4bdf4199e",
+      "package": "mingw-w64-ucrt-x86_64-libjxl"
+    },
+    {
+      "name": "liblc3-1.dll",
+      "sha256": "970f6d805e215cc17df962c64e21449af3da97e09cb4a14a5f943bbd0e9c0329",
+      "package": "mingw-w64-ucrt-x86_64-liblc3"
+    },
+    {
+      "name": "libmp3lame-0.dll",
+      "sha256": "d28ee2c6d87346e3a4d96b03731362273c6ee24ee14d7b861be57c5b366aab79",
+      "package": "mingw-w64-ucrt-x86_64-lame"
+    },
+    {
+      "name": "libmpg123-0.dll",
+      "sha256": "bd63359e95781ce1a9f4e1d0d7c98be32583731e34d09df0c6a020d215048ff5",
+      "package": "mingw-w64-ucrt-x86_64-mpg123"
+    },
+    {
+      "name": "libopencore-amrnb-0.dll",
+      "sha256": "9d36d5661fd002f8889d90e0a53f2c5d693c641c075ef55c26ade85d958d1369",
+      "package": "mingw-w64-ucrt-x86_64-opencore-amr"
+    },
+    {
+      "name": "libopencore-amrwb-0.dll",
+      "sha256": "54341e49eab692d77e0ff8534a40a3cce6d0d58b9cd157ed69c817c4b852bbdb",
+      "package": "mingw-w64-ucrt-x86_64-opencore-amr"
+    },
+    {
+      "name": "libopenjp2-7.dll",
+      "sha256": "94f9507828d391cf96d700d34918114f1c1e03f91dd1243a19275e0435690925",
+      "package": "mingw-w64-ucrt-x86_64-openjpeg2"
+    },
+    {
+      "name": "libopus-0.dll",
+      "sha256": "e747edad6bf02cf5cdcce417b95be3b7ba108f93df1b024778be5d73fa6dae39",
+      "package": "mingw-w64-ucrt-x86_64-opus"
+    },
+    {
+      "name": "librav1e.dll",
+      "sha256": "bc549e2178589f371469d1bd23544859ff118e48218eae2bfca7126654988779",
+      "package": "mingw-w64-ucrt-x86_64-rav1e"
+    },
+    {
+      "name": "librsvg-2-2.dll",
+      "sha256": "4fe1479c791a604fc184edc5b2e0c9d8dcd790bccfa326d3fa85fa2ec838a1ed",
+      "package": "mingw-w64-ucrt-x86_64-librsvg"
+    },
+    {
+      "name": "libcairo-gobject-2.dll",
+      "sha256": "060e586a23bc07d81cf9c9c2a3927dc2d61168fcc89b13601e98afdffffbfeb6",
+      "package": "mingw-w64-ucrt-x86_64-cairo"
+    },
+    {
+      "name": "libgdk_pixbuf-2.0-0.dll",
+      "sha256": "0f51ba434b2080ab14ce5d6b0b890620be3716fa15460d519bf641ca8441dcd0",
+      "package": "mingw-w64-ucrt-x86_64-gdk-pixbuf2"
+    },
+    {
+      "name": "libgio-2.0-0.dll",
+      "sha256": "1256cbd7cb48df5ecea1646343d617c8e41a434216fdbb88ccfd78fe498442c8",
+      "package": "mingw-w64-ucrt-x86_64-glib2"
+    },
+    {
+      "name": "libgmodule-2.0-0.dll",
+      "sha256": "5833f90d3c7a627d4d1b541e873bf0b10bca2204be89666213b3c48f6a57422d",
+      "package": "mingw-w64-ucrt-x86_64-glib2"
+    },
+    {
+      "name": "libjpeg-8.dll",
+      "sha256": "22286acc18b907d03eec1177c99f54a802a6f8437888d1abb79e65a7ecd14605",
+      "package": "mingw-w64-ucrt-x86_64-libjpeg-turbo"
+    },
+    {
+      "name": "libtiff-6.dll",
+      "sha256": "d047260c3d456f84a2f9cd801d3b57bee0357cade32724caf16006c64c5fe8ff",
+      "package": "mingw-w64-ucrt-x86_64-libtiff"
+    },
+    {
+      "name": "libdeflate.dll",
+      "sha256": "61a60665da9fd15a0e8668c47424f325e1d74479c3f896fa7ae48ffcee4ca300",
+      "package": "mingw-w64-ucrt-x86_64-libdeflate"
+    },
+    {
+      "name": "libjbig-0.dll",
+      "sha256": "36b6155be36d24a19154a48177a09978ff6c26f48665d8c7bb5057aaace6b91c",
+      "package": "mingw-w64-ucrt-x86_64-jbigkit"
+    },
+    {
+      "name": "libLerc.dll",
+      "sha256": "1ffee78579c25b073267bcac8d0a6045d9bd446e010c7953b569b2629ca8a58a",
+      "package": "mingw-w64-ucrt-x86_64-lerc"
+    },
+    {
+      "name": "libwebp-7.dll",
+      "sha256": "8dfe40c4e0abc90ddf18f080898987e01253d099b2b2d6daf7db521e55c00446",
+      "package": "mingw-w64-ucrt-x86_64-libwebp"
+    },
+    {
+      "name": "libsharpyuv-0.dll",
+      "sha256": "d29380c7056383f3e7a80bf9e150f0b8c425c1cf2568d1336e88979ddc2307af",
+      "package": "mingw-w64-ucrt-x86_64-libwebp"
+    },
+    {
+      "name": "libpango-1.0-0.dll",
+      "sha256": "fd92503a3fcab12fcf555cf8a47610f23b203cf888b48b5628629987d68215b8",
+      "package": "mingw-w64-ucrt-x86_64-pango"
+    },
+    {
+      "name": "libthai-0.dll",
+      "sha256": "d8d8b87e9089a811e088f6a01da57c19ed54d2b6613bb85697f1958473f63666",
+      "package": "mingw-w64-ucrt-x86_64-libthai"
+    },
+    {
+      "name": "libdatrie-1.dll",
+      "sha256": "40aee3ae9a62a77454dfe8419fe21b54c54d969e0471c9e817b65d4502a9949f",
+      "package": "mingw-w64-ucrt-x86_64-libdatrie"
+    },
+    {
+      "name": "libpangocairo-1.0-0.dll",
+      "sha256": "0af768e57c0aaf8f1dbafdff21b95a21d9cff7ae5be2e3e5ffa366c9dbf4f5c8",
+      "package": "mingw-w64-ucrt-x86_64-pango"
+    },
+    {
+      "name": "libpangoft2-1.0-0.dll",
+      "sha256": "27620f9c842109690616393b3616c29d5dfda8f8a0a980c0a5e869d4f75be925",
+      "package": "mingw-w64-ucrt-x86_64-pango"
+    },
+    {
+      "name": "libpangowin32-1.0-0.dll",
+      "sha256": "152832e8add3031293fca8152ac8450db9122ee5b20561160e025a078954162d",
+      "package": "mingw-w64-ucrt-x86_64-pango"
+    },
+    {
+      "name": "libxml2-16.dll",
+      "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4",
+      "package": "mingw-w64-ucrt-x86_64-libxml2"
+    },
+    {
+      "name": "libspeex-1.dll",
+      "sha256": "70517dd82e962c0956f0e8d3bb700cd7ecc62b8c08741b35d71f2e95d601621d",
+      "package": "mingw-w64-ucrt-x86_64-speex"
+    },
+    {
+      "name": "libSvtAv1Enc-4.dll",
+      "sha256": "34f015c70ac283ba90bf5bbe0fec6e6af0fcbd50762566826405c8ccfade6e75",
+      "package": "mingw-w64-ucrt-x86_64-svt-av1"
+    },
+    {
+      "name": "libtheoradec-2.dll",
+      "sha256": "0b9877e581421abe4090abacf2cd8c04df6de00520d7a34b9f41b46a11a02a80",
+      "package": "mingw-w64-ucrt-x86_64-libtheora"
+    },
+    {
+      "name": "libtheoraenc-2.dll",
+      "sha256": "ed0fb82d04220070d2f53832a9cb653546ddce2c704a53bfacae7597666db4d7",
+      "package": "mingw-w64-ucrt-x86_64-libtheora"
+    },
+    {
+      "name": "libogg-0.dll",
+      "sha256": "2f102fba6f2a49516be85cb2643f6a9ba394dc5657aedb3ea235b6603c12d3d2",
+      "package": "mingw-w64-ucrt-x86_64-libogg"
+    },
+    {
+      "name": "libva.dll",
+      "sha256": "20591e45edfcbf7f4b5735f9096b19be9796b0f61d1ab041f39d2732357593ae",
+      "package": "mingw-w64-ucrt-x86_64-libva"
+    },
+    {
+      "name": "libvorbis-0.dll",
+      "sha256": "d1b40d7f33171ccb8cd2a238bea36c01176c54de5bf22afae332fb33f26a008f",
+      "package": "mingw-w64-ucrt-x86_64-libvorbis"
+    },
+    {
+      "name": "libvorbisenc-2.dll",
+      "sha256": "971cfa7c8866653aae9760a317dc3838e821f3911d9c6a8a8ef90f4a13de798f",
+      "package": "mingw-w64-ucrt-x86_64-libvorbis"
+    },
+    {
+      "name": "libvpl-2.dll",
+      "sha256": "88bd6fece68ebad05d3e78581455bb902cc1d3930018931d0830616097e74d73",
+      "package": "mingw-w64-ucrt-x86_64-libvpl"
+    },
+    {
+      "name": "libvpx-1.dll",
+      "sha256": "759bb95b0cd6c75bfce910f003b26a2d95ed3c94ef1a20dcfd4c89a0569f2016",
+      "package": "mingw-w64-ucrt-x86_64-libvpx"
+    },
+    {
+      "name": "libwebpmux-3.dll",
+      "sha256": "9bd85116a22923d648d6b0ad09f21d08df7bd3d8860b24a5b4a6d4ac788b7340",
+      "package": "mingw-w64-ucrt-x86_64-libwebp"
+    },
+    {
+      "name": "libx264-165.dll",
+      "sha256": "a58995b5af6d0fcf5d17f354bfa54bb05d99056ed167eec9c8e86a3a63478ec1",
+      "package": "mingw-w64-ucrt-x86_64-libx264"
+    },
+    {
+      "name": "libx265-217.dll",
+      "sha256": "48a6c942cab3196d740d7af3cfc8359dc7bd833c87c1ca24b8d231b70daa9e18",
+      "package": "mingw-w64-ucrt-x86_64-x265"
+    },
+    {
+      "name": "xvidcore.dll",
+      "sha256": "5107ab029f4f06a5a360ac769c20a150d4bd1a1922575517b9054768ff219611",
+      "package": "mingw-w64-ucrt-x86_64-xvidcore"
+    },
+    {
+      "name": "libzvbi-0.dll",
+      "sha256": "8389bdf0a8b482cb6b80e4fe131d49c75779659db3f4afb259f5d6fff0b80e08",
+      "package": "mingw-w64-ucrt-x86_64-zvbi"
+    },
+    {
+      "name": "avutil-61.dll",
+      "sha256": "1d042ec28707f26a115f9da801cf6aba2395f3e2b6e408bcd043a4a95735288d",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libva_win32.dll",
+      "sha256": "2721e9c28099699b6d723d3d56671ca46db21a5bdb9e2c41df516da17d6539b7",
+      "package": "mingw-w64-ucrt-x86_64-libva"
+    },
+    {
+      "name": "swresample-7.dll",
+      "sha256": "00560c398597466608145a981ff0adcfeddcc83433eed73b58d49184965adf79",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libsoxr.dll",
+      "sha256": "47f6a0fbaa08f7ba38b051de741ebc7a2613bfb3ed276ebbe6fbafb6ee47b445",
+      "package": "mingw-w64-ucrt-x86_64-libsoxr"
+    },
+    {
+      "name": "libgomp-1.dll",
+      "sha256": "ccaf59dc8cff15ace88ab47acd68a5b014167cad8f960e7683466a4c821e41c4",
+      "package": "mingw-w64-ucrt-x86_64-libgomp"
+    },
+    {
+      "name": "avdevice-63.dll",
+      "sha256": "b8493d3a10091e80d157c940be67ee977325e4874200a9b012e7e24c5f21ba85",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libcaca-0.dll",
+      "sha256": "4ab7b69e156b77a76776237ad37054dc9558f18dc2cd4a9c2a4287a8811002b2",
+      "package": "mingw-w64-ucrt-x86_64-libcaca"
+    },
+    {
+      "name": "libopenal-1.dll",
+      "sha256": "cb33f3a9505f38b4a82510bf303547e5e66c525eff591085c752e3d81dfc51cb",
+      "package": "mingw-w64-ucrt-x86_64-openal"
+    },
+    {
+      "name": "avfilter-12.dll",
+      "sha256": "7a39cb865402ea888d7da8689cb468887bb52a2b222cb09e24d15cc261f5b413",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "ggml-0.dll",
+      "sha256": "a7e146d3106a794448ea90fd44f275fcf53c40dfe5f4230b7ad54352c9abc029",
+      "package": "mingw-w64-ucrt-x86_64-ggml"
+    },
+    {
+      "name": "ggml-base-0.dll",
+      "sha256": "861944a2dd1f4fc87940911d9d08c71059f5fda0129da94aaa6992bc7176e0d6",
+      "package": "mingw-w64-ucrt-x86_64-ggml"
+    },
+    {
+      "name": "libplacebo-387.dll",
+      "sha256": "ebdc2d898ee396db8f342427f77a0af59b0823f853001eedefc801f05bd791b3",
+      "package": "mingw-w64-ucrt-x86_64-libplacebo"
+    },
+    {
+      "name": "libdovi.dll",
+      "sha256": "75988509f0d2166e2060ed548913bd7b34556bc16b3f9a02469de1dd2347a7fb",
+      "package": "mingw-w64-ucrt-x86_64-libdovi"
+    },
+    {
+      "name": "libshaderc_shared.dll",
+      "sha256": "331df8a45983735b823c893a9b872c3414af6eadca9fa189d0b6dfe97960b3cf",
+      "package": "mingw-w64-ucrt-x86_64-shaderc"
+    },
+    {
+      "name": "libspirv-cross-c-shared.dll",
+      "sha256": "bc4bdcf63b9bbf60777bc10340050ae6edfbb3be3faf3fa636af53ecf7d2bbc8",
+      "package": "mingw-w64-ucrt-x86_64-spirv-cross"
+    },
+    {
+      "name": "vulkan-1.dll",
+      "sha256": "31862137c4179dcdbba782760f3e401f9fb526477947079d7f63987864f9b0eb",
+      "package": "mingw-w64-ucrt-x86_64-vulkan-loader"
+    },
+    {
+      "name": "libvidstab.dll",
+      "sha256": "6980084b957f32cf13248d8b0160a698d75e1148f6b35af85f57f559242fb623",
+      "package": "mingw-w64-ucrt-x86_64-vid.stab"
+    },
+    {
+      "name": "libwhisper-1.dll",
+      "sha256": "f88542800a2caa0d9bb14aa4e70bff7092fc683c494173a838eaec65a3b0d9cf",
+      "package": "mingw-w64-ucrt-x86_64-whisper.cpp"
+    },
+    {
+      "name": "libzimg-2.dll",
+      "sha256": "99625f39de8de654a90077362aafaa4e565c97908b39c0e9614562f9dfb57200",
+      "package": "mingw-w64-ucrt-x86_64-zimg"
+    },
+    {
+      "name": "avformat-63.dll",
+      "sha256": "f8c013b95153be9c94589a0ac4cc1f5350b0bbec0ef875c9cae0cf91824654d7",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libbluray-4.dll",
+      "sha256": "24870a1b32ff8b36cfa94479d802dfabc55a12e7bbde8584606f7e2d44d3c6dd",
+      "package": "mingw-w64-ucrt-x86_64-libbluray"
+    },
+    {
+      "name": "libgme.dll",
+      "sha256": "98e306bc1443f4f5a0744baf0477d2f856594bb3f8036440ad7cb1f30a1f5a72",
+      "package": "mingw-w64-ucrt-x86_64-libgme"
+    },
+    {
+      "name": "libgnutls-30.dll",
+      "sha256": "f7f05c96572506c81f2ffa89b518234afa4af2603aad8903db257a4f1e97e9e6",
+      "package": "mingw-w64-ucrt-x86_64-gnutls"
+    },
+    {
+      "name": "libgmp-10.dll",
+      "sha256": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+      "package": "mingw-w64-ucrt-x86_64-gmp"
+    },
+    {
+      "name": "libhogweed-7.dll",
+      "sha256": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498",
+      "package": "mingw-w64-ucrt-x86_64-nettle"
+    },
+    {
+      "name": "libnettle-9.dll",
+      "sha256": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134",
+      "package": "mingw-w64-ucrt-x86_64-nettle"
+    },
+    {
+      "name": "libidn2-0.dll",
+      "sha256": "a054a6bb69aaf4666157f968740412e9697085cbc1e48a78f8dd9622169c5aaf",
+      "package": "mingw-w64-ucrt-x86_64-libidn2"
+    },
+    {
+      "name": "libunistring-5.dll",
+      "sha256": "ee39258fa1086269674a8179d3cfaf7c4e380ada14441b5dd9ed53d82d15c4e3",
+      "package": "mingw-w64-ucrt-x86_64-libunistring"
+    },
+    {
+      "name": "libp11-kit-0.dll",
+      "sha256": "c24fcbd4d67f6f837a1cc29bd37a2980670febfa64b1a424720e5768ff91cfa8",
+      "package": "mingw-w64-ucrt-x86_64-p11-kit"
+    },
+    {
+      "name": "libtasn1-6.dll",
+      "sha256": "9793128fa5028fe8d8b49407a6ed900a2315444f9f7444a146f0b62f08c1c5bb",
+      "package": "mingw-w64-ucrt-x86_64-libtasn1"
+    },
+    {
+      "name": "libmodplug-1.dll",
+      "sha256": "d1425827ff8c5cc81dfc66d7d5660e9ea9bfda8ada71255a0c4847d0889ea62b",
+      "package": "mingw-w64-ucrt-x86_64-libmodplug"
+    },
+    {
+      "name": "librtmp-1.dll",
+      "sha256": "f9fecc5ce88e647cdc5960f125a91d9ed2e66f1ff812ee4160da69b0d416e5e2",
+      "package": "mingw-w64-ucrt-x86_64-rtmpdump"
+    },
+    {
+      "name": "libsrt.dll",
+      "sha256": "6ad77ab5b1a9dc3d2d0bb929bfe9c6a46eb119c5f81d32014176ab873abeebdc",
+      "package": "mingw-w64-ucrt-x86_64-srt"
+    },
+    {
+      "name": "libcrypto-3-x64.dll",
+      "sha256": "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4",
+      "package": "mingw-w64-ucrt-x86_64-openssl"
+    },
+    {
+      "name": "libssh.dll",
+      "sha256": "dbaf4b60ccbcef6aa5d6385d8d1965d4f483999b9ced1d5a2afbf719028b3d1e",
+      "package": "mingw-w64-ucrt-x86_64-libssh"
+    },
+    {
+      "name": "swscale-10.dll",
+      "sha256": "cbad748d25ae55e8ac8e6fdae0210c5ff7e69dd0f6b823fc59b5426ff3333cb3",
+      "package": "mingw-w64-ucrt-x86_64-ffmpeg"
+    },
+    {
+      "name": "libcdio-21.dll",
+      "sha256": "3c420104ef8cc9c914712d0c137cc1b34697aacf747952ca4bbd74be0dd81736",
+      "package": "mingw-w64-ucrt-x86_64-libcdio"
+    },
+    {
+      "name": "libcdio_cdda-2.dll",
+      "sha256": "acddc934acf082350de46298c22cff44509de02c4e446cae2a2b64347a6d63dd",
+      "package": "mingw-w64-ucrt-x86_64-libcdio-paranoia"
+    },
+    {
+      "name": "libcdio_paranoia-2.dll",
+      "sha256": "5240faf7da48bad81b7c15d09b62641a2516edd677871d76807ef1b230ff4fba",
+      "package": "mingw-w64-ucrt-x86_64-libcdio-paranoia"
+    },
+    {
+      "name": "libdvdnav-4.dll",
+      "sha256": "37cf3d8555ec2f00f50a6bef46b952bd0576c2db41d4debd6133a6c6bdeca02e",
+      "package": "mingw-w64-ucrt-x86_64-libdvdnav"
+    },
+    {
+      "name": "libdvdread-8.dll",
+      "sha256": "658acc812360cf6c24d684ad250b2d0021d4c74a2e1229b477d66843906c351b",
+      "package": "mingw-w64-ucrt-x86_64-libdvdread"
+    },
+    {
+      "name": "libdvdcss-2.dll",
+      "sha256": "a691f36e9f4dd1dac01e841cada8d4f5500c3f8ad3171a129424a2194151b8e8",
+      "package": "mingw-w64-ucrt-x86_64-libdvdcss"
+    },
+    {
+      "name": "lua51.dll",
+      "sha256": "a8e7e60a412a5815ff38a9f5a116a452bff5b89e3d7019ed3ff45123b2aa8464",
+      "package": "mingw-w64-ucrt-x86_64-lua51"
+    },
+    {
+      "name": "libmujs.dll",
+      "sha256": "ee43a74b49fef7cf64c642d2951d4371aa8d00a61d9ce7178f437c61d27a8baf",
+      "package": "mingw-w64-ucrt-x86_64-mujs"
+    },
+    {
+      "name": "librubberband-3.dll",
+      "sha256": "8ff9e6c1ddb42ed87ebed217aaadcde439e4be1f84b8963f45a8ac7116af0551",
+      "package": "mingw-w64-ucrt-x86_64-rubberband"
+    },
+    {
+      "name": "libfftw3-3.dll",
+      "sha256": "0d600147b2479b83a5f437d3f8033e3607addb1bbd0c95f522d933564a2c7485",
+      "package": "mingw-w64-ucrt-x86_64-fftw"
+    },
+    {
+      "name": "libsamplerate-0.dll",
+      "sha256": "4f7f9b2ecea84bb8f5b27c8f36e85e8a100663c745ac25e82a512f485b663ac7",
+      "package": "mingw-w64-ucrt-x86_64-libsamplerate"
+    },
+    {
+      "name": "libuchardet.dll",
+      "sha256": "75f34913b3c3fe264c4471a47f4f3e3a14fed397824122936f1ba40a7712a7a4",
+      "package": "mingw-w64-ucrt-x86_64-uchardet"
+    },
+    {
+      "name": "libvapoursynth-script-0.dll",
+      "sha256": "0c7a3686ae79719175ff8af8d726250b348875617b56d176804b53e9ad6e36cf",
+      "package": "mingw-w64-ucrt-x86_64-vapoursynth"
+    },
+    {
+      "name": "libpython3.14.dll",
+      "sha256": "8c152688a459c1e126172a765a24484a0ba6c2b11a296afd4e2596797727d77d",
+      "package": "mingw-w64-ucrt-x86_64-python"
+    }
+  ],
+  "systemImports": [
+    "advapi32.dll",
+    "avrt.dll",
+    "dwmapi.dll",
+    "gdi32.dll",
+    "imm32.dll",
+    "kernel32.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-private-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "opengl32.dll",
+    "api-ms-win-core-path-l1-1-0.dll",
+    "shcore.dll",
+    "shell32.dll",
+    "user32.dll",
+    "uxtheme.dll",
+    "version.dll",
+    "bcrypt.dll",
+    "xmllite.dll",
+    "api-ms-win-crt-multibyte-l1-1-0.dll",
+    "dwrite.dll",
+    "rpcrt4.dll",
+    "usp10.dll",
+    "api-ms-win-crt-process-l1-1-0.dll",
+    "ws2_32.dll",
+    "msimg32.dll",
+    "shlwapi.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "userenv.dll",
+    "gdiplus.dll",
+    "dnsapi.dll",
+    "iphlpapi.dll",
+    "api-ms-win-crt-conio-l1-1-0.dll",
+    "bcryptprimitives.dll",
+    "oleaut32.dll",
+    "winmm.dll",
+    "avicap32.dll",
+    "cfgmgr32.dll",
+    "crypt32.dll",
+    "ncrypt.dll",
+    "wsock32.dll"
+  ]
+}

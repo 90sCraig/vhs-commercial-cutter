@@ -64,6 +64,36 @@ test('new tape exits its sample to the new original before a proxy is ready', as
   assert.equal(r.get('player').src, 'file:///C:/new-tape.mp4');
 });
 
+test('an old frame during a pending seek cannot stop a newly requested preview', () => {
+  const r = renderer();
+  let pauses = 0;
+  r.get('player').pause = () => pauses++;
+  r.get('player').currentTime = 200;
+  r.get('player').seeking = true;
+  r.run('state.duration = 300; state.previewEnd = 110; state.playbackSeekTarget = 100; updatePlayhead()');
+  assert.equal(pauses, 0);
+  r.get('player').seeking = false;
+  r.get('player').currentTime = 110;
+  r.run('state.playbackSeekTarget = null; updatePlayhead()');
+  assert.equal(pauses, 1);
+});
+
+test('reload player preserves cuts and restores the requested seek after metadata loads', async () => {
+  const r = renderer();
+  const events = new Map();
+  const p = r.get('player');
+  p.src = p.currentSrc = 'file:///C:/tape.mkv';
+  p.addEventListener = (event, fn) => events.set(event, fn);
+  p.removeEventListener = (event) => events.delete(event);
+  p.load = () => {};
+  r.run("state.filePath = 'C:/tape.mkv'; state.segments = [{id: 0, start: 0, end: 300, keep: true}]; state.playbackSeekTarget = 150; reloadPlayer()");
+  events.get('loadedmetadata')();
+  assert.equal(p.currentTime, 150);
+  assert.equal(r.run('state.segments[0].keep'), true);
+  assert.equal(r.run('state.previewEnd'), null);
+  assert.equal(events.size, 0);
+});
+
 test('repeated samples retain source position and bypass live audio delay', async () => {
   const r = renderer();
   await r.run(`(async () => {
@@ -80,6 +110,33 @@ test('repeated samples retain source position and bypass live audio delay', asyn
   assert.equal(r.run('audioGraph.delay.delayTime.value'), 0);
   r.run('exitSamplePreview()');
   assert.equal(r.run('audioGraph.delay.delayTime.value'), 0.25);
+});
+
+test('boundary review sample keeps original timing and excludes restoration settings', async () => {
+  const r = renderer();
+  await r.run(`state.filePath = 'C:/tape.mkv'; state.duration = 300;
+    state.segments = [{id: 1, start: 120, end: 180, keep: true}]; state.selected = 1;
+    state.reviewSampleMode = true; previewBoundary('start');`);
+  assert.equal(r.calls[0].start, 114);
+  assert.equal(r.calls[0].duration, 12);
+  assert.equal(r.calls[0].enhance, 'off');
+  assert.equal(r.calls[0].correction.enabled, false);
+  r.get('player').currentTime = 8;
+  r.run('updatePlayhead()');
+  assert.equal(r.run('sourceTime()'), 122);
+  assert.equal(r.get('monitorTc').textContent, '00:02:02');
+});
+
+test('only the latest requested sample can replace the player', async () => {
+  const r = renderer();
+  const finish = [];
+  r.api.renderPreview = () => new Promise(resolve => finish.push(resolve));
+  const first = r.run("state.filePath = 'C:/tape.mkv'; renderSamplePreview({boundary:true,start:10,duration:12})");
+  const second = r.run('renderSamplePreview({boundary:true,start:100,duration:12})');
+  finish[1]('C:/latest.mp4'); await second;
+  finish[0]('C:/old.mp4'); await first;
+  assert.equal(r.get('player').src, 'file:///C:/latest.mp4');
+  assert.equal(r.run('state.previewReturnTime'), 100);
 });
 
 test('a sample finishing after switching tapes cannot replace the new player', async () => {
