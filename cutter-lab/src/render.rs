@@ -1,5 +1,5 @@
 use std::fs;
-use std::io::{BufWriter, Write};
+use std::io::{self, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -141,6 +141,94 @@ fn stage(dir: &Path) -> Result<(Staging, PathBuf), String> {
             Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => continue,
             Err(err) => return Err(format!("Create export staging directory: {err}")),
         }
+    }
+}
+
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+fn rename_no_replace(source: &Path, destination: &Path) -> io::Result<()> {
+    use std::ffi::{CString, c_char, c_int, c_uint};
+    use std::os::unix::ffi::OsStrExt;
+
+    unsafe extern "C" {
+        fn renameat2(
+            olddirfd: c_int,
+            oldpath: *const c_char,
+            newdirfd: c_int,
+            newpath: *const c_char,
+            flags: c_uint,
+        ) -> c_int;
+    }
+    const AT_FDCWD: c_int = -100;
+    const RENAME_NOREPLACE: c_uint = 1;
+    let source = CString::new(source.as_os_str().as_bytes())?;
+    let destination = CString::new(destination.as_os_str().as_bytes())?;
+    // SAFETY: both path pointers are NUL-terminated and live for the call.
+    let result = unsafe {
+        renameat2(
+            AT_FDCWD,
+            source.as_ptr(),
+            AT_FDCWD,
+            destination.as_ptr(),
+            RENAME_NOREPLACE,
+        )
+    };
+    if result == 0 {
+        Ok(())
+    } else {
+        Err(io::Error::last_os_error())
+    }
+}
+
+#[cfg(windows)]
+fn rename_no_replace(source: &Path, destination: &Path) -> io::Result<()> {
+    use std::os::windows::ffi::OsStrExt;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn MoveFileExW(existing: *const u16, new: *const u16, flags: u32) -> i32;
+    }
+    fn wide_path(path: &Path) -> io::Result<Vec<u16>> {
+        let mut wide: Vec<_> = path.as_os_str().encode_wide().collect();
+        if wide.contains(&0) {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "NUL in path"));
+        }
+        wide.push(0);
+        Ok(wide)
+    }
+    let source = wide_path(source)?;
+    let destination = wide_path(destination)?;
+    // SAFETY: both paths are NUL-terminated and live for the call. Zero
+    // flags forbid both overwriting and a cross-volume copy/delete move.
+    if unsafe { MoveFileExW(source.as_ptr(), destination.as_ptr(), 0) } != 0 {
+        Ok(())
+    } else {
+        Err(io::Error::last_os_error())
+    }
+}
+
+#[cfg(not(any(windows, all(target_os = "linux", target_env = "gnu"))))]
+fn rename_no_replace(_: &Path, _: &Path) -> io::Result<()> {
+    Err(io::Error::new(
+        io::ErrorKind::Unsupported,
+        "atomic no-replace rename is unavailable on this target",
+    ))
+}
+
+fn publish_with_link(
+    source: &Path,
+    destination: &Path,
+    link: impl FnOnce(&Path, &Path) -> io::Result<()>,
+) -> io::Result<()> {
+    match link(source, destination) {
+        // Linux VFS returns EPERM when the filesystem has no link operation
+        // (including exFAT); Windows FAT may return ERROR_INVALID_FUNCTION.
+        Err(err)
+            if err.kind() == io::ErrorKind::Unsupported
+                || (cfg!(any(target_os = "linux", windows)) && err.raw_os_error() == Some(1)) =>
+        {
+            rename_no_replace(source, destination)
+        }
+        result => result,
     }
 }
 
@@ -431,7 +519,10 @@ pub fn export(path: &str, dir: &Path, ranges: &[(f64, f64)]) -> Result<String, S
     )?;
     verify_export(&staging.dir, audio, duration, ranges.len())?;
     // Publish the verified file atomically without replacing any existing path.
-    fs::hard_link(&temp, &final_path).map_err(|err| format!("Publish export: {err}"))?;
+    publish_with_link(&temp, &final_path, |source, dest| {
+        fs::hard_link(source, dest)
+    })
+    .map_err(|err| format!("Publish export: {err}"))?;
     Ok(final_path
         .to_str()
         .expect("UTF-8 directory and filename")
@@ -472,4 +563,91 @@ pub fn clip(path: &str, t: f64) -> Result<Vec<u8>, String> {
         return Err("Preview does not contain an MP4 header".into());
     }
     Ok(output.stdout)
+}
+
+#[cfg(all(test, any(windows, all(target_os = "linux", target_env = "gnu"))))]
+mod tests {
+    use super::*;
+
+    struct TestDir(Staging);
+
+    impl Drop for TestDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0.dir);
+        }
+    }
+
+    fn staged_output() -> (TestDir, Staging, PathBuf, PathBuf) {
+        let root = fs::canonicalize(std::env::temp_dir()).unwrap();
+        let (outer, _) = stage(&root).unwrap();
+        let outer = TestDir(outer);
+        let (mut staging, destination) = stage(&outer.0.dir).unwrap();
+        let source = staging.dir.join("video.mp4");
+        fs::write(&source, b"verified output").unwrap();
+        staging.video = true;
+        fs::write(staging.dir.join("cuts.ffconcat"), b"manifest").unwrap();
+        staging.manifest = true;
+        fs::write(staging.dir.join(segment_name(0)), b"cut").unwrap();
+        staging.segments = 1;
+        (outer, staging, source, destination)
+    }
+
+    fn unsupported_link(_: &Path, _: &Path) -> io::Result<()> {
+        Err(io::ErrorKind::Unsupported.into())
+    }
+
+    #[test]
+    fn publishes_without_hard_links_and_cleans_staging() {
+        let (_outer, staging, source, destination) = staged_output();
+        // EPERM on Linux and ERROR_INVALID_FUNCTION on Windows.
+        publish_with_link(&source, &destination, |_, _| {
+            Err(io::Error::from_raw_os_error(1))
+        })
+        .unwrap();
+        assert!(!source.exists());
+        let staged_dir = staging.dir.clone();
+        drop(staging);
+        assert!(!staged_dir.exists());
+        assert_eq!(fs::read(destination).unwrap(), b"verified output");
+    }
+
+    #[test]
+    fn fallback_preserves_an_existing_destination() {
+        let (_outer, staging, source, destination) = staged_output();
+        fs::write(&destination, b"existing file").unwrap();
+        let err = publish_with_link(&source, &destination, unsupported_link).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(fs::read(&source).unwrap(), b"verified output");
+        let staged_dir = staging.dir.clone();
+        drop(staging);
+        assert!(!staged_dir.exists());
+        assert_eq!(fs::read(destination).unwrap(), b"existing file");
+    }
+
+    #[test]
+    fn failed_fallback_cleans_incomplete_staging_without_publishing() {
+        let (outer, staging, source, destination) = staged_output();
+        let destination = destination.join("missing-parent.mp4");
+        let err = publish_with_link(&source, &destination, unsupported_link).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::NotFound);
+        drop(staging);
+        assert!(fs::read_dir(&outer.0.dir).unwrap().next().is_none());
+    }
+
+    #[test]
+    fn other_link_failures_do_not_rename() {
+        let (outer, staging, source, destination) = staged_output();
+        for kind in [
+            io::ErrorKind::AlreadyExists,
+            io::ErrorKind::PermissionDenied,
+        ] {
+            let err =
+                publish_with_link(&source, &destination, |_, _| Err(kind.into())).unwrap_err();
+            assert_eq!(err.kind(), kind);
+            assert!(source.is_file());
+            assert!(!destination.exists());
+        }
+        drop(staging);
+        assert!(fs::read_dir(&outer.0.dir).unwrap().next().is_none());
+    }
 }
