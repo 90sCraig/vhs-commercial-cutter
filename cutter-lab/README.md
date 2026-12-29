@@ -1,0 +1,12 @@
+# Cutter Lab (development)
+
+This experimental Rust detector and browser editor runs separately from the Electron app at the repository root. Review suggested breaks before exporting.
+
+Install Rust with edition 2024 support and put `ffmpeg` and `ffprobe` on PATH. From this directory:
+
+```sh
+cargo test --locked
+cargo run --release --locked -- "/path/to/recording.mkv"
+```
+
+Keep the process running while editing. Project state lives under `CutterProjects/` in the working directory. The optional historical benchmark needs a separate local fixture (`--benchmark FIXTURE.json`); it is not needed for builds, tests or editing.

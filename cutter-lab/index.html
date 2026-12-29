@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>WCRG-TV · Cutter Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1013;--panel:#161b20;--well:#101419;--line:#303b45;--ink:#e9edf0;--muted:#a4b1bb;--mint:#80e0c3;--amber:#ffc479;--red:#ff9994;--mono:ui-monospace,Consolas,monospace;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}button,select,input{font:inherit}button,select{color:var(--ink);background:#202830;border:1px solid var(--line);border-radius:4px;min-height:38px;padding:0 10px}button:not(:disabled),select:not(:disabled){cursor:pointer}button:hover:not(:disabled),select:hover:not(:disabled){background:#2a3741;border-color:#617584}button:disabled,select:disabled{opacity:.42}:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-pressed=true]{background:#1d473d;border-color:var(--mint);color:#b8ffe7}.primary{background:var(--mint);border-color:var(--mint);color:#101e1a;font-weight:750}.primary:hover:not(:disabled){background:#b8ffe7;color:#101e1a}.mono,time,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.label{text-transform:uppercase;letter-spacing:.11em;font:600 10px var(--mono);color:var(--muted)}
+header{border-bottom:1px solid var(--line);background:#14191e}.top,main{max-width:1536px;margin:auto;padding:12px 20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.identity,.actions,.bar,.transport,.tools,.legend,.source,.status-group{display:flex;align-items:center;gap:8px}.identity{gap:13px}.station{font:bold 20px/1 var(--mono);letter-spacing:-.07em;border-left:4px solid var(--mint);padding:5px 11px;color:var(--mint);background:#233530;white-space:nowrap}.identity h1{font-size:15px;margin:0;line-height:1.1;letter-spacing:.015em}.identity small{color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.11em}.actions,.tools,.transport{flex-wrap:wrap}.source{justify-content:space-between;margin:2px 0 12px;gap:12px}.source strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.source>div:first-child{min-width:0}.source-meta{text-align:right;white-space:nowrap}.state-light{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:6px}.state-light.ready{background:var(--mint)}.state-light.error{background:var(--red)}progress{width:100%;height:5px;display:block;margin:-4px 0 12px;accent-color:var(--mint)}[hidden]{display:none!important}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}.panel{min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.bar{justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 12px;min-height:37px}.bar h2{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:0}.tag{font:10px var(--mono);color:var(--mint);text-transform:uppercase;letter-spacing:.05em}.screen{display:grid;place-items:center;position:relative;background:#060809;aspect-ratio:16/9;max-height:49vh}.screen video{width:100%;height:100%;min-height:0;object-fit:contain}.screen p{position:absolute;inset:auto 10px 10px;margin:0;width:fit-content;max-width:calc(100% - 20px);padding:5px 8px;background:#14191e;color:var(--amber);font:12px var(--mono);pointer-events:none}.transport{padding:8px 10px}.transport time{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--mint)}.transport select{max-width:190px}.tools{padding:8px 10px;border-bottom:1px solid var(--line)}.edge{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.tools label{font:10px var(--mono);color:var(--muted);text-transform:uppercase}.tools button{padding:0 8px}.edit-info{padding:7px 12px;border-bottom:1px solid var(--line);color:var(--muted);min-height:33px;overflow-wrap:anywhere}.table-wrap{max-height:clamp(240px,47vh,680px);overflow:auto;overscroll-behavior:contain}.table-wrap table{width:100%;border-collapse:separate;border-spacing:0;text-align:left}.table-wrap th{position:sticky;top:0;background:#1e252c;color:var(--muted);font:600 10px var(--mono);letter-spacing:.06em;z-index:1}.table-wrap :is(th,td){padding:6px 8px;border-bottom:1px solid #28323b}.table-wrap th:first-child,.table-wrap td:first-child{text-align:center}.table-wrap td:nth-child(2),.table-wrap td:nth-child(3){font:11px var(--mono);white-space:nowrap}.table-wrap td:last-child{font-size:12px;overflow-wrap:anywhere}.table-wrap td small{display:block;color:var(--muted)}.table-wrap input{width:16px;height:16px;vertical-align:middle;accent-color:var(--mint)}.table-wrap tr.selected td{background:#233531}.row-pick{font:11px var(--mono);min-height:30px;padding:0 5px;white-space:nowrap}.row-pick[aria-pressed=true]{color:var(--mint)}.empty{padding:12px;color:var(--muted);margin:0}
+.timeline{margin-top:12px}.timeline-body{padding:10px 12px}.track{position:relative;height:34px;background:var(--well);border:1px solid var(--line);border-radius:4px;overflow:hidden}.block{position:absolute;top:2px;bottom:2px;background:#326452;border:1px solid #58977e;min-width:1px;pointer-events:none}.block.remove{background:repeating-linear-gradient(130deg,#573f33 0 4px,#3d2f2a 4px 8px);border-color:#9a6e49}.block.selected{border-color:#f4fffa;box-shadow:inset 0 0 0 1px #f4fffa}.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #0a1113;pointer-events:none}.track input{position:absolute;inset:0;margin:0;width:100%;height:100%;appearance:none;background:transparent;cursor:ew-resize}.track input::-webkit-slider-thumb{appearance:none;width:2px;height:34px;background:transparent}.track input::-moz-range-thumb{width:2px;height:34px;border:0;background:transparent}.track:focus-within{outline:2px solid var(--mint);outline-offset:2px}.track input:disabled{cursor:default}.labels{display:flex;justify-content:space-between;margin-top:5px;font:10px var(--mono);color:var(--muted)}.legend{font:10px var(--mono);color:var(--muted);flex-wrap:wrap}.swatch{display:inline-block;width:9px;height:9px;margin-right:4px;background:#58977e}.swatch.cut{background:#9a6e49}.footer{display:flex;gap:8px 15px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:9px 2px;color:var(--muted);font-size:12px}.footer p{margin:0;overflow-wrap:anywhere}.footer [data-kind=error]{color:var(--red)}.footer [data-kind=ok]{color:var(--mint)}kbd{color:var(--ink);font-size:10px}
+@media(max-width:920px){.desk{grid-template-columns:1fr}.screen{max-height:56vh}.table-wrap{max-height:360px}}@media(max-width:560px){.top,main{padding-left:10px;padding-right:10px}.source-meta time{display:none}.bar{flex-wrap:wrap}.row-pick{min-height:38px}.table-wrap :is(th,td){padding-inline:5px}}@media(pointer:coarse){button,select{min-height:44px}.table-wrap input{width:22px;height:22px}}
+.learning{margin-top:8px;padding:8px 12px;overflow-wrap:anywhere}.learning summary{cursor:pointer;color:var(--mint)}.learning .tools{padding:6px 0;border:0}.learning p{margin:5px 0;color:var(--muted)}.learning pre{max-height:14rem;overflow:auto;white-space:pre-wrap;font:11px var(--mono)}.table-wrap td .learning-mark{color:var(--mint)}
+.break-work{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:8px}.break-work p{margin:0}.break-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.break-actions .primary{flex:1 1 auto}.filmstrip{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 3px 9px}.filmstrip button{flex:0 0 104px;padding:0;overflow:hidden;font:10px var(--mono)}.filmstrip img{display:block;width:100%;height:60px;object-fit:contain;background:#060809}.filmstrip span{display:block;padding:4px 0}.filmstrip [data-failed] img{visibility:hidden}.break-queue{list-style:none;margin:0;padding:5px 8px;max-height:clamp(144px,31vh,400px);overflow:auto;overscroll-behavior:contain}.break-queue li+li{margin-top:4px}.break-queue button{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;text-align:left;width:100%;font:11px var(--mono);padding:6px 9px}.break-state{color:var(--muted)}.break-state[data-state=pending]{color:var(--amber)}.break-state[data-state=accepted]{color:var(--mint)}.edl{margin-top:12px}.edl summary{cursor:pointer;display:list-item}.edl summary span:nth-child(2){float:right}.review-note{margin:0;padding:8px 12px;color:var(--muted)}.row-review{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="identity"><span class="station">WCRG-TV</span><div><h1>Cutter Lab</h1><small>Alpha 14 · Program continuity</small></div></div>
+  <div class="actions"><span id="dirty" class="label">No edit loaded</span><button id="undo" title="Undo (Ctrl/⌘+Z)" disabled>Undo</button><button id="reopen" title="Reload the last saved cut list" disabled>Reopen saved</button><button id="save" title="Save (Ctrl/⌘+S)" disabled>Save</button><button id="export" class="primary" disabled>Export</button></div>
+</div></header>
+<main>
+  <div class="source"><div><span class="label">Source reel</span><strong id="source">Waiting for source…</strong></div><div class="source-meta mono"><div><span id="lamp" class="state-light" aria-hidden="true"></span><span id="scan" role="status">Connecting</span></div><time id="format" class="muted">—</time></div></div>
+  <progress id="progress" max="1" value="0" aria-label="Scan progress"></progress>
+  <div class="desk">
+    <section class="panel" aria-labelledby="monitor-title">
+      <div class="bar"><h2 id="monitor-title">01 / Source monitor</h2><span id="mode" class="tag">Original</span></div>
+      <div class="screen"><video id="monitor" playsinline preload="metadata" aria-label="Source video"></video><p id="media-note">Waiting for the source</p></div>
+      <div class="transport">
+        <button id="play" title="Play/Pause (Space)" disabled>Play</button><button id="back" title="Previous frame (Left)" aria-label="Previous frame" disabled>−1f</button><button id="forth" title="Next frame (Right)" aria-label="Next frame" disabled>+1f</button><button id="mute" aria-pressed="false" title="Toggle audio">Mute</button>
+        <button id="loop" title="Loop the selected join (J)" aria-pressed="false" disabled>Loop join</button><select id="joins" aria-label="Join to preview" disabled><option value="">No cut joins</option></select><time id="tc">00:00:00.000</time>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="break-title">
+      <div class="bar"><h2 id="break-title">02 / Break queue</h2><span id="break-count" class="mono muted">—</span></div>
+      <div class="break-work" id="break-work" hidden>
+        <p id="break-info" class="mono" aria-live="polite"></p>
+<details id="signals" hidden><summary id="signals-head">Picture evidence</summary><div id="signalRows" style="font-size:13px;line-height:1.5;padding:5px 0"></div></details>
+<div id="autobox" hidden><span id="auto-label" class="mono"></span><div class="break-actions"><button id="autoplay">Preview addition</button><button id="autodrop">Exclude addition</button></div></div>
+<div id="earlybox" hidden><span id="earlywhy" class="mono"></span><div class="break-actions"><button id="earlyplay">Preview earlier</button><button id="earlykeep">Include lead-in</button></div></div>
+<div id="tailbox" hidden><span class="mono" id="tailwhy">Possible station ID · excluded</span><div class="break-actions"><button id="tailplay">Preview tail</button><button id="tailkeep">Include tail</button></div></div>
+<div id="altbox" hidden><span class="mono">Check lead-in · still included</span><div class="break-actions"><button id="altplay">Preview later start</button><button id="alttrim">Use later start</button></div></div>
+        <div class="break-actions" role="group" aria-label="Preview and adjust break edge">
+          <button id="break-in" title="Preview across In and select it for nudging (1)" aria-pressed="true">Preview In</button><button id="break-out" title="Preview across Out and select it for nudging (2)" aria-pressed="false">Preview Out</button>
+          <button id="snap" title="Move selected In or Out to a nearby picture cut. Undo available.">Snap</button><button id="break-earlier" title="Nudge current break edge earlier ([)" aria-label="Nudge break edge earlier">−1f</button><button id="break-later" title="Nudge current break edge later (])" aria-label="Nudge break edge later">+1f</button>
+        </div>
+        <div class="break-actions">
+          <button id="accept-break" class="primary" title="Accept break and advance (A)">Accept break &amp; next</button><button id="skip-break" title="Skip this session without changing the cut (K)">Skip</button><button id="load-filmstrip" aria-controls="filmstrip" aria-expanded="false">Load filmstrip</button>
+        </div>
+        <div id="filmstrip" class="filmstrip" aria-label="Sampled break frames" role="group" hidden></div>
+      </div>
+      <p id="break-empty" class="review-note">Checked segments will appear here as breaks.</p>
+      <ol id="break-queue" class="break-queue" aria-label="Breaks" hidden></ol>
+    </section>
+  </div>
+  <details class="panel edl" id="edl">
+      <summary class="bar"><span id="edl-title" class="label">Segment editor / advanced</span><span id="totals" class="mono muted">—</span></summary>
+      <div class="tools">
+        <button id="split" title="Split selected segment at playhead (S)" disabled>Split at head</button><button id="merge" title="Merge with the next touching segment using the selected row’s include state (M)" disabled>Merge next</button><button id="include" title="Toggle selected segment inclusion (I)" disabled>Include</button>
+        <div class="edge"><label for="edge">Nudge</label><select id="edge" aria-label="Boundary to nudge"><option value="start">In</option><option value="end">Out</option></select><button id="earlier" title="Move boundary one frame earlier ([)" aria-label="Nudge boundary one frame earlier" disabled>−1f</button><button id="later" title="Move boundary one frame later (])" aria-label="Nudge boundary one frame later" disabled>+1f</button></div>
+      </div>
+      <div id="selection" class="edit-info mono">Select a row to set the playhead and edit.</div>
+      <div class="table-wrap"><table aria-label="Source segments"><thead><tr><th scope="col">INCL</th><th scope="col">SOURCE IN</th><th scope="col">SOURCE OUT</th><th scope="col">REASON / GROUP</th></tr></thead><tbody id="rows"></tbody></table><p class="empty" id="empty">Scan results will appear here.</p></div>
+      <div class="row-review">
+<button id="review">Next review</button><button id="accept">Confirm row</button>
+<button id="teach" title="Remember this inclusion or exclusion after Save. Unmark and save to forget.">Teach</button>
+<button id="match">Find repeats</button><select id="hits" aria-label="Audio matches" hidden></select><button id="apply" hidden>Apply match</button>
+<span class="label" id="hint">Teach a 4–90s example, then Save. Audio matching stays local.</span></div>
+  </details>
+<details class="panel learning" id="repeats"><summary id="repeatTitle">Compare repeated audio</summary>
+ <div class="tools"><button id="discover">Search this tape</button><select hidden aria-label="Repeated passages" id="pairs"></select><button hidden id="playA">Play A</button><button hidden id="playB">Play B</button></div><p id="pairStatus" role="status">Checks spots and nearby audio without a taught example. Matches can be music or program material. Nothing is selected automatically.</p></details>
+<details class="panel learning" id="learning">
+  <summary id="learning-summary">Correction learning · Off</summary>
+  <div class="tools"><label><input id="learn-enabled" type="checkbox" disabled> Learn from saved reviews</label><button id="learn-download" disabled>Export evidence</button><button id="learn-reset" disabled>Reset evidence</button></div>
+  <p>Local only. Save to change settings or record an explicit review of an unchanged detector range. Suggestions need 3 agreeing other projects and no conflicts. Accept a break or use Include/Exclude or Confirm row in the segment editor.</p>
+  <p id="learn-status" role="status"></p><pre id="learn-evidence" aria-label="Saved correction evidence"></pre>
+</details>
+<section class="panel timeline" aria-labelledby="timeline-title">
+    <div class="bar"><h2 id="timeline-title">03 / Source timeline</h2><div class="legend"><span><i class="swatch"></i>Include</span><span><i class="swatch cut"></i>Exclude</span></div></div>
+    <div class="timeline-body"><div id="dual" hidden style="padding:0 0 10px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:6px"><strong>SCAN ONLY</strong><span style="color:#79bfff">■ <span id="blockLegend">Program blocks</span></span><span style="color:#58d7ad">■ Break selected</span><span style="color:#ffba58">■ Conflict</span><span style="color:#c5b9fc">■ Unknown</span><span>▧ Flat / dark</span><button type="button" id="rawToggle" aria-pressed="false">Show raw evidence</button><button type="button" id="nextJoin">Next join</button><button type="button" id="nextConflict">Next conflict</button><button type="button" id="nextGap">Next gap</button></div>
+<div style="position:relative"><canvas id="dualPlot" style="width:100%;height:62px;display:block;cursor:crosshair" aria-label="Four scan tracks. Use the source playhead below for keyboard navigation."></canvas><div id="dualCursor" style="position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none"></div></div>
+<div id="why12" style="font-size:12px;min-height:20px;line-height:20px;overflow-wrap:anywhere"></div></div><div class="track"><div id="blocks" aria-hidden="true"></div><div id="head" class="playhead" aria-hidden="true"></div><input id="scrub" aria-label="Source playhead" type="range" min="0" max="1" value="0" step="any" disabled></div><div id="ruler" class="labels" aria-hidden="true"><span>00:00:00.000</span></div></div>
+  </section>
+  <footer class="footer"><p id="message" role="status">Connecting to the local editor…</p><p><kbd>1 / 2</kbd> Preview In / Out · <kbd>[ / ]</kbd> Nudge · <kbd>A</kbd> Accept · <kbd>K</kbd> Skip · <kbd>Ctrl/⌘+Z</kbd> Undo · <kbd>Space</kbd> Play · <kbd>←/→</kbd> Frame · <kbd>S</kbd> Split · <kbd>M</kbd> Merge · <kbd>I</kbd> Include · <kbd>J</kbd> Loop</p></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let dualRows=[],raw13=false;
+function explain12(t){
+ const r=dualRows.find(a=>a[1]>t)||dualRows.at(-1);if(!r)return;
+ $('dualCursor').style.left=(100*t/dualRows.at(-1)[1])+'%';
+ const reasons=['similar pictures before & after','recurring picture layout','persistent corner pattern','frequent visual matches','motion'].filter((_,i)=>r[6]&(1<<i));
+ const description=['recurring shots','sustained scene pace','return across interruption','provisional join · scene continuity across quiet cuts'].filter((_,i)=>r[10]&(1<<i));
+ if(!raw13){$('why12').textContent=`${r[10]?tc(r[8],1)+' – '+tc(r[9],1):tc(r[0],1)+' – '+tc(r[1],1)}  ·  ${r[4].toUpperCase()}  ·  ${description.join(' + ')||'no sustained program evidence'}  ·  ${r[7]?r[7].replaceAll('_',' '):'no break selected'}${r[5]==='ok'?'':'  ·  '+r[5]+' picture'}`;return}
+ $('why12').textContent=`${tc(r[0],1)} – ${tc(r[1],1)}  ·  RAW ONLY  ·  Visual ${r[2]}/100 (threshold 60)  ·  ${reasons.join(', ')||'no continuity cues'}  ·  ${r[7]?r[7].replaceAll('_',' '):'no break selected'}${r[5]==='ok'?'':'  ·  '+r[5]+' picture'}`;
+}
+function setup12(){
+ $('dual').hidden=false;const plot=$('dualPlot'),end=dualRows.at(-1)[1];
+ function draw(){const w=plot.width=Math.max(1,Math.round(plot.clientWidth*devicePixelRatio));plot.height=124;const c=plot.getContext('2d');c.fillStyle='#101620';c.fillRect(0,0,w,124);
+ for(const [a,b,v,ad,label,signal]of dualRows){const x=a/end*w,width=Math.max(1,(b-a)/end*w);function paint(i,color){c.fillStyle=color;c.fillRect(x,i*32,width,26)}
+ if(!raw13&&(label==='program'||label==='conflict'))paint(0,'#79bfff');if(raw13&&v)paint(0,v>=60?'#79bfff':'#345170');if(ad)paint(1,'#58d7ad');if(label==='unknown')paint(2,'#8477b1');if(signal==='dark'||signal==='flat')paint(3,signal==='dark'?'#808890':'#d3dde8')}
+ for(const [a,b,,,label]of dualRows)if(label==='conflict'){c.fillStyle='#ffba58';c.fillRect(a/end*w,64,Math.max(2,(b-a)/end*w),26)} }
+ $('rawToggle').onclick=()=>{raw13=!raw13;$('rawToggle').textContent=raw13?'Show program blocks':'Show raw evidence';$('rawToggle').setAttribute('aria-pressed',String(raw13));$('blockLegend').textContent=raw13?'Raw cues · top only':'Program blocks';draw();explain12(head)};
+ new ResizeObserver(draw).observe(plot);draw();explain12(head);plot.onclick=e=>seek(clamp(e.offsetX/plot.clientWidth*end,0,end),false);
+ const groups=[];for(const r of dualRows){if(groups.at(-1)?.kind===r[4])groups.at(-1).end=r[1];else groups.push({start:r[0],end:r[1],kind:r[4]})}
+ function nav(id,title,items){const b=$(id);b.textContent=title+' ('+items.length+')';b.disabled=!items.length;b.onclick=()=>{if(items.length)seek((items.find(g=>g.start>head+0.1)||items[0]).start,false)}}
+ const joined=[];for(const r of dualRows)if(r[10]&8){if(joined.at(-1)?.end===r[0])joined.at(-1).end=r[1];else joined.push({start:r[0],end:r[1]})}
+ nav('nextJoin','Next join',joined);
+ nav('nextConflict','Next conflict',groups.filter(g=>g.kind==='conflict'));
+ nav('nextGap','Next gap',groups.filter((g,i)=>g.kind==='unknown'&&groups[i-1]?.kind==='break'&&groups[i+1]?.kind==='break'&&g.end-g.start>=2&&g.end-g.start<=65));
+}
+const media = $('monitor'), scrub = $('scrub');
+let segments = [], baseline = '[]', undo = [], duration = 0, fps = 30, selected = -1;
+let loaded = false, hasSaved = false, pending = '', head = 0, joins = [], loop = null;
+let sourceMode = '', clipStart = 0, generation = 0, seeking = false, wantedPlay = false, frame = 0, scrubTimer = 0;
+let mediaCancel = null;
+let breaks=[], activeBreak=null, skipped=new Set(), breakEdge='start', nudgeScope='break', nudgeBusy=false;
+let edgePreview=null, filmstripKey='';
+const eps = 1e-6, clamp = (n,a,b) => Math.min(b,Math.max(a,n));
+const clean = n => +n.toFixed(9);
+const payload = () => JSON.stringify(segments);
+const dirty = () => payload() !== baseline;
+const tc = (sec, precision = 3) => {
+  const ms = Math.max(0,Math.round(sec*1000)), secInt = Math.floor(ms/1000);
+  return [Math.floor(secInt/3600),Math.floor(secInt/60)%60,secInt%60].map(n=>String(n).padStart(2,'0')).join(':') + (precision ? '.' + String(ms%1000).padStart(3,'0') : '');
+};
+function report(text,kind=''){ $('message').textContent=text; $('message').dataset.kind=kind; }
+function mediaNote(text){ $('media-note').textContent=text; $('media-note').hidden=!text; }
+function setScan(text,kind=''){ $('scan').textContent=text; $('lamp').className='state-light '+kind; }
+function normalize(list,total){
+  if(!Array.isArray(list)) throw Error('Invalid segment list.');
+  const rows=list.map(s=>{
+    if(!s || !Number.isFinite(s.start) || !Number.isFinite(s.end) || typeof s.keep!=='boolean' || s.start < -eps || s.end > total+eps || s.end<=s.start) throw Error('Invalid segment boundaries or include state.');
+    return {start:clamp(s.start,0,total),end:clamp(s.end,0,total),keep:s.keep,reason:s.reason,alternative:s.alternative,tailEnd:s.tailEnd,group:s.group,teach:!!s.teach,confirmed:!!s.confirmed};
+  }).sort((a,b)=>a.start-b.start);
+  if(rows.some((s,i)=>i && s.start < rows[i-1].end-eps)) throw Error('Overlapping source segments.');
+  return rows;
+}
+function isTouching(a,b){ return !!(a&&b&&Math.abs(a.end-b.start)<eps); }
+function splitPoint(){
+  const s=segments[selected], t=clean(Math.round(head*fps)/fps), min=1/fps;
+  return s && t-s.start>=min-eps && s.end-t>=min-eps ? t : null;
+}
+function findJoins(){
+  const kept=segments.filter(s=>s.keep), result=[];
+  for(let i=1;i<kept.length;i++) if(!isTouching(kept[i-1],kept[i])){
+    const left=kept[i-1], right=kept[i], before=left.end-Math.min(2,left.end-left.start), after=right.start+Math.min(2,right.end-right.start);
+    result.push({before,out:left.end,in:right.start,after});
+  }
+  return result;
+}
+function showHead(t){
+  head=clamp(t,0,duration||0); if(dualRows.length)explain12(head); scrub.value=head; scrub.setAttribute('aria-valuetext',tc(head)); $('tc').textContent=tc(head);
+  $('head').style.left=`min(${duration ? head/duration*100 : 0}%, calc(100% - 2px))`;
+  const splitDisabled=splitPoint()===null;
+  if($('split').disabled!==splitDisabled) $('split').disabled=splitDisabled;
+}
+const unsure=s=>s.reason?.endsWith('_review')&&!s.confirmed;
+const LEARNING_KEY='correctionLearningV1', MIN_PROJECTS=3;
+const approvedReviews=new WeakMap();
+let reviewRevision=0, savedReviewRevision=0;
+let projectId='', detector=new Map(), detectorReady=false, learningAvailable=false;
+let learned={enabled:false,reviews:[]}, reviewsByReason=new Map(), learnEnabled=null, resetLearning=false, retryLearning=false;
+const isObject=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const rangeKey=s=>JSON.stringify([s.reason,s.start,s.end]);
+const learnable=s=>s&&typeof s.reason==='string'&&/^[a-z][a-z_]*$/.test(s.reason);
+const decision=keep=>keep?'Include':'Exclude';
+function learningFrom(preferences){
+  const data=preferences?.[LEARNING_KEY];
+  return {enabled:data?.enabled===true,reviews:Array.isArray(data?.reviews)?data.reviews.filter(r=>
+    learnable(r)&&typeof r.projectId==='string'&&r.projectId&&Number.isFinite(r.start)&&Number.isFinite(r.end)&&
+    r.start>=0&&r.end>r.start&&typeof r.keep==='boolean').map(({projectId,reason,start,end,keep})=>({projectId,reason,start,end,keep})):[]};
+}
+function syncLearning(state){
+  projectId=typeof state.projectId==='string'?state.projectId:'';
+  learningAvailable=!!projectId&&isObject(state.preferences);
+  learned=learningFrom(state.preferences);
+  reviewsByReason=new Map();
+  for(const r of learned.reviews){
+    if(r.projectId===projectId)continue;
+    if(!reviewsByReason.has(r.reason))reviewsByReason.set(r.reason,[]);
+    reviewsByReason.get(r.reason).push(r);
+  }
+  captureDetector(state);
+}
+let edgeHints=new Map();
+function hint(r){return r&&!r.confirmed&&r.keep?edgeHints.get(`${r.start}/${r.end}`):null;}
+function captureDetector(state){
+  if(state.dual?.rows?.length&&!dualRows.length){dualRows=state.dual.rows;setup12();}
+  if(state.progress===1&&Array.isArray(state.segments))edgeHints=new Map(state.segments.filter(s=>s.keep).map(s=>[`${s.start}/${s.end}`,s]));
+  if(state.error||!Array.isArray(state.segments)||!state.segments.length)return;
+  detector=new Map(normalize(state.segments,duration).filter(learnable).map(s=>[rangeKey(s),s]));
+  detectorReady=true;
+}
+const settingsDirty=()=>learnEnabled!==null||resetLearning||retryLearning;
+const learningActive=()=>learningAvailable&&(learnEnabled??learned.enabled)&&!resetLearning;
+function nearbyReviews(s){
+  if(!s||!learningActive()||!detector.has(rangeKey(s)))return null;
+  const length=s.end-s.start, tolerance=Math.min(3,length*.10), votes=new Map();
+  for(const r of reviewsByReason.get(s.reason)??[]){
+    if(Math.abs(r.end-r.start-length)>tolerance+eps)continue;
+    votes.set(r.projectId,(votes.get(r.projectId)||0)|(r.keep?1:2));
+  }
+  if(!votes.size)return null;
+  let include=0,exclude=0,mixed=0;
+  for(const vote of votes.values()){if(vote===1)include++;else if(vote===2)exclude++;else mixed++;}
+  const conflict=!!(mixed||(include&&exclude));
+  const suggested=!conflict&&!s.confirmed&&(s.keep?exclude>=MIN_PROJECTS:include>=MIN_PROJECTS);
+  return {conflict,suggested,text:`${s.reason} · ${length.toFixed(1)}s (±${tolerance.toFixed(1)}s) · ${include} include / ${exclude} exclude / ${mixed} mixed projects`};
+}
+function refreshLearning(){
+  const enabled=learnEnabled??learned.enabled, evidence=nearbyReviews(segments[selected]);
+  $('learn-enabled').checked=enabled;
+  $('learn-enabled').disabled=$('learn-reset').disabled=!!pending||!loaded||!learningAvailable;
+  $('learn-download').disabled=!learningAvailable;
+  $('learning-summary').textContent=`Correction learning · ${enabled?'On':'Off'}${settingsDirty()?' · Save to update':''}`;
+  $('learn-status').textContent=!learningAvailable?'Local preferences unavailable.':resetLearning?'Reset pending. Save to erase evidence.':
+    !enabled?'Off. Saved evidence is kept until reset.':evidence?`${evidence.conflict?'Conflict (no suggestion)':evidence.suggested?`Suggest ${decision(!segments[selected].keep).toLowerCase()}`:'No change suggested'} · ${evidence.text}`:
+    detectorReady?'No matching evidence for this row.':'Waiting for detector results.';
+  if($('learning').open){
+    const reviews=learned.reviews, count=new Set(reviews.map(r=>r.projectId)).size;
+    $('learn-evidence').textContent=`${reviews.length} saved reviews · ${count} projects`+reviews.map(r=>
+      `\n${r.projectId} · ${r.reason} · ${(r.end-r.start).toFixed(2)}s · ${decision(r.keep)}`).join('');
+  }
+}
+$('learning').ontoggle=refreshLearning;
+$('learn-enabled').onchange=()=>{learnEnabled=$('learn-enabled').checked===learned.enabled?null:$('learn-enabled').checked;render();};
+$('learn-reset').onclick=()=>{if(confirm('Forget all saved correction evidence? This does not affect Teach examples. Save to apply the reset.')){resetLearning=true;render();}};
+$('learn-download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify({[LEARNING_KEY]:learned},null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='cutter-correction-evidence.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+async function saveLearning(state,saved,revision){
+  if(!learningAvailable){savedReviewRevision=revision;return;}
+  if(state.projectId!==projectId||!isObject(state.preferences))throw Error('Local preferences are unavailable.');
+  captureDetector(state);
+  const prior=learningFrom(state.preferences), enabled=learnEnabled??prior.enabled;
+  let reviews=resetLearning?[]:prior.reviews;
+  if(!resetLearning&&detectorReady&&enabled){
+    const confirmed=new Map(saved.filter(s=>s.confirmed&&detector.has(rangeKey(s))).map(s=>[rangeKey(s),s]));
+    const own=new Map();
+    for(const r of reviews){
+      if(r.projectId===projectId&&(r.end>through+eps||confirmed.get(rangeKey(r))?.keep===r.keep))own.set(rangeKey(r),r);
+    }
+    for(const [key,s] of confirmed){
+      if(approvedReviews.get(s)>savedReviewRevision)own.set(key,{projectId,reason:s.reason,start:s.start,end:s.end,keep:s.keep});
+    }
+    reviews=[...reviews.filter(r=>r.projectId!==projectId),...own.values()];
+  }
+  const data={enabled,reviews};
+  if(JSON.stringify(data)!==JSON.stringify(prior)){
+    const r=await fetch('preferences',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...state.preferences,[LEARNING_KEY]:data})});
+    if(!r.ok)throw Error((await r.text()).trim()||`HTTP ${r.status}`);
+    state=await stateRequest();
+    if(state.projectId!==projectId||!isObject(state.preferences?.[LEARNING_KEY])||JSON.stringify(learningFrom(state.preferences))!==JSON.stringify(data))throw Error('Local preferences could not be verified.');
+  }
+  savedReviewRevision=revision;
+  learnEnabled=null;resetLearning=false;retryLearning=false;syncLearning(state);
+}
+let matches=[],pairs=[];
+$('discover').onclick=async()=>{if(pending)return;pending='discover';refreshControls();$('pairStatus').textContent='Checking the audio track locally. First pass can take several minutes.';
+ try{const r=await fetch('discover',{method:'POST'});if(!r.ok)throw Error(await r.text());const data=await r.json();pairs=data.pairs;
+ $('pairs').replaceChildren(...pairs.map((p,i)=>new Option(`${tc(p.a)} ↔ ${tc(p.b)} · ${p.length.toFixed(1)}s`,i)));$('pairs').hidden=$('playA').hidden=$('playB').hidden=!pairs.length;
+ $('repeatTitle').textContent=`Compare repeated audio · ${pairs.length} pairs`;$('pairStatus').textContent=`${data.anchors} samples checked against the full track. Compare both appearances before editing. No cuts changed.`;
+ }catch(e){$('pairStatus').textContent=e.message}finally{pending='';refreshControls()}};
+function playPair(key){const pair=pairs[+$('pairs').value];if(!pair)return;const t=pair[key];stop();edgePreview={until:Math.min(t+pair.length,duration)};seek(t,true);report(`Playing ${key.toUpperCase()} at ${tc(t)}. Audio match only — cuts unchanged.`);}
+$('playA').onclick=()=>playPair('a');$('playB').onclick=()=>playPair('b');
+function focusRow(i){ select(i); $('rows').children[i]?.scrollIntoView({block:'nearest'}); }
+$('review').onclick=()=>{for(let n=1;n<=segments.length;n++){const i=(selected+n)%segments.length;if(unsure(segments[i])){focusRow(i);return}}};
+function mark(key){const next=segments.slice(),s=next[selected];if(!s)return;next[selected]={...s,[key]:!s[key]};if(key==='confirmed'&&next[selected].confirmed)approvedReviews.set(next[selected],++reviewRevision);if(key==='teach'&&approvedReviews.has(s))approvedReviews.set(next[selected],approvedReviews.get(s));commit(next,selected,key==='teach'?(s.teach?'Example unmarked. Save to forget it.':'Example marked. Save to remember this decision locally.'):'Review updated.');}
+$('teach').onclick=()=>mark('teach');$('accept').onclick=()=>mark('confirmed');
+function showMatch(){const h=matches[+$('hits').value];if(!h)return;const i=segments.findIndex(s=>s.start<=h.start&&s.end>h.start);if(i>=0)focusRow(i);stop();seek(h.start,false);report(`Audio match ${tc(h.start)} – ${tc(h.end)}. Suggested: ${h.keep?'include':'exclude'}. Check both edges before applying.`);}
+$('hits').onchange=showMatch;
+$('match').onclick=async()=>{if(pending)return;pending='matches';refreshControls();report('Searching saved examples. First audio pass can take a while…');$('hits').hidden=$('apply').hidden=true;
+try{const r=await fetch('matches',{method:'POST'});if(!r.ok)throw Error(await r.text());const data=await r.json();matches=data.hits;$('hits').replaceChildren(...matches.map((h,i)=>new Option(`${tc(h.start,1)} · ${h.keep?'Include':'Exclude'}?`,i)));$('hint').textContent=`Local examples: ${data.count} · Matches: ${matches.length}`;if(matches.length){$('hits').hidden=$('apply').hidden=false;showMatch()}else report(data.count?'No strong repeat found.':'Mark an example with Teach and Save first.');}catch(e){report(e.message,'error')}finally{pending='';refreshControls()}};
+$('apply').onclick=()=>{const h=matches[+$('hits').value];if(!h||pending||!confirm(`Set ${tc(h.start)} – ${tc(h.end)} to ${h.keep?'included':'excluded'}? Replaces decisions in this range. Undo is available.`))return;
+const next=[];let idx=-1;for(const s of segments){if(s.end<=h.start||s.start>=h.end){next.push(s);continue}if(s.start<h.start)next.push({...s,end:h.start,teach:false});if(idx<0){idx=next.length;next.push({start:h.start,end:h.end,keep:h.keep,reason:'Audio match',group:0,teach:false,confirmed:true})}if(s.end>h.end)next.push({...s,start:h.end,teach:false})}if(idx>=0)commit(next,idx,'Match applied. Check the cut, then Save or Undo.');};
+function buildBreaks(rows){
+  const list=[];
+  rows.forEach((s,i)=>{
+    if(!s.keep)return;
+    let b=list.at(-1);
+    if(!b||i!==b.last+1||!isTouching(rows[i-1],s)){
+      b={first:i,last:i,start:s.start,end:s.end,remaining:0,unskipped:0,number:list.length+1};list.push(b);
+    }
+    b.last=i;b.end=s.end;
+    if(!s.confirmed){b.remaining++;if(!skipped.has(s))b.unskipped++;}
+  });
+  return list;
+}
+const breakState=b=>!b.remaining?'accepted':b.unskipped?'pending':'skipped';
+const stripKey=b=>b?`${b.start}/${b.end}`:'';
+function showFilmstrip(open){
+  const strip=$('filmstrip'), button=$('load-filmstrip');
+  strip.hidden=!open;button.textContent=open?'Hide filmstrip':'Load filmstrip';button.setAttribute('aria-expanded',String(open));
+}
+function toggleFilmstrip(){
+  const b=activeBreak, strip=$('filmstrip');if(!b)return;
+  if(!strip.hidden){showFilmstrip(false);return;}
+  if(filmstripKey!==stripKey(b)){
+    const count=Math.min(12,Math.max(2,Math.ceil((b.end-b.start)*fps)+1));
+    // At EOF there is no frame at the exclusive end; keep the final sample inside the source.
+    const last=b.end>=duration-eps?Math.max(b.start+(b.end-b.start)/2,b.end-1/fps):b.end;
+    strip.replaceChildren(...Array.from({length:count},(_,i)=>{
+      const t=b.start+(last-b.start)*i/(count-1), button=document.createElement('button');
+      const img=document.createElement('img'), text=document.createElement('span');
+      text.textContent=tc(t);img.alt='';img.decoding='async';button.dataset.at=t;
+      button.setAttribute('aria-label',`Seek to ${tc(t)}`);
+      img.onerror=()=>{button.dataset.failed='';button.title='Thumbnail unavailable; seek is still available.';};
+      img.src=`thumb?at=${encodeURIComponent(t)}`;
+      button.onclick=()=>{nudgeScope='break';stop();seek(t,false);};button.append(img,text);return button;
+    }));
+    strip.scrollLeft=0;filmstripKey=stripKey(b);
+  }
+  showFilmstrip(true);
+}
+function early(b){if(!b||!b.first)return null;const r=segments[b.first],z=segments[b.first-1],h=hint(r);return h&&Number.isFinite(h.earlier)&&h.earlier>z.start+eps&&h.earlier<b.start-eps&&!z.keep&&!z.confirmed&&isTouching(z,r)?h:null;}
+$('earlyplay').onclick=()=>{const h=early(activeBreak);if(!h)return;stop();edgePreview={until:Math.min(duration,h.earlier+5)};seek(Math.max(0,h.earlier-2),true);report('Preview only. Lead-in remains excluded.');};
+$('earlykeep').onclick=()=>{const b=activeBreak,h=early(b);if(!h||pending)return;const i=b.first,next=segments.slice();next.splice(i-1,1,{...next[i-1],end:h.earlier},{start:h.earlier,end:b.start,keep:true,reason:'earlier_spot',confirmed:true,teach:false,group:0});commit(next,i,'Lead-in included. Undo restores the old start.');};
+function tail(b){if(!b)return null;const r=segments[b.last],t=hint(r)?.tailEnd,z=segments[b.last+1];return !r.confirmed&&Number.isFinite(t)&&t>b.end&&t<=b.end+31&&z&&!z.keep&&!z.confirmed&&isTouching(r,z)&&z.end>t+eps?t:null;}
+$('tailplay').onclick=()=>{const t=tail(activeBreak);if(!t)return;stop();edgePreview={until:Math.min(duration,t+1)};seek(Math.max(0,activeBreak.end-1),true);report('Preview only. Tail still excluded.');};
+$('tailkeep').onclick=()=>{const b=activeBreak,t=tail(b);if(!t||pending)return;const next=segments.slice(),i=b.last+1;next.splice(i,1,{start:b.end,end:t,reason:hint(segments[b.last])?.hardReturn?'extended_tail':'station_tail',confirmed:true,keep:true,teach:false,group:0},{...next[i],start:t});commit(next,i,'Tail included. Undo restores previous end.');};
+function alternative(b){
+ if(!b)return null;const t=hint(segments[b.first])?.alternative;
+ if(!Number.isFinite(t)||t<=b.start||t>=b.end)return null;
+ let j=b.first;while(j<=b.last&&segments[j].end<=t+0.001){let r=segments[j];if(r.confirmed||hint(r)?.alternative!==t)return null;j++;}
+ return j>b.first&&j<=b.last&&Math.abs(segments[j].start-t)<.001?{t,j}:null;
+}
+$('altplay').onclick=()=>{const a=alternative(activeBreak);if(!a)return;stop();edgePreview={until:Math.min(duration,a.t+2)};seek(Math.max(0,a.t-2),true);report('Preview only. Lead-in still included.');};
+$('alttrim').onclick=()=>{const a=alternative(activeBreak);if(!a||pending)return;const next=segments.slice();for(let i=activeBreak.first;i<a.j;i++)next[i]={...next[i],keep:false,confirmed:true};commit(next,a.j,'Later start applied. Undo restores the lead-in.');};
+function addition(b){if(!b)return -1;return [b.first,b.last].find(i=>['auto_spot_review','auto_id_review','auto_picture_review'].includes(segments[i]?.reason)&&segments[i].keep&&!segments[i].confirmed)??-1;}
+$('autoplay').onclick=()=>{const r=segments[addition(activeBreak)];if(!r)return;stop();edgePreview={until:Math.min(duration,r.end+2)};seek(Math.max(0,r.start-2),true);report('Previewing the automatic addition. It is included in export.');};
+$('autodrop').onclick=()=>{const b=activeBreak,i=addition(b);if(i<0||pending)return;const next=segments.slice();next[i]={...next[i],keep:false,teach:false,confirmed:true};commit(next,b.first===b.last?i:(i===b.first?i+1:i-1),'Addition excluded. Undo restores it.');};
+function showSignals(b){
+ const box=$('signals'),out=$('signalRows');out.replaceChildren();let offers=0;
+ for(const start of [true,false]){
+  const i=start?b.first:b.last,r=segments[i],z=segments[i+(start?-1:1)],info=hint(r)?.[start?'pictureIn':'pictureOut'];if(!info)continue;
+  const label=start?'In':'Out',item=document.createElement('div'),text=x=>x.signals.join(' + ')||'timing only';item.textContent=`${label} · ${text(info.current)} · ${info.current.score} pts`;out.append(item);
+  if(info.weights){const note=document.createElement('div');note.className='muted';note.textContent='Local weights: '+['scene','framing','corner'].map((v,j)=>`${v} ×${info.weights[j]}`).join(' / ');out.append(note)}
+  const alt=info.candidate,t=alt?.time;if(!Number.isFinite(t)||!z||z.keep||z.confirmed||z.teach||!isTouching(start?z:r,start?r:z)||t<=z.start+eps||t>=z.end-eps)continue;
+  offers++;const desc=document.createElement('div');desc.textContent=`Alternative ${tc(t)} · ${text(alt)} · ${alt.score} pts`;out.append(desc);
+  const play=document.createElement('button'),add=document.createElement('button');play.textContent='Preview '+label;add.textContent='Extend '+label;
+  play.onclick=()=>{stop();edgePreview={until:Math.min(duration,t+2)};seek(Math.max(0,t-2),true);report('Picture comparison only. Cut unchanged.')};
+  add.onclick=()=>{if(pending||segments[i]!==r||segments[i+(start?-1:1)]!==z)return;const next=segments.slice(),added={start:start?t:r.end,end:start?r.start:t,keep:true,reason:'picture_review',confirmed:false,teach:false};if(start)next.splice(i-1,1,{...z,end:t},added);else next.splice(i+1,1,added,{...z,start:t});commit(next,start?i:i+1,'Picture extension included. Undo restores the previous edge.');};out.append(play,add);
+ }
+ box.hidden=!out.children.length;$('signals-head').textContent=offers?'Picture evidence · compare edges':'Picture evidence · local cues';
+}
+function renderBreaks(){
+  breaks=buildBreaks(segments);activeBreak=breaks.find(b=>b.first<=selected&&selected<=b.last)??null;
+  const queue=$('break-queue'), focused=document.activeElement?.dataset?.break;
+  const count=breaks.filter(b=>b.unskipped).length;
+  $('break-count').textContent=`${breaks.length} ${breaks.length===1?'break':'breaks'} · ${count} to review`;
+  $('break-work').hidden=!activeBreak;queue.hidden=!breaks.length;
+  $('break-empty').hidden=!!activeBreak;
+  $('break-empty').textContent=breaks.length?'Select a break from the queue.':loaded?'No checked segments in the cut list.':'Checked segments will appear here as breaks.';
+  if(filmstripKey!==stripKey(activeBreak)){filmstripKey='';$('filmstrip').replaceChildren();showFilmstrip(false);}
+  if(activeBreak){
+    const b=activeBreak, rows=b.last-b.first+1, frontier=through<duration-eps&&Math.abs(through-b.end)<eps;
+    showSignals(b);const autoRow=segments[addition(b)];$('autobox').hidden=!autoRow;if(autoRow)$('auto-label').textContent=`Included · ${autoRow.reason==='auto_id_review'?'possible ID':hint(autoRow)?.pictureOut?.shortTag?'possible short tag':autoRow.reason==='auto_picture_review'?'picture match':'earlier spot'} · ${(autoRow.end-autoRow.start).toFixed(1)}s`;
+    const eh=early(b);$('earlybox').hidden=!eh;if(eh){$('earlywhy').textContent='Earlier spot? · '+eh.evidence;$('earlyplay').textContent='Preview '+tc(eh.earlier);}
+    $('tailwhy').textContent=hint(segments[b.last])?.hardReturn?'Possible final spot · excluded':'Possible station ID · excluded';
+    const endHint=tail(b);$('tailbox').hidden=!endHint;if(endHint)$('tailplay').textContent='Preview to '+tc(endHint);
+    const alt=alternative(b);$('altbox').hidden=!alt;if(alt)$('altplay').textContent='Preview '+tc(alt.t);
+    $('break-info').textContent=`Break ${b.number} · ${tc(b.end-b.start)} · ${rows} ${rows===1?'segment':'segments'}${frontier?' · extends to scan frontier':''}`;
+    $('break-in').textContent=`In ${tc(b.start)}`;$('break-out').textContent=`Out ${tc(b.end)}`;
+  }
+  queue.replaceChildren(...breaks.map(b=>{
+    const li=document.createElement('li'), pick=document.createElement('button'), range=document.createElement('span'), state=document.createElement('span');
+    pick.dataset.break=b.number;pick.setAttribute('aria-pressed',String(b===activeBreak));
+    range.textContent=`${String(b.number).padStart(2,'0')} · ${tc(b.start)} → ${tc(b.end)}`;
+    state.dataset.state=breakState(b);state.className='break-state';state.textContent={accepted:'Accepted',pending:'To review',skipped:'Skipped'}[state.dataset.state];
+    if(early(b)||tail(b)||alternative(b)){state.textContent='Check edges';pick.title='Alternate boundary available';}
+    if(hint(segments[b.first])?.pictureIn?.candidate||hint(segments[b.last])?.pictureOut?.candidate)state.textContent='Compare';
+    if(addition(b)>=0){state.textContent='Auto added';pick.title='Preview or exclude the automatic addition';}
+    pick.onclick=()=>{nudgeScope='break';breakEdge='start';select(b.first,'break');};pick.append(range,state);li.append(pick);return li;
+  }));
+  if(focused!==undefined)queue.querySelector(`[data-break="${focused}"]`)?.focus({preventScroll:true});
+}
+function previewBreakEdge(edge){
+  if(!activeBreak)return;
+  const t=activeBreak[edge];stop();nudgeScope='break';breakEdge=edge;
+  edgePreview={until:Math.min(duration,t+2)};
+  seek(Math.max(0,t-2),true);
+  report(`Previewing across Break ${activeBreak.number} ${edge==='start'?'In':'Out'} at ${tc(t)}.`);
+}
+function reviewBreak(accept){
+  const b=activeBreak;if(!b||pending||!(accept?b.remaining:b.unskipped))return;
+  const remaining=breaks.slice(b.number).concat(breaks.slice(0,b.number-1));
+  const nextBreak=remaining.find(item=>item.unskipped), i=nextBreak?.first??b.first;
+  const focusAdvance=document.activeElement===$('accept-break')||document.activeElement===$('skip-break');
+  const message=`Break ${b.number} ${accept?'accepted':'skipped (cut unchanged)'}.${nextBreak?'':' No more pending breaks.'}`;
+  if(accept){
+    const next=segments.slice(), revision=++reviewRevision;
+    for(let j=b.first;j<=b.last;j++)if(!next[j].confirmed){next[j]={...next[j],confirmed:true};approvedReviews.set(next[j],revision);}
+    commit(next,i,message);
+  }else{
+    stop();rememberUndo();skipped=new Set(skipped);
+    for(let j=b.first;j<=b.last;j++)if(!segments[j].confirmed)skipped.add(segments[j]);
+    selected=i;render();report(message);
+  }
+  nudgeScope='break';breakEdge='start';refreshControls();
+  if(nextBreak){seek(nextBreak.start,false);revealActiveBreak();}
+  if(focusAdvance&&(!nextBreak||$('skip-break').disabled))revealActiveBreak(true);
+}
+function revealActiveBreak(focus=false){
+  const button=$('break-queue').querySelector('[aria-pressed=true]');if(!button)return;
+  const queue=$('break-queue'), bounds=queue.getBoundingClientRect(), row=button.getBoundingClientRect();
+  if(row.top<bounds.top)queue.scrollTop+=row.top-bounds.top-4;
+  else if(row.bottom>bounds.bottom)queue.scrollTop+=row.bottom-bounds.bottom+4;
+  if(focus)button.focus({preventScroll:true});
+}
+function refreshControls(){
+  const s=segments[selected], hasKeep=segments.some(s=>s.keep);
+  const left=segments.filter(unsure).length;$('review').textContent=`Next review · ${left}`;$('review').disabled=!left;
+  $('accept').disabled=!s?.reason?.endsWith('_review');$('accept').textContent=s?.confirmed?'Recheck':'Confirm row';
+  $('teach').disabled=!s||(!s.teach&&(s.end-s.start<4||s.end-s.start>90));$('teach').textContent=s?.teach?'Unmark example':s?.keep?'Teach include':'Teach exclude';$('match').disabled=!!pending||!loaded||through<duration-eps;
+  $('dirty').textContent=loaded ? dirty() ? 'Unsaved edits' : settingsDirty() ? 'Unsaved learning' : hasSaved ? 'Saved' : 'Scan baseline' : 'No edit loaded';
+  $('undo').disabled=!undo.length; $('save').disabled=!loaded||!!pending||(!dirty()&&hasSaved&&!settingsDirty());
+  $('reopen').disabled=!loaded||!hasSaved||!!pending; $('export').disabled=!loaded||!hasKeep||!!pending;
+  $('split').disabled=splitPoint()===null; $('merge').disabled=!isTouching(s,segments[selected+1]);
+  $('include').disabled=!s; $('include').textContent=s&&s.keep?'Exclude':'Include';
+  $('earlier').disabled=$('later').disabled=!s||nudgeBusy;
+  $('discover').disabled=!!pending||!loaded||through<duration-eps;
+  $('snap').disabled=$('break-earlier').disabled=$('break-later').disabled=!activeBreak||nudgeBusy;
+  $('break-in').setAttribute('aria-pressed',String(nudgeScope==='break'&&breakEdge==='start'));
+  $('break-out').setAttribute('aria-pressed',String(nudgeScope==='break'&&breakEdge==='end'));
+  $('accept-break').disabled=!!pending||!activeBreak?.remaining;
+  $('skip-break').disabled=!!pending||!activeBreak?.unskipped;
+  for(const id of ['play','back','forth','scrub']) $(id).disabled=!duration;
+  $('play').textContent=wantedPlay?'Pause':'Play';
+  $('joins').disabled=!joins.length; $('loop').disabled=!joins.length; $('loop').textContent=loop?'Stop loop':'Loop join';
+  $('loop').setAttribute('aria-pressed',String(!!loop));
+  const evidence=nearbyReviews(s);
+  $('selection').textContent=s ? `#${String(selected+1).padStart(2,'0')} · ${tc(s.end-s.start)} · ${decision(s.keep)}`+
+    (evidence?.conflict?` · Learning conflict: ${evidence.text}`:evidence?.suggested?` · Suggest ${decision(!s.keep)}: ${evidence.text}`:'') : 'Select a row to set the playhead and edit.';
+  refreshLearning();
+}
+function render(preferredJoin){
+  const focused=document.activeElement;
+  const focusIndex=focused?.dataset?.row, focusRole=focused?.dataset?.role;
+  const rows=document.createDocumentFragment(), blocks=document.createDocumentFragment();
+  segments.forEach((s,i)=>{
+    const tr=document.createElement('tr'); tr.classList.toggle('selected',i===selected);
+    const mark=document.createElement('input'); mark.type='checkbox'; mark.checked=s.keep;
+    mark.setAttribute('aria-label',`Include segment ${i+1}`); mark.dataset.row=i; mark.dataset.role='include';
+    mark.addEventListener('change',()=>toggleInclude(i)); tr.insertCell().append(mark);
+    const pick=document.createElement('button'); pick.className='row-pick'; pick.textContent=tc(s.start);
+    pick.setAttribute('aria-label',`Select segment ${i+1}, source in ${tc(s.start)}`); pick.setAttribute('aria-pressed',String(i===selected));
+    pick.dataset.row=i; pick.dataset.role='select'; tr.insertCell().append(pick);
+    tr.insertCell().textContent=tc(s.end);
+    const detail=tr.insertCell(); detail.textContent=({lead_in_review:'Check lead-in · kept'+(s.alternative?' · try '+Number(s.alternative).toFixed(2)+'s':''),long_review:'Long spot? · review',bookend_review:'Spot across fade? · review',open_tail_review:'Possible promo · trim end',framed_sponsor_review:'Framed sponsorship? · check return',timing_only_review:'Timing match only · check before keeping',break_context_review:'Break timing + scene activity · check spot',slide_review:'Possible card or program return',isolated_review:'Isolated spot? · review',paired_spots:'Paired audio + scene cuts',irregular_review:'Uneven timing · review',gap_tag_review:'Tag after gap · review',commercial_spot_cadence:'Spot timing + transitions',short_id_review:'Short ID? Review',spot_cadence_review:'Timing only · review',program:'Likely program'})[s.reason] || s.reason || '—';
+    if(unsure(s))detail.style.color='#f5bd61'; if(s.teach)detail.prepend('★ Example · ');if(s.confirmed)detail.prepend('✓ ');
+    const evidence=nearbyReviews(s);
+    if(evidence?.conflict||evidence?.suggested){const note=document.createElement('small');note.className='learning-mark';note.textContent=evidence.conflict?'Learning conflict':`Suggest ${decision(!s.keep)}`;detail.append(note);}
+    if(s.group!==null && s.group!==undefined && s.group!==''){const col=document.createElement('small'); col.textContent=`Group ${s.group}`; detail.append(col);}
+    tr.addEventListener('click',e=>{if(e.target!==mark) select(i);}); rows.append(tr);
+    const block=document.createElement('div'); block.className=`block${s.keep?'':' remove'}${i===selected?' selected':''}`;
+    block.style.left=`${s.start/duration*100}%`; block.style.width=`${(s.end-s.start)/duration*100}%`; blocks.append(block);
+  });
+  $('rows').replaceChildren(rows); $('blocks').replaceChildren(blocks);
+  if(focusIndex!==undefined){const target=selected<0?null:$('rows').querySelector(`[data-row="${Math.min(+focusIndex,segments.length-1)}"][data-role="${focusRole}"]`); target?.focus({preventScroll:true});}
+  $('empty').hidden=!!segments.length; $('empty').textContent=loaded?'No segments in this list.':'Scan results will appear here.';
+  const kept=segments.filter(s=>s.keep);
+  $('totals').textContent=loaded?`${kept.length}/${segments.length} included · ${tc(kept.reduce((n,s)=>n+s.end-s.start,0),0)}`:'—';
+  const prior=preferredJoin ?? (joins[+$('joins').value]?.out ?? head);
+  joins=findJoins(); $('joins').replaceChildren(...(joins.length?joins.map((j,i)=>new Option(`Join ${i+1} · ${tc(j.out,0)} → ${tc(j.in,0)}`,i)):[new Option('No cut joins','')]));
+  if(joins.length) $('joins').value=joins.reduce((best,j,i)=>Math.min(Math.abs(j.out-prior),Math.abs(j.in-prior))<Math.min(Math.abs(joins[best].out-prior),Math.abs(joins[best].in-prior))?i:best,0);
+  renderBreaks(); refreshControls(); showHead(head);
+}
+function select(i,scope='row'){
+  nudgeScope=scope;selected=i; stop(); seek(segments[i].start,false); render(segments[i].start);
+}
+function rememberUndo(){
+  undo.push({segments,selected,head,skipped,breakEdge,nudgeScope});if(undo.length>100)undo.shift();
+}
+function commit(next,i,message){
+  stop();rememberUndo();
+  segments=next; selected=i; render(); backup(); report(message);
+}
+function toggleInclude(i){ const s=segments[i]; if(!s)return; const next=segments.slice(); next[i]={...s,keep:!s.keep,confirmed:true,teach:false}; approvedReviews.set(next[i],++reviewRevision); commit(next,i,s.keep?'Segment excluded.':'Segment included.'); }
+function split(){
+  const t=splitPoint(); if(t===null){report('Place the playhead inside the selected segment, at least one frame from either edge.');return;}
+  const next=segments.slice(), s=next[selected]; next.splice(selected,1,{...s,end:t,teach:false},{...s,start:t,teach:false}); commit(next,selected+1,`Split at ${tc(t)}.`);
+}
+function merge(){
+  const a=segments[selected], b=segments[selected+1]; if(!isTouching(a,b))return;
+  const next=segments.slice(); next.splice(selected,2,{...a,end:b.end,teach:false}); commit(next,selected,`Merged two segments. Result: ${a.keep?'included':'excluded'}.`);
+}
+$('snap').onclick=()=>nudge('snap','break');
+async function nudge(dir,scope=nudgeScope){
+  if(nudgeBusy)return;
+  const isBreak=scope==='break', edge=isBreak?breakEdge:$('edge').value, isIn=edge==='start', b=activeBreak;
+  const row=isBreak?(isIn?b?.first:b?.last):selected, s=segments[row];if(!s)return;
+  nudgeScope=scope;stop();nudgeBusy=true;refreshControls();
+  const selection=selected, other=isIn?'end':'start', at=s[edge];
+  try{
+    const r=await fetch(`frame?at=${encodeURIComponent(at)}&dir=${dir}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+    if(!r.ok)throw Error(await r.text());
+    const {time:t}=await r.json();
+    if(selected!==selection||segments[row]!==s||nudgeScope!==scope||
+      (isBreak?(breakEdge!==edge||(isIn?activeBreak?.first:activeBreak?.last)!==row):$('edge').value!==edge))return;
+    if(!Number.isFinite(t))throw Error('Invalid frame timestamp.');
+    if(dir==='snap'&&Math.abs(t-at)<.000002){report('Already on this picture cut.');return;}
+    if(dir!=='snap'&&dir*(t-at)<=0){report('No adjacent frame in that direction.');return;}
+    const index=row+(isIn?-1:1), neighbor=segments[index], shared=isIn?isTouching(neighbor,s):isTouching(s,neighbor);
+    if(t<0||t>through||t>duration||(isIn?t>=s.end:t<=s.start)||
+      (neighbor&&(isIn?(shared?t<=neighbor.start:t<neighbor.end):(shared?t>=neighbor.end:t>neighbor.start)))){
+      report('Boundary cannot move one frame without crossing another boundary or the scanned range.');return;
+    }
+    const next=segments.slice();next[row]={...s,[edge]:t};if(shared)next[index]={...neighbor,[other]:t};
+    commit(next,selected,`${isBreak?'Break ':''}${isIn?'In':'Out'} moved to ${tc(t)}${shared?' (shared boundary)':''}.`);seek(t,false);
+  }catch(e){report(`Frame adjustment failed: ${e.message}`,'error');}
+  finally{nudgeBusy=false;refreshControls();}
+}
+function undoEdit(){
+  const prev=undo.pop(); if(!prev)return; const changed=segments!==prev.segments;
+  stop(); ({segments,selected,head,skipped,breakEdge,nudgeScope}=prev); seek(head,false); render(); revealActiveBreak(); if(changed)backup(); report('Edit undone.');
+}
+function stop(){
+  clearTimeout(scrubTimer); scrubTimer=0; wantedPlay=false; loop=null; edgePreview=null; media.pause(); cancelAnimationFrame(frame); frame=0; refreshControls();
+}
+function absoluteTime(){return media.currentTime+(sourceMode==='clip'?clipStart:0);}
+function tick(){
+  frame=0;
+  if(!wantedPlay||seeking||media.paused)return;
+  const t=absoluteTime();
+  if(edgePreview&&t>=edgePreview.until){showHead(t);stop();return;}
+  if(loop && loop.leg===0 && t>=loop.out){loop.leg=1; seek(loop.in,true);return;}
+  if(loop && loop.leg===1 && t>=loop.after){loop.leg=0; seek(loop.before,true);return;}
+  showHead(t); frame=requestAnimationFrame(tick);
+}
+function startTick(){if(!frame)frame=requestAnimationFrame(tick);}
+function awaitMedia(event, gen, action){
+  return new Promise((resolve,reject)=>{
+    const done=error=>{
+      clearTimeout(timer); media.removeEventListener(event,success); media.removeEventListener('error',failure);
+      if(mediaCancel===cancel) mediaCancel=null;
+      if(error)reject(error);else resolve();
+    };
+    const success=()=>{if(gen===generation)done();};
+    const failure=()=>done(Error(media.error?.message||'The browser could not decode this video.'));
+    const cancel=()=>done(Error('Superseded seek.'));
+    const timer=setTimeout(()=>done(Error('Video request timed out.')),20000);
+    mediaCancel=cancel; media.addEventListener(event,success,{once:true}); media.addEventListener('error',failure,{once:true});
+    try{action();}catch(e){done(e);}
+  });
+}
+async function seek(t,play=wantedPlay){
+  if(!duration)return;
+  t=clamp(t,0,duration); const gen=++generation; mediaCancel?.(); showHead(t);
+  wantedPlay=play; seeking=true; media.pause(); refreshControls();
+  try{
+    if(sourceMode==='clip'){
+      if(media.readyState<1 || t<clipStart || t>=clipStart+media.duration-.08){
+        clipStart=clean(Math.max(0,Math.min(t,duration-Math.min(1,duration))));
+        mediaNote('Loading local preview clip…');
+        await awaitMedia('loadedmetadata',gen,()=>{media.src=`clip?t=${encodeURIComponent(clipStart)}`;media.load();});
+      }
+    }else if(media.readyState<1){
+      await awaitMedia('loadedmetadata',gen,()=>{if(!media.getAttribute('src')){media.src='video';media.load();}});
+    }
+    if(gen!==generation)return;
+    const desired=clamp(t-(sourceMode==='clip'?clipStart:0),0,media.duration);
+    if(Math.abs(media.currentTime-desired)>eps || media.seeking){
+      await awaitMedia('seeked',gen,()=>{media.currentTime=desired;});
+    }
+    if(gen!==generation)return;
+    seeking=false; mediaNote(''); refreshControls();
+    if(wantedPlay){
+      try{await media.play(); if(gen===generation&&wantedPlay)startTick();}
+      catch(e){if(gen===generation&&wantedPlay){if(e.name==='NotSupportedError'&&sourceMode==='original'){useClips(t,true);}else{stop();report(`Playback did not start: ${e.message}`,'error');}}}
+    }
+  }catch(e){
+    if(gen!==generation)return;
+    seeking=false;
+    if(sourceMode==='original'){useClips(t,wantedPlay);return;}
+    stop(); mediaNote('Preview unavailable · seek to retry'); report(`Local clip preview failed: ${e.message}`,'error');
+  }
+}
+function useClips(t,play){
+  sourceMode='clip'; clipStart=-Infinity; $('mode').textContent='8s clip proxy';
+  seek(t,play);
+}
+media.addEventListener('error',()=>{
+  if(seeking||!duration)return;
+  if(sourceMode==='original')useClips(head,wantedPlay);
+  else {stop();mediaNote('Preview unavailable · seek to retry');}
+});
+media.addEventListener('ended',()=>{
+  if(seeking||!wantedPlay)return;
+  const t=absoluteTime();
+  if(edgePreview&&t>=edgePreview.until-.04){showHead(t);stop();}
+  else if(loop && !loop.leg && t>=loop.out-.08){loop.leg=1;seek(loop.in,true);}
+  else if(loop && loop.leg && t>=loop.after-.08){loop.leg=0;seek(loop.before,true);}
+  else if(sourceMode==='clip'&&t<duration-.10&&clipStart<duration-Math.min(1,duration)-eps)seek(t,true);
+  else{showHead(t);stop();}
+});
+function togglePlay(){if(wantedPlay)stop();else seek(head>=duration-.001?0:head,true);}
+function step(dir){stop();seek(head+dir/fps,false);}
+function toggleLoop(){
+  if(loop){stop();report('Join loop stopped.');return;}
+  const j=joins[+$('joins').value]; if(!j)return;
+  stop(); loop={...j,leg:0}; seek(j.before,true); report(`Looping join ${tc(j.out)} → ${tc(j.in)}.`);
+}
+function setSource(state){
+  const length=state.duration;
+  if(!Number.isFinite(length)||length<=0) return;
+  $('source').textContent=state.name || 'Untitled source'; $('source').title=state.name || '';
+  if(duration!==length){duration=length;scrub.max=duration;fps=Number.isFinite(state.fps)&&state.fps>0?state.fps:30;
+    $('format').textContent=`${tc(duration)} / ${Number(fps.toFixed(3))} fps`;
+    $('ruler').replaceChildren(...[0,.25,.5,.75,1].map(p=>{const x=document.createElement('span');x.textContent=tc(p*duration,0);return x;}));
+  }
+  if(!sourceMode){sourceMode='original';mediaNote('Loading original source…');seek(0,false);}
+}
+async function stateRequest(){const response=await fetch('state',{cache:'no-store'});if(!response.ok)throw Error(`State request returned HTTP ${response.status}.`);return response.json();}
+function loadList(list,saved){
+  const next=normalize(list,duration); stop(); segments=next; baseline=payload(); undo=[];
+  skipped=new Set();breakEdge='start';nudgeScope='break';
+  selectInitial();hasSaved=saved;loaded=true;seek(segments[selected]?.start??0,false);render(head);revealActiveBreak();
+}
+function selectInitial(){
+  const b=buildBreaks(segments);selected=(b.find(item=>item.unskipped)??b[0])?.first??(segments.length?0:-1);
+}
+let through=0,draftSeq=0;
+function backup(){
+  const seq=++draftSeq;
+  const body=JSON.stringify({seq,through,rows:dirty()?segments:null});
+  fetch('draft',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<30000}).then(r=>{if(!r.ok)throw Error()}).catch(()=>{if(seq===draftSeq)report('Recovery copy failed. Save your edits now.','error')});
+}
+function advance(state){
+  if(pending||!loaded||!state.segments?.length)return;
+  const end=state.progress>=1?duration:state.segments.at(-1).end;
+  if(end<=through+eps)return;
+  const tail=normalize(state.segments,duration).filter(s=>s.end>through+eps).map(s=>({...s,start:Math.max(s.start,through)}));
+  captureDetector(state);const changed=dirty();
+  // Only a pristine scan may replace its provisional rows. Never remap edits or undo snapshots.
+  if(state.progress===1&&!changed&&!hasSaved&&!undo.length&&!skipped.size&&!nudgeBusy&&state.segments.some(r=>r.reason?.startsWith('auto_'))){
+    const prior=segments[selected]?.start;segments=normalize(state.segments,duration);through=end;baseline=payload();
+    selected=segments.findIndex(r=>r.start===prior&&r.keep);if(selected<0)selectInitial();render();revealActiveBreak();return;
+  }
+  const vacant=!breaks.length&&nudgeScope==='break'&&!changed;
+  segments=segments.concat(tail);for(const item of undo)item.segments=item.segments.concat(tail);
+  baseline=JSON.stringify(JSON.parse(baseline).concat(tail));through=end;
+  if(vacant)selectInitial();
+  render();if(changed)backup();if(vacant)revealActiveBreak();
+}
+function savedThrough(rows){return rows?.[0]?.scannedThrough??duration}
+async function poll(){
+  const startup=!loaded;
+  try{
+    const state=await stateRequest();
+    if(!startup||loaded)return;
+    setSource(state); const p=Number.isFinite(state.progress)?clamp(state.progress,0,1):0;
+    $('progress').value=p; $('progress').hidden=p===1||!!state.error;
+    if(!state.error && !p)report('Analyzing first section. You can play and seek now.');
+    if(state.error){setScan('Scan error','error');report(state.error,'error');}
+    else setScan(p===1?'Scan complete':`Scanning ${Math.floor(p*100)}%`,p===1?'ready':'');
+    if(duration && (Array.isArray(state.saved)||state.draft?.rows?.length||state.segments?.length)){
+      const saved=Array.isArray(state.saved);syncLearning(state);draftSeq=state.draft?.seq||0;
+      const recover=state.draft?.rows?.length && confirm('Recover unsaved changes from your last session? Cancel to use the saved list or scan instead.');
+      through=saved?savedThrough(state.saved):(p===1?duration:state.segments.at(-1)?.end||0);
+      if(!recover&&!through){if(state.draft?.rows?.length)backup();return;}
+      loadList(saved?state.saved:state.segments,saved);
+      if(recover){through=state.draft.through;segments=normalize(state.draft.rows,duration);baseline='[]';selectInitial();seek(segments[selected]?.start??0,false);render();revealActiveBreak();}else if(state.draft?.rows?.length)backup();
+      advance(state);
+      if(!state.error)report(recover?'Draft restored. Save to keep it.':saved?'Saved cut list reopened.':p<1?'First section ready. Keep reviewing as more arrives.':'Scan complete. Review the break queue.','ok');
+      if(p<1&&!state.error)monitorScan();
+    }
+  }catch(e){setScan('Waiting for editor','error');report(e.message,'error');}
+  finally{if(!loaded)setTimeout(poll,1000);}
+}
+async function monitorScan(){
+  try{
+    const state=await stateRequest(), p=Number.isFinite(state.progress)?clamp(state.progress,0,1):0;
+    $('progress').value=p; $('progress').hidden=p===1||!!state.error;
+    setScan(state.error?'Scan error':p===1?'Scan complete':`Scanning ${Math.floor(p*100)}%`,state.error?'error':p===1?'ready':'');
+    if(state.error){report(state.error,'error');return;}
+    advance(state);if(p===1&&!pending){captureDetector(state);render();return;}
+  }catch{setScan('Scan status unavailable','error');}
+  setTimeout(monitorScan,1000);
+}
+async function post(route){
+  if(pending||!loaded||(route==='export'&&!segments.some(s=>s.keep)))return;
+  if(route==='export' && through<duration-eps&&!confirm('Only the scanned portion is loaded. Export these selections without the rest of the tape?'))return;
+  if(route==='export' && segments.some(unsure)&&!confirm('Some amber rows are unreviewed. Export the checked selections anyway?'))return;
+  const saved=segments, snapshot=payload(), revision=reviewRevision;
+  const saveCut=route==='save';
+  pending=route; refreshControls(); report(route==='save'?saveCut&&segments.some(s=>s.teach)?'Saving examples and indexing audio locally…':'Saving…':'Encoding included segments…');
+  try{
+    let text='';
+    if(route!=='save'||saveCut){
+      const outbound=JSON.parse(snapshot);if(outbound.length)outbound[0].scannedThrough=through;
+      const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(outbound)});
+      text=(await response.text()).trim(); if(!response.ok)throw Error(text||`HTTP ${response.status}`);
+    }
+    if(route==='save'){
+      const state=await stateRequest();
+      if(!Array.isArray(state.saved) || JSON.stringify(normalize(state.saved,duration))!==snapshot)throw Error('Server did not return the saved cut list unchanged.');
+      baseline=snapshot; hasSaved=true;backup();
+      try{await saveLearning(state,saved,revision);}
+      catch(e){retryLearning=true;report(`Cut list saved; learning not verified: ${e.message} Use Save to retry.`,'error');return;}
+      render(); report(dirty()?'Saved previous revision. Newer edits are unsaved.':saveCut?'Cut list saved.':'Learning settings saved.','ok');
+    }else report(text||'Export complete.','ok');
+  }catch(e){report(`${route==='save'?'Save':'Export'} failed: ${e.message}`,'error');}
+  finally{pending='';refreshControls();}
+}
+async function reopen(){
+  if(pending||!hasSaved)return;
+  if(dirty()&&!confirm('Discard unsaved edits and reopen the last saved cut list?'))return;
+  const snapshot=payload(); pending='reopen'; refreshControls();
+  try{
+    const state=await stateRequest();
+    if(!Array.isArray(state.saved))throw Error('No saved cut list is available.');
+    if(payload()!==snapshot)throw Error('Edits changed while reopening; no edits were replaced.');
+    syncLearning(state);through=savedThrough(state.saved);loadList(state.saved,true);pending='';advance(state);backup();report('Saved cut list reopened.','ok');
+  }catch(e){report(`Reopen failed: ${e.message}`,'error');}
+  finally{pending='';refreshControls();}
+}
+for(const [id,handler] of Object.entries({undo:undoEdit,save:()=>post('save'),export:()=>post('export'),reopen,split,merge,include:()=>toggleInclude(selected),earlier:()=>nudge(-1,'row'),later:()=>nudge(1,'row'),play:togglePlay,back:()=>step(-1),forth:()=>step(1),loop:toggleLoop,
+  'break-in':()=>previewBreakEdge('start'),'break-out':()=>previewBreakEdge('end'),'accept-break':()=>reviewBreak(true),'skip-break':()=>reviewBreak(false),'load-filmstrip':toggleFilmstrip,
+  'break-earlier':()=>nudge(-1,'break'),'break-later':()=>nudge(1,'break')}))$(id).addEventListener('click',handler);
+$('edge').addEventListener('change',()=>{nudgeScope='row';refreshControls();});
+for(const id of ['edl','break-work','break-queue'])$(id).addEventListener('focusin',()=>{
+  const scope=id==='edl'?'row':'break';if(nudgeScope!==scope){nudgeScope=scope;refreshControls();}
+});
+$('joins').addEventListener('change',()=>{if(loop){stop();toggleLoop();}else{const j=joins[+$('joins').value];if(j){stop();seek(j.out,false);}}});
+$('mute').addEventListener('click',()=>{media.muted=!media.muted;$('mute').setAttribute('aria-pressed',String(media.muted));$('mute').textContent=media.muted?'Unmute':'Mute';});
+scrub.addEventListener('input',()=>{
+  const t=+scrub.value; stop(); showHead(t);
+  const i=segments.findIndex(s=>t>=s.start&&(t<s.end||(t===duration&&s.end===duration)));
+  if(i>=0&&i!==selected){selected=i;render(t);$('rows').children[i]?.scrollIntoView({block:'nearest'});}
+  scrubTimer=setTimeout(()=>seek(t,false),130);
+});
+scrub.addEventListener('change',()=>{clearTimeout(scrubTimer);seek(+scrub.value,false);});
+const keys={' ':['play',togglePlay],ArrowLeft:['back',()=>step(-1)],ArrowRight:['forth',()=>step(1)],s:['split',split],m:['merge',merge],i:['include',()=>toggleInclude(selected)],j:['loop',toggleLoop],
+  '1':['break-in',()=>previewBreakEdge('start')],'2':['break-out',()=>previewBreakEdge('end')],a:['accept-break',()=>reviewBreak(true)],k:['skip-break',()=>reviewBreak(false)]};
+window.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.altKey||e.target?.isContentEditable)return;
+  const key=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey){if(key==='s'){e.preventDefault();if(!$('save').disabled)post('save');}if(key==='z'&&!e.shiftKey&&undo.length){e.preventDefault();undoEdit();}return;}
+  if(e.target?.closest('select, input, textarea')||(e.key===' '&&e.target?.closest('button, summary')))return;
+  if(key==='['||key===']'){e.preventDefault();nudge(key==='['?-1:1);return;}
+  const entry=keys[e.key]||keys[key];if(entry&&!$(entry[0]).disabled){e.preventDefault();if(!e.repeat||key.startsWith('arrow'))entry[1]();}
+});
+window.addEventListener('beforeunload',e=>{if(dirty()||settingsDirty()){e.preventDefault();e.returnValue='';}});
+poll();
+</script>
+</body>
+</html>
