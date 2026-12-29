@@ -122,7 +122,9 @@ let breaks=[], activeBreak=null, skipped=new Set(), breakEdge='start', nudgeScop
 let edgePreview=null, filmstripKey='';
 const eps = 1e-6, clamp = (n,a,b) => Math.min(b,Math.max(a,n));
 const clean = n => +n.toFixed(9);
-const payload = () => JSON.stringify(segments);
+// Compare the same persisted fields on both sides of the Rust JSON round trip.
+const cutList = rows => JSON.stringify(normalize(rows,duration));
+const payload = () => cutList(segments);
 const dirty = () => payload() !== baseline;
 const tc = (sec, precision = 3) => {
   const ms = Math.max(0,Math.round(sec*1000)), secInt = Math.floor(ms/1000);
@@ -453,7 +455,7 @@ function render(preferredJoin){
     pick.setAttribute('aria-label',`Select segment ${i+1}, source in ${tc(s.start)}`); pick.setAttribute('aria-pressed',String(i===selected));
     pick.dataset.row=i; pick.dataset.role='select'; tr.insertCell().append(pick);
     tr.insertCell().textContent=tc(s.end);
-    const detail=tr.insertCell(); detail.textContent=({lead_in_review:'Check lead-in · kept'+(s.alternative?' · try '+Number(s.alternative).toFixed(2)+'s':''),long_review:'Long spot? · review',bookend_review:'Spot across fade? · review',open_tail_review:'Possible promo · trim end',framed_sponsor_review:'Framed sponsorship? · check return',timing_only_review:'Timing match only · check before keeping',break_context_review:'Break timing + scene activity · check spot',slide_review:'Possible card or program return',isolated_review:'Isolated spot? · review',paired_spots:'Paired audio + scene cuts',irregular_review:'Uneven timing · review',gap_tag_review:'Tag after gap · review',commercial_spot_cadence:'Spot timing + transitions',short_id_review:'Short ID? Review',spot_cadence_review:'Timing only · review',program:'Likely program'})[s.reason] || s.reason || '—';
+    const detail=tr.insertCell(); detail.textContent=({lead_in_review:'Check lead-in · '+(s.keep?'kept':'excluded')+(s.keep&&s.alternative?' · try '+Number(s.alternative).toFixed(2)+'s':''),long_review:'Long spot? · review',bookend_review:'Spot across fade? · review',open_tail_review:'Possible promo · check end',framed_sponsor_review:'Framed sponsorship? · check return',timing_only_review:'Timing match only · review',break_context_review:'Break timing + scene activity · check spot',slide_review:'Possible card or program return',isolated_review:'Isolated spot? · review',paired_spots:'Paired audio + scene cuts',irregular_review:'Uneven timing · review',gap_tag_review:'Tag after gap · review',commercial_spot_cadence:'Spot timing + transitions',short_id_review:'Short ID? Review',spot_cadence_review:'Timing only · review',program:'Likely program'})[s.reason] || s.reason || '—';
     if(unsure(s))detail.style.color='#f5bd61'; if(s.teach)detail.prepend('★ Example · ');if(s.confirmed)detail.prepend('✓ ');
     const evidence=nearbyReviews(s);
     if(evidence?.conflict||evidence?.suggested){const note=document.createElement('small');note.className='learning-mark';note.textContent=evidence.conflict?'Learning conflict':`Suggest ${decision(!s.keep)}`;detail.append(note);}
@@ -633,16 +635,28 @@ function backup(){
   fetch('draft',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:body.length<30000}).then(r=>{if(!r.ok)throw Error()}).catch(()=>{if(seq===draftSeq)report('Recovery copy failed. Save your edits now.','error')});
 }
 function advance(state){
-  if(pending||!loaded||!state.segments?.length)return;
-  const end=state.progress>=1?duration:state.segments.at(-1).end;
-  if(end<=through+eps)return;
-  const tail=normalize(state.segments,duration).filter(s=>s.end>through+eps).map(s=>({...s,start:Math.max(s.start,through)}));
-  captureDetector(state);const changed=dirty();
-  // Only a pristine scan may replace its provisional rows. Never remap edits or undo snapshots.
-  if(state.progress===1&&!changed&&!hasSaved&&!undo.length&&!skipped.size&&!nudgeBusy&&state.segments.some(r=>r.reason?.startsWith('auto_'))){
-    const prior=segments[selected]?.start;segments=normalize(state.segments,duration);through=end;baseline=payload();
-    selected=segments.findIndex(r=>r.start===prior&&r.keep);if(selected<0)selectInitial();render();revealActiveBreak();return;
+  if(pending||nudgeBusy||!loaded||!state.segments?.length)return;
+  const final=state.progress===1, end=final?duration:state.segments.at(-1).end;
+  if(!final&&end<=through+eps)return;
+  const rows=normalize(state.segments,duration), changed=dirty();
+  captureDetector(state);
+  // Completion can revise any range, even without advancing the scan clock.
+  // Skip is navigation, not an edit. Preserve it only for unchanged detections.
+  const navigationOnly=undo.every(item=>item.segments.length===segments.length&&
+    item.segments.every((row,i)=>row===segments[i]));
+  if(final&&!changed&&!hasSaved&&navigationOnly){
+    const byRange=new Map(rows.filter(r=>r.keep).map(r=>[rangeKey(r),r]));
+    const remap=set=>new Set([...set].map(r=>byRange.get(rangeKey(r))).filter(Boolean));
+    const locate=i=>rows.findIndex(r=>r.start===segments[i]?.start&&r.keep);
+    for(const item of undo){
+      item.skipped=remap(item.skipped);item.selected=Math.max(0,locate(item.selected));item.segments=rows;
+    }
+    skipped=remap(skipped);selected=locate(selected);segments=rows;through=end;baseline=payload();
+    if(selected<0)selectInitial();render();revealActiveBreak();return;
   }
+  // Never replace an edited prefix or its undo history with predictions.
+  if(end<=through+eps)return;
+  const tail=rows.filter(s=>s.end>through+eps).map(s=>({...s,start:Math.max(s.start,through)}));
   const vacant=!breaks.length&&nudgeScope==='break'&&!changed;
   segments=segments.concat(tail);for(const item of undo)item.segments=item.segments.concat(tail);
   baseline=JSON.stringify(JSON.parse(baseline).concat(tail));through=end;
@@ -680,7 +694,7 @@ async function monitorScan(){
     $('progress').value=p; $('progress').hidden=p===1||!!state.error;
     setScan(state.error?'Scan error':p===1?'Scan complete':`Scanning ${Math.floor(p*100)}%`,state.error?'error':p===1?'ready':'');
     if(state.error){report(state.error,'error');return;}
-    advance(state);if(p===1&&!pending){captureDetector(state);render();return;}
+    advance(state);if(p===1&&!pending&&!nudgeBusy){captureDetector(state);render();return;}
   }catch{setScan('Scan status unavailable','error');}
   setTimeout(monitorScan,1000);
 }
@@ -700,7 +714,7 @@ async function post(route){
     }
     if(route==='save'){
       const state=await stateRequest();
-      if(!Array.isArray(state.saved) || JSON.stringify(normalize(state.saved,duration))!==snapshot)throw Error('Server did not return the saved cut list unchanged.');
+      if(!Array.isArray(state.saved) || cutList(state.saved)!==snapshot)throw Error('Server did not return the saved cut list unchanged.');
       baseline=snapshot; hasSaved=true;backup();
       try{await saveLearning(state,saved,revision);}
       catch(e){retryLearning=true;report(`Cut list saved; learning not verified: ${e.message} Use Save to retry.`,'error');return;}
