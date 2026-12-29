@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "tapes": [{
+    "id": "synthetic-two-windows",
+    "source": ".smoke/fixture.mp4",
+    "duration_s": 605,
+    "wanted": [[10, 20]],
+    "unwanted": [[0, 10], [20, 100]]
+  }]
+}
